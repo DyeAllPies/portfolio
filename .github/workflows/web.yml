@@ -1,0 +1,56 @@
+name: web
+
+on:
+  push:
+    paths: ["web/**", "gateway/**", "compose.yaml", ".github/workflows/web.yml"]
+  pull_request:
+    paths: ["web/**", "gateway/**", "compose.yaml"]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+
+  e2e:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: npm ci
+        working-directory: web
+      - run: npx playwright install --with-deps chromium
+        working-directory: web
+      - run: docker compose up -d --build gateway web
+      - run: curl -fsS --retry 30 --retry-all-errors --retry-delay 2 http://localhost:8080/health
+      - run: curl -fsS --retry 30 --retry-all-errors --retry-delay 2 http://localhost:8081/
+      - run: npm run e2e
+        working-directory: web
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright
+          path: |
+            web/playwright-report
+            web/test-results
+      - run: docker compose logs
+        if: failure()
+      - run: docker compose down -v
+        if: always()

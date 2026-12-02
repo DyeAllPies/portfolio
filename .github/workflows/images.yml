@@ -50,9 +50,9 @@ jobs:
           owner="${GITHUB_REPOSITORY_OWNER,,}"
           short="sha-${GITHUB_SHA::7}"
           if [ "$GITHUB_REF_TYPE" = "tag" ]; then tag="$GITHUB_REF_NAME"; else tag="$short"; fi
-          echo "owner=$owner" >> "$GITHUB_OUTPUT"
-          echo "tag=$tag" >> "$GITHUB_OUTPUT"
           {
+            echo "owner=$owner"
+            echo "tag=$tag"
             echo "tags<<EOF"
             echo "ghcr.io/$owner/$IMAGE_NAME:$tag"
             if [ "$tag" != "$short" ]; then echo "ghcr.io/$owner/$IMAGE_NAME:$short"; fi

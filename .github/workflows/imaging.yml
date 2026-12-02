@@ -1,0 +1,48 @@
+name: imaging
+
+on:
+  push:
+    paths: ["imaging/**", ".github/workflows/imaging.yml", "gateway/samples/**", "compose.yaml", "gateway/**"]
+  pull_request:
+    paths: ["imaging/**", ".github/workflows/imaging.yml", "gateway/samples/**", "compose.yaml", "gateway/**"]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: imaging
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install -r requirements.txt
+      - run: python -m pytest -q
+      - name: Start Orthanc
+        run: >-
+          docker run -d --name orthanc -p 8042:8042
+          -v "${{ github.workspace }}/imaging/orthanc.json:/etc/orthanc/orthanc.json:ro"
+          jodogne/orthanc-plugins:1.12.4
+      - name: Integration test against Orthanc
+        env:
+          ORTHANC_URL: http://localhost:8042
+        run: python -m pytest -q tests/test_orthanc_integration.py
+
+  compose:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Start Orthanc and the gateway
+        run: docker compose up -d --build orthanc gateway
+      - name: Seed the studies
+        run: docker compose run --rm imaging-seed
+      - name: The gateway serves the seeded studies
+        run: |
+          curl -fsS "http://localhost:8080/fhir/ImagingStudy?patient=pat-SYNTHMRN-SYN000123" -o imagingstudy.json
+          grep -q '"ACC7001"' imagingstudy.json && grep -q '"ACC7002"' imagingstudy.json
+      - name: Logs and teardown
+        if: always()
+        run: |
+          docker compose logs gateway orthanc
+          docker compose down -v

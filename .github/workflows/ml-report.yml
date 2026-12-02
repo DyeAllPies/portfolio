@@ -1,0 +1,28 @@
+name: ml-report
+
+on:
+  push:
+    paths: ["ml/report/**", "analytics/results.csv", ".github/workflows/ml-report.yml"]
+  pull_request:
+    paths: ["ml/report/**", "analytics/results.csv", ".github/workflows/ml-report.yml"]
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ml/report
+    steps:
+      - uses: actions/checkout@v4
+      - uses: r-lib/actions/setup-r@v2
+      - uses: quarto-dev/quarto-actions/setup@v2
+      - uses: r-lib/actions/setup-r-dependencies@v2
+        with:
+          packages: any::knitr, any::rmarkdown, any::ggplot2, any::testthat
+          working-directory: ml/report
+      - run: Rscript -e 'testthat::test_dir("tests/testthat")'
+      - run: quarto render turnaround.qmd
+      - uses: actions/upload-artifact@v4
+        with:
+          name: turnaround-report
+          path: ml/report/_output

@@ -4,6 +4,12 @@ Releases of the public repository. Each section is a release's notes; work not y
 
 ## Unreleased
 
+## v0.1.1
+
+- `.github/workflows/` (module CI): `web.yml`, `portal.yml`, `ml-turnaround.yml`, `ml-report.yml`, `ml-imaging.yml` and `imaging.yml` were missing from the v0.1.0 tree, so the public repository had no CI for `web/`, `portal/`, `ml/` or `imaging/`, and the v0.1.0 notes cited three workflow files it did not contain. They are now published with the modules they test.
+- `.github/workflows/gcp-tools.yml`: `tools/gcp-resources.test.sh` now passes on the Linux runner, where it failed at v0.1.0.
+- `.github/workflows/images.yml`: the redirects in one step are grouped as shellcheck SC2129 asks, so the actionlint step of `aws-validate.yml` passes.
+
 ## v0.1.0
 
 - `gateway/`: HL7 v2.5.1 ORU^R01 → FHIR R4 gateway in C# / .NET 8.

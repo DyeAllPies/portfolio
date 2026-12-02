@@ -37,7 +37,7 @@ export PATH="$work:$PATH"
 failed=0
 out=""; rc=0
 reset() { : > "$calls"; }
-run() { reset; out="$("$script" "$@" 2>&1)"; rc=$?; }
+run() { reset; out="$(bash "$script" "$@" 2>&1)"; rc=$?; }
 check() { # check <name> <condition exit status>
   if [ "$2" -eq 0 ]; then echo "ok $1"; else echo "FAIL $1"; failed=1; fi
 }
