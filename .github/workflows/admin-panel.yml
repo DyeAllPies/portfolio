@@ -40,3 +40,39 @@ jobs:
         run: docker logs clinic-panel
       - if: always()
         run: docker rm -f clinic-panel
+  test-mysql:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: admin-panel
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_DATABASE: clinic
+          MYSQL_USER: clinic
+          MYSQL_PASSWORD: clinic
+          MYSQL_RANDOM_ROOT_PASSWORD: "yes"
+        ports: ["3306:3306"]
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -uclinic -pclinic --silent"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.4"
+          extensions: pdo_mysql
+          coverage: none
+      - run: composer install --no-interaction --prefer-dist
+      - run: cp .env.example .env && php artisan key:generate
+      - run: php artisan test
+        env:
+          DB_CONNECTION: mysql
+          DB_HOST: 127.0.0.1
+          DB_PORT: "3306"
+          DB_DATABASE: clinic
+          DB_USERNAME: clinic
+          DB_PASSWORD: clinic

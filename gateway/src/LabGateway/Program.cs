@@ -4,6 +4,7 @@ using System.Text.Json;
 using Amazon.DynamoDBv2;
 using Amazon.Lambda.AspNetCoreServer.Hosting;
 using Amazon.S3;
+using MongoDB.Driver;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 using Hl7.Fhir.Model;
 using Hl7.Fhir.Serialization;
@@ -15,6 +16,7 @@ using LabGateway.Storage;
 
 var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddAWSLambdaHosting(LambdaEventSource.HttpApi);
+var mongoDatabase = builder.Configuration["Storage:MongoDatabase"] is { Length: > 0 } md ? md : "labgateway";
 // The AWS clients are lazy: building one throws where no region is configured.
 if (string.Equals(builder.Configuration["Storage:Backend"], "dynamodb", StringComparison.OrdinalIgnoreCase))
 {
@@ -24,6 +26,16 @@ if (string.Equals(builder.Configuration["Storage:Backend"], "dynamodb", StringCo
     builder.Services.TryAddSingleton<IAmazonDynamoDB>(_ => new AmazonDynamoDBClient());
     builder.Services.AddSingleton<IResultStore>(sp => new DynamoResultStore(sp.GetRequiredService<IAmazonDynamoDB>(), table));
 }
+else if (string.Equals(builder.Configuration["Storage:Backend"], "mongodb", StringComparison.OrdinalIgnoreCase))
+{
+    var mongoUrl = builder.Configuration["Storage:MongoUrl"];
+    if (string.IsNullOrEmpty(mongoUrl))
+        throw new InvalidOperationException("Storage:MongoUrl is required when Storage:Backend is mongodb.");
+    // The driver connects on first use.
+    builder.Services.TryAddSingleton<IMongoClient>(_ => new MongoClient(mongoUrl));
+    builder.Services.AddSingleton<IResultStore>(sp => new MongoResultStore(
+        sp.GetRequiredService<IMongoClient>().GetDatabase(mongoDatabase)));
+}
 else
     builder.Services.AddSingleton<IResultStore, InMemoryResultStore>();
 if (builder.Configuration["Storage:RawBucket"] is { Length: > 0 } rawBucket)
@@ -31,6 +43,9 @@ if (builder.Configuration["Storage:RawBucket"] is { Length: > 0 } rawBucket)
     builder.Services.TryAddSingleton<IAmazonS3>(_ => new AmazonS3Client());
     builder.Services.AddSingleton<IRawMessageStore>(sp => new S3RawMessageStore(sp.GetRequiredService<IAmazonS3>(), rawBucket));
 }
+else if (string.Equals(builder.Configuration["Storage:Backend"], "mongodb", StringComparison.OrdinalIgnoreCase))
+    builder.Services.AddSingleton<IRawMessageStore>(sp => new MongoRawMessageStore(
+        sp.GetRequiredService<IMongoClient>().GetDatabase(mongoDatabase)));
 else
     builder.Services.AddSingleton<IRawMessageStore, NoRawMessageStore>();
 builder.Services.AddSingleton(new OruToFhirMapper(

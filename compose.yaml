@@ -1,6 +1,7 @@
 # Local demo: the gateway, the clinic panel and an HL7 engine in front of the gateway.
 # Synthetic data only; the engine uses its default demo credentials.
 #   docker compose up --build    then open http://localhost:8000
+#   (the panel's MySQL 8 is the service mysql: database clinic, user clinic, password clinic; local demo credentials)
 #   node engine/mllp-client.mjs engine/samples/oru_nonucum_units.hl7    (MLLP on port 6661)
 #   (the MCP server is at http://localhost:8090/mcp)
 #   (pgvector for the assistant: postgresql+psycopg://labassist:labassist@localhost:5433/labassist; local demo credentials)
@@ -10,6 +11,8 @@
 #   (Orthanc PACS: http://localhost:8042; imaging-seed stores 3 synthetic studies and posts their orders, then exits)
 #   (the edge agent starts with: docker compose up --build edge-agent; files dropped in its /drop volume are forwarded to the gateway)
 #   (the dev CA lives in volume edge-certs: a throwaway CA, local demo only)
+#   (MongoDB for the gateway: mongodb://labgateway:labgateway@localhost:27017/?authSource=admin; local demo credentials, the gateway keeps raw messages in raw_messages and FHIR resources in resources, database labgateway)
+#   (Neo4j browser: http://localhost:7474, login neo4j / labgraph-demo, local demo credentials; the graph projector reads the gateway every 5 s; post messages as the README shows)
 services:
   gateway:
     build: ./gateway
@@ -21,10 +24,26 @@ services:
       Ingest__Grpc__ServerCert: /certs/gateway.crt
       Ingest__Grpc__ServerKey: /certs/gateway.key
       Ingest__Grpc__ClientCa: /certs/ca.crt
+      Storage__Backend: mongodb
+      Storage__MongoUrl: mongodb://labgateway:labgateway@mongo:27017/?authSource=admin
     volumes: ["edge-certs:/certs:ro"]
     depends_on:
       edge-pki:
         condition: service_completed_successfully
+      mongo:
+        condition: service_healthy
+  # Local demo credentials only; synthetic data.
+  mongo:
+    image: mongo:7.0
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: labgateway
+      MONGO_INITDB_ROOT_PASSWORD: labgateway
+    ports: ["127.0.0.1:${MONGO_PORT:-27017}:27017"]
+    volumes: ["mongo-data:/data/db"]
+    healthcheck:
+      test: ["CMD-SHELL", "mongosh --quiet --eval \"db.adminCommand('ping').ok\""]
+      interval: 5s
+      retries: 12
   admin-panel:
     build:
       context: .
@@ -32,8 +51,34 @@ services:
     environment:
       GATEWAY_URL: http://gateway:8080
       TURNAROUND_URL: http://ml:8100
+      DB_CONNECTION: mysql
+      DB_HOST: mysql
+      DB_PORT: "3306"
+      DB_DATABASE: clinic
+      DB_USERNAME: clinic
+      DB_PASSWORD: clinic
+      SESSION_DRIVER: database
     ports: ["8000:8000"]
-    depends_on: [gateway, ml]
+    depends_on:
+      gateway:
+        condition: service_started
+      ml:
+        condition: service_started
+      mysql:
+        condition: service_healthy
+  # Local demo credentials, synthetic data only.
+  mysql:
+    image: mysql:8.0
+    environment:
+      MYSQL_DATABASE: clinic
+      MYSQL_USER: clinic
+      MYSQL_PASSWORD: clinic
+      MYSQL_RANDOM_ROOT_PASSWORD: "yes"
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uclinic -pclinic --silent"]
+      interval: 5s
+      retries: 20
+      start_period: 20s
   web:
     build: ./web
     ports: ["8081:8080"]
@@ -131,7 +176,32 @@ services:
     command: ["seed", "--orthanc", "http://orthanc:8042", "--gateway", "http://gateway:8080", "--wait", "120"]
     depends_on: [orthanc, gateway]
     restart: "no"
+  # Local demo credentials only; synthetic data. No volume: the graph is rebuilt from the gateway.
+  neo4j:
+    image: neo4j:5.26-community
+    environment:
+      NEO4J_AUTH: neo4j/labgraph-demo
+    ports: ["7474:7474", "7687:7687"]
+    healthcheck:
+      test: ["CMD-SHELL", "cypher-shell -u neo4j -p labgraph-demo 'RETURN 1' || exit 1"]
+      interval: 10s
+      retries: 12
+      start_period: 20s
+  # Projects the gateway's FHIR patients and results into Neo4j every 5 s.
+  graph:
+    build: ./graph
+    command: ["project", "--watch", "5"]
+    environment:
+      GATEWAY_URL: http://gateway:8080
+      NEO4J_URI: bolt://neo4j:7687
+    restart: unless-stopped
+    depends_on:
+      neo4j:
+        condition: service_healthy
+      gateway:
+        condition: service_started
 volumes:
   edge-certs:
   edge-drop:
   edge-spool:
+  mongo-data:

@@ -13,6 +13,7 @@
     <PackageReference Include="Grpc.AspNetCore" Version="2.76.0" />
     <PackageReference Include="Hl7.Fhir.R4" Version="6.9.0" />
     <PackageReference Include="HotChocolate.AspNetCore" Version="14.3.0" />
+    <PackageReference Include="MongoDB.Driver" Version="3.11.2" />
   </ItemGroup>
 
   <ItemGroup>

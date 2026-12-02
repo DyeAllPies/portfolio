@@ -28,6 +28,7 @@ as **FHIR R4** resources to the apps and analytics downstream.
 | [`ml/report/`](ml/report/): statistics report on turnaround | R, Quarto, testthat | ✅ |
 | [`c-parser/`](c-parser/): allocation-free HL7 v2 parser, benchmarked against the C# one | C99, Make, ASan/UBSan | ✅ |
 | [`rust-hl7/`](rust-hl7/): HL7 v2 ORU^R01 validator in Rust, held to the gateway's by a shared fixture table, compiled to WebAssembly for the panel's upload check | Rust, wasm-bindgen, wasm-pack, cargo test, clippy, Node test runner | ✅ |
+| [`graph/`](graph/): Neo4j graph of patients, orders, results and analytes, projected from the gateway and queried with Cypher | Python, Neo4j 5, Cypher, neo4j driver, pytest against a real Neo4j, Docker Compose | ✅ |
 
 ## The gateway
 
@@ -72,6 +73,22 @@ Or with the .NET 8 SDK: `dotnet test` and `dotnet run --project src/LabGateway`.
 input), the validator (one case per rule), the ACK, the mapping (every field
 above, timestamps and offsets, determinism, a FHIR JSON round trip) and the
 HTTP API in process (`WebApplicationFactory`).
+
+### Where results are stored
+
+By default the gateway keeps FHIR resources in memory, so they are lost on
+restart. With `Storage__Backend=mongodb` and `Storage__MongoUrl` (optionally
+`Storage__MongoDatabase`, default `labgateway`) it keeps each FHIR resource in
+the collection `resources` (`_id` is `Type/id`, a `json` field holds the FHIR
+JSON) and every posted HL7 message verbatim in `raw_messages`.
+`Storage__Backend=dynamodb` with `Storage__RawBucket` is the AWS path (see
+`infra/aws/README.md`).
+
+`docker compose up --build gateway` runs the gateway on Mongo, and
+`docker compose exec mongo mongosh -u labgateway -p labgateway --authenticationDatabase admin labgateway --eval "db.raw_messages.countDocuments()"`
+shows the stored message. The Mongo tests need Docker (Testcontainers) or
+`MONGO_TEST_URL`, and are skipped without either unless `REQUIRE_MONGO_TESTS=1`.
+All data is synthetic; the compose credentials are local demo values.
 
 ## The engine
 
@@ -144,6 +161,8 @@ sent, without consent; run `node --test tests/js/analytics.test.mjs` in
 docker compose up --build
 # gateway on http://localhost:8080, panel on http://localhost:8000
 ```
+
+The compose demo runs the panel on MySQL 8 (service `mysql`, database `clinic`, user and password `clinic`: local demo credentials). Migrations run when the panel container starts, and sessions are kept in MySQL. The standalone image and the Cloud Run deploy stay on SQLite. The PHPUnit suite runs on SQLite and, in the `admin-panel` workflow's `test-mysql` job, on MySQL 8. Synthetic data only.
 
 ## Google Cloud deploy
 
@@ -435,6 +454,68 @@ wasm-pack build rust-hl7 --target web --release --out-dir ../admin-panel/public/
 run in the same Linux container.
 
 CI is `.github/workflows/rust-hl7.yml`.
+
+## The results graph
+
+`graph/` projects the gateway's FHIR patients and results into Neo4j. A projector reads the gateway's FHIR API and `MERGE`s nodes and relationships, so a replay changes nothing. Two Cypher queries read the graph: `shared-abnormal` lists the analytes at least two patients have an abnormal result of, and `trend` lists one patient's results of one analyte, oldest first.
+
+```mermaid
+flowchart LR
+    Patient -->|HAS_ORDER| Order
+    Order -->|CONTAINS| Observation
+    Patient -->|HAS_RESULT| Observation
+    Observation -->|OF_ANALYTE| Analyte
+```
+
+The compose demo starts Neo4j and the projector beside the gateway, posts the two synthetic samples and queries the graph (browser at http://localhost:7474, login `neo4j` / `labgraph-demo`, local demo credentials). All data is synthetic.
+
+```sh
+docker compose up --build neo4j gateway graph
+curl -fsS -X POST --data-binary @gateway/samples/oru_r01_cbc_glucose.hl7 http://localhost:8080/hl7/oru -o /dev/null
+curl -fsS -X POST --data-binary @graph/samples/oru_second_patient.hl7 http://localhost:8080/hl7/oru -o /dev/null
+docker compose run --rm graph query shared-abnormal
+docker compose run --rm graph query trend pat-SYNTHMRN-SYN000123 777-3
+```
+
+The projector runs every 5 s, so the queries answer within a few seconds of the posts. `shared-abnormal` printed:
+
+```json
+[
+  {
+    "loinc": "718-7",
+    "name": "Hemoglobin [Mass/volume] in Blood",
+    "patients": 2,
+    "patient_ids": [
+      "pat-SYNTHMRN-SYN000123",
+      "pat-SYNTHMRN-SYN000456"
+    ]
+  },
+  {
+    "loinc": "777-3",
+    "name": "Platelets [#/volume] in Blood by Automated count",
+    "patients": 2,
+    "patient_ids": [
+      "pat-SYNTHMRN-SYN000123",
+      "pat-SYNTHMRN-SYN000456"
+    ]
+  }
+]
+```
+
+and `trend` printed:
+
+```json
+[
+  {
+    "time": "2026-11-30T12:00:00-03:00",
+    "value": 452,
+    "unit": "10*3/uL",
+    "flag": "H"
+  }
+]
+```
+
+The tests in `graph/tests/` wipe the database they point at, so aim them only at a throwaway Neo4j with the demo credentials. CI is `.github/workflows/graph.yml`.
 
 ## License
 

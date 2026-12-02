@@ -1,6 +1,6 @@
 output "api_url" {
   description = "Invoke URL of the gateway, without a trailing slash."
-  value       = trimsuffix(aws_apigatewayv2_stage.default.invoke_url, "/")
+  value       = try(trimsuffix(aws_apigatewayv2_stage.default[0].invoke_url, "/"), "")
 }
 
 output "table_name" {

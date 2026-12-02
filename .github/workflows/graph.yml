@@ -1,0 +1,64 @@
+name: graph
+
+on:
+  push:
+    paths: ["graph/**", ".github/workflows/graph.yml", "compose.yaml", "gateway/**"]
+  pull_request:
+    paths: ["graph/**", ".github/workflows/graph.yml", "compose.yaml", "gateway/**"]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      neo4j:
+        image: neo4j:5.26-community
+        env:
+          NEO4J_AUTH: neo4j/labgraph-demo
+        ports: ["7687:7687"]
+        options: >-
+          --health-cmd "cypher-shell -u neo4j -p labgraph-demo 'RETURN 1'"
+          --health-interval 10s
+          --health-timeout 10s
+          --health-retries 12
+          --health-start-period 20s
+    defaults:
+      run:
+        working-directory: graph
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install -r requirements.txt
+      # Runs against the Neo4j service container; the gateway side is a mock transport over fixture bundles.
+      - run: python -m pytest -q
+        env:
+          NEO4J_URI: bolt://localhost:7687
+
+  compose:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker compose up -d --build neo4j gateway graph
+      - name: Post the two synthetic samples
+        run: |
+          for _ in $(seq 1 30); do
+            curl -fsS -X POST --data-binary @gateway/samples/oru_r01_cbc_glucose.hl7 http://localhost:8080/hl7/oru -o /dev/null && break
+            sleep 2
+          done
+          curl -fsS -X POST --data-binary @gateway/samples/oru_r01_cbc_glucose.hl7 http://localhost:8080/hl7/oru -o /dev/null
+          curl -fsS -X POST --data-binary @graph/samples/oru_second_patient.hl7 http://localhost:8080/hl7/oru -o /dev/null
+      - name: The graph shows the shared abnormal platelets
+        run: |
+          for _ in $(seq 1 12); do
+            out=$(docker compose run --rm graph query shared-abnormal || true)
+            echo "$out"
+            case "$out" in *'"777-3"'*) exit 0;; esac
+            sleep 5
+          done
+          exit 1
+      - name: Logs and teardown
+        if: always()
+        run: |
+          docker compose logs gateway graph neo4j
+          docker compose down -v

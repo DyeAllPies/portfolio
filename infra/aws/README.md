@@ -2,7 +2,7 @@
 
 The gateway on AWS Lambda behind an API Gateway HTTP API, with DynamoDB for results, S3 for raw messages, and a budget alert. Two Terraform stacks and two workflows.
 
-**Status: written and validated offline (`terraform fmt`, `validate`, `terraform test`, actionlint); never applied: the account is not upgraded; no live URL, no measured cost, no latency figure.** No `plan`, no `apply` and no AWS call has been made, and LocalStack was not used. All data is synthetic. Nothing here is a free-tier guarantee.
+**Status: written and validated offline (`terraform fmt`, `validate`, `terraform test`, actionlint), and applied, smoke-tested and destroyed on LocalStack locally (three fresh runs locally; the `localstack` job of `aws-validate` passed on GitHub on 2026-12-02, run 46950327008, commit `7ed2d36`); never applied to a real AWS account: the account is not upgraded; no live URL, no measured cost, no latency figure.** No `plan`, no `apply` and no call to AWS has been made; the LocalStack run talks only to an emulator on the runner (see "Run it on LocalStack"). All data is synthetic. Nothing here is a free-tier guarantee.
 
 ## What is built
 
@@ -60,6 +60,28 @@ Run `aws-deploy` with `teardown`. It runs `terraform destroy` on `infra/aws/` (t
 
 `budget_limit_usd` defaults to `0.01`, the smallest limit that AWS's own zero-spend budget template uses; `0` may be rejected, and only a live apply shows whether `0.01` is accepted. The budget emails `alert_email` when actual spend is above the limit. A budget notifies; it does not stop spending.
 
+## Run it on LocalStack
+
+The `localstack` job of `aws-validate` applies `infra/aws/` (not the bootstrap) to a LocalStack container, invokes the gateway function, checks the DynamoDB and S3 writes, destroys the stack and checks that nothing is left. No account, secret or LocalStack auth token is involved; the AWS key is the dummy `test`. Locally, with Docker, `terraform`, the AWS CLI, `jq` and `curl`:
+
+```sh
+docker run -d --name localstack -p 127.0.0.1:4566:4566 -v /var/run/docker.sock:/var/run/docker.sock localstack/localstack:4.14.0
+dotnet publish gateway/src/LabGateway -c Release -r linux-x64 --self-contained false -o gateway/out/publish
+(cd gateway/out/publish && zip -qr ../lambda.zip .)
+LAMBDA_ZIP="$PWD/gateway/out/lambda.zip" bash infra/aws/localstack/run.sh
+docker rm -f localstack
+```
+
+`infra/aws/localstack/run.sh` copies the `.tf` files to a temporary directory, adds an override file there (local state instead of the S3 backend, the provider pointed at LocalStack with the key `test`) and applies with `lambda_architecture=x86_64`, `create_budget=false`, `create_api=false` and `lambda_extra_env` set to the LocalStack endpoints. Nothing tracked changes, so the real deploy is untouched.
+
+What was measured on `localstack/localstack:4.14.0` (the newest tag that starts without an auth token: `2026.3.0`, `2026.4.0`, `2026.10.8`, `2026.11.1` and `2026.11.2` stop at start-up asking for `LOCALSTACK_AUTH_TOKEN`):
+
+- Ran: the `dotnet8` Lambda function in a container on `x86_64` (the runner is x86_64, hence `lambda_architecture`), DynamoDB, S3 with its public access block, lifecycle and encryption configuration, IAM, CloudWatch Logs and STS. All 10 resources of the stack applied and destroyed. The function reaches DynamoDB and S3 inside LocalStack through `AWS_ENDPOINT_URL` and `AWS_ENDPOINT_URL_S3`: one `POST /hl7/oru` left items in the table and one object under `raw/`, and `GET /fhir/Observation?patient=<id>` found the Observation. The script prints one `ok:` line per check, and the run was repeated on fresh containers.
+- Not exercised: API Gateway. `CreateApi` of `apigatewayv2` returns 501 in the community image, so the HTTP API, route, stage and invoke permission are left out (`create_api=false`) and the script invokes the function directly with hand-written payload format 2.0 events for `/health`, `/hl7/oru` and `/fhir/Observation`. The API Terraform is validated and has plan tests only.
+- Not exercised: the budget. `CreateBudget` of `budgets` returns 501, so the job passes `create_budget=false`.
+
+LocalStack is an emulator: this proves the Terraform applies and the gateway runs on the Lambda runtime and writes both stores, not that the IAM policies or the deploy role are right, nor how AWS behaves (throttling, the real budget alert, cold-start time).
+
 ## Validate locally
 
 ```sh
@@ -67,6 +89,7 @@ terraform fmt -check -recursive infra/aws
 (cd infra/aws/bootstrap && terraform init -backend=false -input=false && terraform validate)
 (cd infra/aws && terraform init -backend=false -input=false && terraform validate)
 (cd infra/aws && terraform test)
+LAMBDA_ZIP=<absolute path of lambda.zip> bash infra/aws/localstack/run.sh   # needs a LocalStack container, see above
 ```
 
-`terraform test` uses a mocked provider (`infra/aws/tests/`) and checks that `alert_email` rejects an empty or malformed address. An empty `AWS_DEPLOY_ROLE_ARN` skips every `aws-deploy` job (the job-level `if`), so the first step does not check it; an empty `AWS_TFSTATE_BUCKET` or `AWS_ALERT_EMAIL` fails that first step. The `aws-validate` workflow runs the same, plus actionlint, on every change under `infra/aws/` or `.github/workflows/aws-*.yml`. It has no AWS step and no `id-token` permission. Each stack's `.terraform.lock.hcl` is committed with the hashes of four platforms.
+`terraform test` uses a mocked provider (`infra/aws/tests/`) and checks that `alert_email` rejects an empty or malformed address and that `create_budget` and `create_api` leave their resources out when false and keep them by default. An empty `AWS_DEPLOY_ROLE_ARN` skips every `aws-deploy` job (the job-level `if`), so the first step does not check it; an empty `AWS_TFSTATE_BUCKET` or `AWS_ALERT_EMAIL` fails that first step. The `aws-validate` workflow runs the same, plus actionlint, on every change under `infra/aws/` or `.github/workflows/aws-*.yml`. It has no AWS step and no `id-token` permission. Each stack's `.terraform.lock.hcl` is committed with the hashes of four platforms.

@@ -4,6 +4,13 @@ Releases of the public repository. Each section is a release's notes; work not y
 
 ## Unreleased
 
+## v0.1.2
+
+- `gateway/`: MongoDB result and raw-message stores, chosen by `Storage:Backend=mongodb`, a `mongo` compose service, Testcontainers tests (skipped without Docker), CI runs them.
+- `graph/`: Neo4j graph of patients, orders, results and analytes, projected from the gateway's FHIR API (`python -m labgraph project`) and queried with Cypher (`shared-abnormal`, `trend`), a `neo4j` and a `graph` compose service. CI is `graph.yml`: the tests against a Neo4j service container, and a compose job that posts two synthetic messages and queries the graph.
+- `admin-panel/`, `compose.yaml`: the panel runs on MySQL 8 in the compose demo (migrations on start) and its PHPUnit suite runs on MySQL 8 in CI beside SQLite.
+- `infra/aws/`, `.github/workflows/aws-validate.yml`: new `localstack` job applies `infra/aws` to a LocalStack container (`localstack/localstack:4.14.0`, no account, secret or auth token), invokes the gateway function, checks the DynamoDB and S3 writes, destroys the stack and checks nothing is left (`infra/aws/localstack/run.sh`). Three variables, `lambda_architecture`, `lambda_extra_env` and `create_budget`, and a fourth, `create_api`, with plan tests; every default keeps the AWS deploy unchanged. Exercised: the `dotnet8` Lambda function, DynamoDB, S3, IAM, CloudWatch Logs and STS. Not exercised: API Gateway (`apigatewayv2` and `budgets` are not in the community image, so the function is invoked directly and the budget is left out) and the real AWS account.
+
 ## v0.1.1
 
 - `.github/workflows/` (module CI): `web.yml`, `portal.yml`, `ml-turnaround.yml`, `ml-report.yml`, `ml-imaging.yml` and `imaging.yml` were missing from the v0.1.0 tree, so the public repository had no CI for `web/`, `portal/`, `ml/` or `imaging/`, and the v0.1.0 notes cited three workflow files it did not contain. They are now published with the modules they test.

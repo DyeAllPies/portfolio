@@ -49,3 +49,32 @@ variable "throttle_rate" {
   type        = number
   default     = 5
 }
+
+variable "lambda_architecture" {
+  description = "Lambda instruction set: arm64 (the deploy) or x86_64."
+  type        = string
+  default     = "arm64"
+
+  validation {
+    condition     = contains(["arm64", "x86_64"], var.lambda_architecture)
+    error_message = "lambda_architecture must be arm64 or x86_64."
+  }
+}
+
+variable "lambda_extra_env" {
+  description = "Extra environment variables of the function."
+  type        = map(string)
+  default     = {}
+}
+
+variable "create_budget" {
+  description = "Create the budget alert. False only where the budgets API is not available."
+  type        = bool
+  default     = true
+}
+
+variable "create_api" {
+  description = "Create the HTTP API. False only where the apigatewayv2 API is not available."
+  type        = bool
+  default     = true
+}

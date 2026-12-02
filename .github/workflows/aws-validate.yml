@@ -1,8 +1,9 @@
 name: aws-validate
 
 # Offline checks of the Terraform under infra/aws and of the aws-* workflows.
-# No AWS step, no secret and no OIDC token permission: nothing here can reach an
-# AWS account.
+# The validate job has no AWS step. The localstack job talks only to a LocalStack
+# container on the runner, with the dummy key "test". The workflow has no secret
+# and no OIDC token permission: nothing here can reach an AWS account.
 
 on:
   push:
@@ -42,3 +43,39 @@ jobs:
         run: terraform test
       - name: actionlint
         run: docker run --rm -v "$PWD:/repo" -w /repo rhysd/actionlint:1.7.7 -color
+
+  localstack:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+      - name: publish and zip the gateway
+        run: |
+          dotnet publish gateway/src/LabGateway -c Release -r linux-x64 --self-contained false -o gateway/out/publish
+          cd gateway/out/publish && zip -qr ../lambda.zip .
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.10.x
+      - name: start LocalStack
+        run: |
+          docker run -d --name localstack -p 127.0.0.1:4566:4566 -v /var/run/docker.sock:/var/run/docker.sock localstack/localstack:4.14.0
+          for _ in $(seq 1 60); do
+            if curl -fs http://localhost:4566/_localstack/health >/dev/null; then
+              exit 0
+            fi
+            sleep 2
+          done
+          echo "LocalStack did not become healthy" >&2
+          exit 1
+      - name: apply, smoke test and destroy on LocalStack
+        run: LAMBDA_ZIP="$GITHUB_WORKSPACE/gateway/out/lambda.zip" bash infra/aws/localstack/run.sh
+      - name: LocalStack log and clean-up
+        if: always()
+        run: |
+          if [ "${{ job.status }}" != "success" ]; then
+            docker logs localstack 2>&1 | tail -n 80
+          fi
+          docker rm -f localstack

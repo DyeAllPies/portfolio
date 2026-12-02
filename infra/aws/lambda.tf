@@ -53,7 +53,7 @@ resource "aws_lambda_function" "gateway" {
   function_name    = local.function_name
   role             = aws_iam_role.lambda.arn
   runtime          = "dotnet8"
-  architectures    = ["arm64"]
+  architectures    = [var.lambda_architecture]
   handler          = "LabGateway"
   filename         = var.lambda_zip
   source_code_hash = filebase64sha256(var.lambda_zip)
@@ -61,11 +61,11 @@ resource "aws_lambda_function" "gateway" {
   timeout          = 30
 
   environment {
-    variables = {
+    variables = merge(var.lambda_extra_env, {
       Storage__Backend     = "dynamodb"
       Storage__DynamoTable = aws_dynamodb_table.results.name
       Storage__RawBucket   = aws_s3_bucket.raw.bucket
-    }
+    })
   }
 
   depends_on = [aws_cloudwatch_log_group.lambda]
