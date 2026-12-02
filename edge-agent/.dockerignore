@@ -1,0 +1,4 @@
+test/
+**/*_test.go
+*.md
+.git

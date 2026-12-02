@@ -1,0 +1,37 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "card6",
+  "position": {
+    "x": 916,
+    "y": 16,
+    "z": 6000,
+    "width": 170,
+    "height": 100
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "results"
+                    }
+                  },
+                  "Property": "P90 TAT (min)"
+                }
+              },
+              "queryRef": "results.P90 TAT (min)",
+              "nativeQueryRef": "P90 TAT (min)"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

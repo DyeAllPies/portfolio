@@ -1,0 +1,16 @@
+bin/
+obj/
+*.user
+.vs/
+TestResults/
+billing/out/
+.terraform/
+*.tfstate*
+.env
+*.exe
+c-parser/test_hl7
+c-parser/test_hl7_asan
+c-parser/bench
+rust-hl7/target/
+rust-hl7/pkg/
+!rust-hl7/src/bin/

@@ -1,0 +1,34 @@
+name: rust-hl7
+
+on:
+  push:
+    paths:
+      - "rust-hl7/**"
+      - "gateway/tests/LabGateway.Tests/Fixtures/validator-cases.json"
+      - ".github/workflows/rust-hl7.yml"
+  pull_request:
+    paths:
+      - "rust-hl7/**"
+      - "gateway/tests/LabGateway.Tests/Fixtures/validator-cases.json"
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup target add wasm32-unknown-unknown
+      - run: rustup component add clippy
+      - run: cargo test --locked
+        working-directory: rust-hl7
+      - run: cargo clippy --locked --all-targets -- -D warnings
+        working-directory: rust-hl7
+      - run: cargo clippy --locked --target wasm32-unknown-unknown -- -D warnings
+        working-directory: rust-hl7
+      - run: cargo install wasm-pack --version 0.15.1 --locked
+      # --target web, not nodejs: js/wasm.test.mjs imports initSync, which only the web glue exports.
+      - run: wasm-pack build rust-hl7 --target web --release --out-dir pkg --out-name hl7_validator
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: node --test js/wasm.test.mjs
+        working-directory: rust-hl7

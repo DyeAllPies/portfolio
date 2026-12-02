@@ -1,0 +1,19 @@
+name: c-parser
+
+on:
+  push:
+    paths: ["c-parser/**", ".github/workflows/c-parser.yml"]
+  pull_request:
+    paths: ["c-parser/**"]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: c-parser
+    steps:
+      - uses: actions/checkout@v4
+      - run: make test
+      - run: make asan
+      - run: make bench

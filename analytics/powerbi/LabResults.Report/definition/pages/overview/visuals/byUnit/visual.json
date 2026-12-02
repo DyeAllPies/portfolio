@@ -1,0 +1,171 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "byUnit",
+  "position": {
+    "x": 16,
+    "y": 132,
+    "z": 8000,
+    "width": 1248,
+    "height": 170
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "results"
+                    }
+                  },
+                  "Property": "care_unit"
+                }
+              },
+              "queryRef": "results.care_unit",
+              "nativeQueryRef": "care_unit"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "results"
+                    }
+                  },
+                  "Property": "Results"
+                }
+              },
+              "queryRef": "results.Results",
+              "nativeQueryRef": "Results"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "results"
+                    }
+                  },
+                  "Property": "Orders"
+                }
+              },
+              "queryRef": "results.Orders",
+              "nativeQueryRef": "Orders"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "results"
+                    }
+                  },
+                  "Property": "Patients"
+                }
+              },
+              "queryRef": "results.Patients",
+              "nativeQueryRef": "Patients"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "results"
+                    }
+                  },
+                  "Property": "Abnormal Results"
+                }
+              },
+              "queryRef": "results.Abnormal Results",
+              "nativeQueryRef": "Abnormal Results"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "results"
+                    }
+                  },
+                  "Property": "Abnormal Rate"
+                }
+              },
+              "queryRef": "results.Abnormal Rate",
+              "nativeQueryRef": "Abnormal Rate"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "results"
+                    }
+                  },
+                  "Property": "Median TAT (min)"
+                }
+              },
+              "queryRef": "results.Median TAT (min)",
+              "nativeQueryRef": "Median TAT (min)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "results"
+                    }
+                  },
+                  "Property": "P90 TAT (min)"
+                }
+              },
+              "queryRef": "results.P90 TAT (min)",
+              "nativeQueryRef": "P90 TAT (min)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "results"
+                    }
+                  },
+                  "Property": "Within Target %"
+                }
+              },
+              "queryRef": "results.Within Target %",
+              "nativeQueryRef": "Within Target %"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'By care unit'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

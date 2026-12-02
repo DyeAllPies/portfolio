@@ -1,0 +1,129 @@
+{
+  "config": {
+    "alpha": 1.0,
+    "base_weights": "mobilenet_v2_1.0_224_no_top.h5",
+    "batch": 64,
+    "early_stopping": "val_auc, patience 5",
+    "head": "standardise, dropout 0.2, dense 1 sigmoid",
+    "img_size": 224,
+    "max_epochs": 30,
+    "optimizer": "adam 1e-3"
+  },
+  "seed": 42,
+  "split": "train rows: StratifiedGroupKFold(n_splits=7, shuffle=True, random_state=42), groups=patient, fold 0 is val; test is the dataset's own",
+  "splits": {
+    "test": {
+      "images": 624,
+      "normal": 234,
+      "patients": 431,
+      "pneumonia": 390
+    },
+    "train": {
+      "images": 4485,
+      "normal": 1156,
+      "patients": 2272,
+      "pneumonia": 3329
+    },
+    "val": {
+      "images": 747,
+      "normal": 193,
+      "patients": 378,
+      "pneumonia": 554
+    }
+  },
+  "test": {
+    "accuracy": 0.866987,
+    "brier": 0.060565,
+    "confusion": {
+      "fn": 0,
+      "fp": 83,
+      "tn": 151,
+      "tp": 390
+    },
+    "precision": 0.824524,
+    "reliability": [
+      {
+        "mean_predicted": 0.007803,
+        "n": 125,
+        "observed_rate": 0.0
+      },
+      {
+        "mean_predicted": 0.270569,
+        "n": 125,
+        "observed_rate": 0.272
+      },
+      {
+        "mean_predicted": 0.823685,
+        "n": 125,
+        "observed_rate": 0.88
+      },
+      {
+        "mean_predicted": 0.956035,
+        "n": 125,
+        "observed_rate": 0.992
+      },
+      {
+        "mean_predicted": 0.991018,
+        "n": 124,
+        "observed_rate": 0.983871
+      }
+    ],
+    "roc_auc": 0.97197,
+    "sensitivity": 1.0,
+    "specificity": 0.645299
+  },
+  "test_auc_ci95": [
+    0.959592,
+    0.983455
+  ],
+  "test_majority_class_accuracy": 0.625,
+  "threshold": 0.092315,
+  "val": {
+    "accuracy": 0.978581,
+    "brier": 0.051616,
+    "confusion": {
+      "fn": 7,
+      "fp": 9,
+      "tn": 184,
+      "tp": 547
+    },
+    "precision": 0.983813,
+    "reliability": [
+      {
+        "mean_predicted": 0.001719,
+        "n": 150,
+        "observed_rate": 0.02
+      },
+      {
+        "mean_predicted": 0.375418,
+        "n": 150,
+        "observed_rate": 0.693333
+      },
+      {
+        "mean_predicted": 0.882951,
+        "n": 149,
+        "observed_rate": 1.0
+      },
+      {
+        "mean_predicted": 0.962424,
+        "n": 149,
+        "observed_rate": 1.0
+      },
+      {
+        "mean_predicted": 0.991593,
+        "n": 149,
+        "observed_rate": 1.0
+      }
+    ],
+    "roc_auc": 0.995081,
+    "sensitivity": 0.987365,
+    "specificity": 0.953368
+  },
+  "versions": {
+    "keras": "3.15.1",
+    "numpy": "2.5.5",
+    "python": "3.13.7",
+    "scikit-learn": "1.8.0",
+    "tensorflow": "2.22.0"
+  }
+}

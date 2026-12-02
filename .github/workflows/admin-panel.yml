@@ -1,0 +1,42 @@
+name: admin-panel
+
+on:
+  push:
+    paths: ["admin-panel/**", "rust-hl7/**", ".github/workflows/admin-panel.yml"]
+  pull_request:
+    paths: ["admin-panel/**", "rust-hl7/**"]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: admin-panel
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.4"
+          coverage: none
+      - run: composer install --no-interaction --prefer-dist
+      - run: cp .env.example .env && php artisan key:generate
+      - run: php artisan test
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: node --test tests/js/analytics.test.mjs tests/js/precheck.test.mjs
+      - run: docker build -f admin-panel/Dockerfile -t clinic-panel .
+        working-directory: .
+      - run: docker run -d --name clinic-panel -p 127.0.0.1:8000:8000 clinic-panel
+        working-directory: .
+      - run: curl -fsS --retry 30 --retry-all-errors --retry-delay 2 http://127.0.0.1:8000/upload
+      - run: npm ci
+        working-directory: admin-panel/e2e
+      - run: npx playwright install --with-deps chromium
+        working-directory: admin-panel/e2e
+      - run: npm run e2e
+        working-directory: admin-panel/e2e
+      - if: failure()
+        run: docker logs clinic-panel
+      - if: always()
+        run: docker rm -f clinic-panel

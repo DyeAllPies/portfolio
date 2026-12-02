@@ -1,0 +1,25 @@
+# Replaces the local builds in compose.yaml with the published images.
+# Use: docker compose -f compose.yaml -f compose.ghcr.yaml pull
+# then: docker compose -f compose.yaml -f compose.ghcr.yaml up -d --no-build
+# IMAGE_OWNER (lower case) and IMAGE_TAG are required.
+services:
+  gateway:
+    image: ghcr.io/${IMAGE_OWNER:?set IMAGE_OWNER}/lab-gateway:${IMAGE_TAG:?set IMAGE_TAG}
+  admin-panel:
+    image: ghcr.io/${IMAGE_OWNER:?set IMAGE_OWNER}/lab-admin-panel:${IMAGE_TAG:?set IMAGE_TAG}
+  web:
+    image: ghcr.io/${IMAGE_OWNER:?set IMAGE_OWNER}/lab-web:${IMAGE_TAG:?set IMAGE_TAG}
+  portal-api:
+    image: ghcr.io/${IMAGE_OWNER:?set IMAGE_OWNER}/lab-portal-api:${IMAGE_TAG:?set IMAGE_TAG}
+  portal-web:
+    image: ghcr.io/${IMAGE_OWNER:?set IMAGE_OWNER}/lab-portal-web:${IMAGE_TAG:?set IMAGE_TAG}
+  mcp:
+    image: ghcr.io/${IMAGE_OWNER:?set IMAGE_OWNER}/lab-mcp:${IMAGE_TAG:?set IMAGE_TAG}
+  edge-pki:
+    image: ghcr.io/${IMAGE_OWNER:?set IMAGE_OWNER}/lab-edge-agent:${IMAGE_TAG:?set IMAGE_TAG}
+  edge-agent:
+    image: ghcr.io/${IMAGE_OWNER:?set IMAGE_OWNER}/lab-edge-agent:${IMAGE_TAG:?set IMAGE_TAG}
+  ml:
+    image: ghcr.io/${IMAGE_OWNER:?set IMAGE_OWNER}/lab-ml:${IMAGE_TAG:?set IMAGE_TAG}
+  imaging-seed:
+    image: ghcr.io/${IMAGE_OWNER:?set IMAGE_OWNER}/lab-imaging:${IMAGE_TAG:?set IMAGE_TAG}

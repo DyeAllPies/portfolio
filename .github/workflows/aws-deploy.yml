@@ -1,0 +1,191 @@
+name: aws-deploy
+
+# Deploys the gateway to AWS Lambda behind an API Gateway HTTP API, with
+# DynamoDB and S3, through GitHub OIDC (no stored key). Manual only: choose
+# plan, deploy or teardown. Inert until the repository variable
+# AWS_DEPLOY_ROLE_ARN is set; AWS_TFSTATE_BUCKET and AWS_ALERT_EMAIL are
+# required too, AWS_REGION is optional. Written and validated offline, not run
+# against AWS. The role and the state bucket come from infra/aws/bootstrap.
+
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        description: What to do
+        type: choice
+        options:
+          - plan
+          - deploy
+          - teardown
+        default: plan
+
+concurrency:
+  group: aws-deploy
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+env:
+  AWS_REGION: ${{ vars.AWS_REGION || 'us-east-1' }}
+
+jobs:
+  deploy:
+    if: vars.AWS_DEPLOY_ROLE_ARN != '' && inputs.action != 'teardown'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - name: check the repository variables
+        env:
+          BUCKET: ${{ vars.AWS_TFSTATE_BUCKET }}
+          EMAIL: ${{ vars.AWS_ALERT_EMAIL }}
+        run: |
+          for name in BUCKET EMAIL; do
+            if [ -z "${!name}" ]; then
+              echo "a required repository variable is empty (AWS_TFSTATE_BUCKET, AWS_ALERT_EMAIL): $name" >&2
+              exit 1
+            fi
+          done
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+      - name: publish and zip the gateway
+        run: |
+          dotnet publish gateway/src/LabGateway -c Release -r linux-arm64 --self-contained false -o gateway/out/publish
+          cd gateway/out/publish && zip -qr ../lambda.zip .
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.10.x
+      - name: terraform init
+        working-directory: infra/aws
+        env:
+          TFSTATE_BUCKET: ${{ vars.AWS_TFSTATE_BUCKET }}
+        run: |
+          terraform init -input=false \
+            -backend-config="bucket=$TFSTATE_BUCKET" \
+            -backend-config="key=gateway/terraform.tfstate" \
+            -backend-config="region=$AWS_REGION" \
+            -backend-config="use_lockfile=true"
+      - name: terraform plan
+        working-directory: infra/aws
+        env:
+          ALERT_EMAIL: ${{ vars.AWS_ALERT_EMAIL }}
+        run: |
+          terraform plan -input=false -out=tfplan \
+            -var "region=$AWS_REGION" \
+            -var "alert_email=$ALERT_EMAIL"
+      - name: terraform apply
+        if: inputs.action == 'deploy'
+        working-directory: infra/aws
+        run: terraform apply -input=false tfplan
+      - name: smoke test the deployed gateway
+        if: inputs.action == 'deploy'
+        working-directory: infra/aws
+        run: |
+          base="$(terraform output -raw api_url)"
+          hdr="Content-Type: x-application/hl7-v2+er7"
+          sample="$GITHUB_WORKSPACE/gateway/samples/oru_r01_cbc_glucose.hl7"
+          out="$RUNNER_TEMP/smoke"
+          mkdir -p "$out"
+
+          curl -fsS --retry 10 --retry-all-errors --retry-delay 5 "$base/health" -o "$out/health.json"
+          jq -e '.status == "ok"' "$out/health.json"
+
+          curl -fsS --retry 3 --retry-all-errors --retry-delay 5 \
+            -X POST "$base/hl7/oru" -H "$hdr" --data-binary "@$sample" -o "$out/bundle.json"
+          jq -e '.resourceType == "Bundle" and any(.entry[]; .resource.resourceType == "Observation")' "$out/bundle.json"
+
+          patient="$(jq -r '[.entry[] | select(.resource.resourceType == "Patient")][0].resource.id' "$out/bundle.json")"
+          if [ -z "$patient" ] || [ "$patient" = "null" ]; then
+            echo "no Patient entry in the posted Bundle" >&2
+            exit 1
+          fi
+          curl -fsS "$base/fhir/Observation?patient=$patient" -o "$out/search.json"
+          jq -e '.total > 0 and .entry[0].resource.resourceType == "Observation"' "$out/search.json"
+
+          {
+            echo "- url: $base"
+            echo "- GET /health: status ok"
+            echo "- POST /hl7/oru: Bundle with Observation entries"
+            echo "- GET /fhir/Observation?patient=$patient: $(jq '.total' "$out/search.json") found"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  teardown:
+    if: vars.AWS_DEPLOY_ROLE_ARN != '' && inputs.action == 'teardown'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - name: check the repository variables
+        env:
+          BUCKET: ${{ vars.AWS_TFSTATE_BUCKET }}
+          EMAIL: ${{ vars.AWS_ALERT_EMAIL }}
+        run: |
+          for name in BUCKET EMAIL; do
+            if [ -z "${!name}" ]; then
+              echo "a required repository variable is empty (AWS_TFSTATE_BUCKET, AWS_ALERT_EMAIL): $name" >&2
+              exit 1
+            fi
+          done
+      - uses: actions/checkout@v4
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.10.x
+      - name: terraform init
+        working-directory: infra/aws
+        env:
+          TFSTATE_BUCKET: ${{ vars.AWS_TFSTATE_BUCKET }}
+        run: |
+          terraform init -input=false \
+            -backend-config="bucket=$TFSTATE_BUCKET" \
+            -backend-config="key=gateway/terraform.tfstate" \
+            -backend-config="region=$AWS_REGION" \
+            -backend-config="use_lockfile=true"
+      - name: terraform destroy
+        working-directory: infra/aws
+        env:
+          ALERT_EMAIL: ${{ vars.AWS_ALERT_EMAIL }}
+        run: |
+          # destroy still evaluates lambda_zip, so give it a file that exists
+          placeholder="$RUNNER_TEMP/placeholder.zip"
+          (cd "$RUNNER_TEMP" && mkdir -p empty && cd empty && touch .keep && zip -q ../placeholder.zip .keep)
+          terraform destroy -input=false -auto-approve \
+            -var "region=$AWS_REGION" \
+            -var "alert_email=$ALERT_EMAIL" \
+            -var "lambda_zip=$placeholder"
+      - name: check nothing is left
+        working-directory: infra/aws
+        run: |
+          # The tagging API lists only taggable resource types and can lag
+          # behind a delete, so an empty answer is a hint, not proof that the
+          # account is clean.
+          state="$(terraform state list)"
+          if [ -n "$state" ]; then
+            echo "state still holds resources:" >&2
+            echo "$state" >&2
+            exit 1
+          fi
+          for try in 1 2 3; do
+            left="$(aws resourcegroupstaggingapi get-resources --tag-filters Key=owner,Values=lab-aws --query 'ResourceTagMappingList[].ResourceARN' --output text)"
+            if [ -z "$left" ]; then
+              echo "no resource tagged owner=lab-aws is listed"
+              exit 0
+            fi
+            echo "try $try: still listed: $left"
+            if [ "$try" -lt 3 ]; then sleep 20; fi
+          done
+          echo "resources tagged owner=lab-aws are still listed:" >&2
+          echo "$left" >&2
+          exit 1

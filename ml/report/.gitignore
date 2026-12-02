@@ -1,0 +1,7 @@
+_output/
+.quarto/
+*_files/
+.Rproj.user/
+
+/.quarto/
+**/*.quarto_ipynb

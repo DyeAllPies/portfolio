@@ -1,0 +1,21 @@
+name: billing
+
+on:
+  push:
+    paths: ["billing/**", "analytics/results.csv", ".github/workflows/billing.yml"]
+  pull_request:
+    paths: ["billing/**", "analytics/results.csv"]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: billing
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "8.0.x"
+      - run: dotnet test -c Release --nologo
+      - run: dotnet run -c Release --project src/Billing -- --orders ../analytics/results.csv --out out

@@ -1,0 +1,957 @@
+observation_id,patient_id,order_id,care_unit,loinc,test,value,unit,ref_low,ref_high,flag,status,collected_at,resulted_at
+GEN00001-1-1,pat-SYNTHMRN-SYN000036,ORD00001,Outpatient,718-7,Hemoglobin [Mass/volume] in Blood,14.2,g/dL,12.0,15.5,N,final,2026-11-10T07:54:00-03:00,2026-11-10T12:18:59-03:00
+GEN00001-1-2,pat-SYNTHMRN-SYN000036,ORD00001,Outpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,7.2,10*3/uL,4.5,11.0,N,final,2026-11-10T07:54:00-03:00,2026-11-10T12:18:59-03:00
+GEN00001-1-3,pat-SYNTHMRN-SYN000036,ORD00001,Outpatient,777-3,Platelets [#/volume] in Blood by Automated count,189.7,10*3/uL,150,450,N,final,2026-11-10T07:54:00-03:00,2026-11-10T12:18:59-03:00
+GEN00002-1-1,pat-SYNTHMRN-SYN000012,ORD00002,Outpatient,718-7,Hemoglobin [Mass/volume] in Blood,13.6,g/dL,12.0,15.5,N,final,2026-11-07T13:12:00-03:00,2026-11-07T18:20:44-03:00
+GEN00002-1-2,pat-SYNTHMRN-SYN000012,ORD00002,Outpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,8.4,10*3/uL,4.5,11.0,N,final,2026-11-07T13:12:00-03:00,2026-11-07T18:20:44-03:00
+GEN00002-1-3,pat-SYNTHMRN-SYN000012,ORD00002,Outpatient,777-3,Platelets [#/volume] in Blood by Automated count,400.0,10*3/uL,150,450,N,final,2026-11-07T13:12:00-03:00,2026-11-07T18:20:44-03:00
+GEN00003-1-1,pat-SYNTHMRN-SYN000076,ORD00003,Outpatient,718-7,Hemoglobin [Mass/volume] in Blood,11.6,g/dL,12.0,15.5,L,final,2026-11-04T13:09:00-03:00,2026-11-04T18:45:31-03:00
+GEN00003-1-2,pat-SYNTHMRN-SYN000076,ORD00003,Outpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,8.6,10*3/uL,4.5,11.0,N,final,2026-11-04T13:09:00-03:00,2026-11-04T18:45:31-03:00
+GEN00003-1-3,pat-SYNTHMRN-SYN000076,ORD00003,Outpatient,777-3,Platelets [#/volume] in Blood by Automated count,360.7,10*3/uL,150,450,N,final,2026-11-04T13:09:00-03:00,2026-11-04T18:45:31-03:00
+GEN00004-1-1,pat-SYNTHMRN-SYN000044,ORD00004,Outpatient,718-7,Hemoglobin [Mass/volume] in Blood,14.6,g/dL,12.0,15.5,N,final,2026-10-18T08:39:00-03:00,2026-10-18T12:54:11-03:00
+GEN00004-1-2,pat-SYNTHMRN-SYN000044,ORD00004,Outpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,6.4,10*3/uL,4.5,11.0,N,final,2026-10-18T08:39:00-03:00,2026-10-18T12:54:11-03:00
+GEN00004-1-3,pat-SYNTHMRN-SYN000044,ORD00004,Outpatient,777-3,Platelets [#/volume] in Blood by Automated count,342.1,10*3/uL,150,450,N,final,2026-10-18T08:39:00-03:00,2026-10-18T12:54:11-03:00
+GEN00005-1-1,pat-SYNTHMRN-SYN000016,ORD00005,Outpatient,2345-7,Glucose [Mass/volume] in Serum or Plasma,111.8,mg/dL,70,99,H,final,2026-10-03T18:27:00-03:00,2026-10-03T22:15:18-03:00
+GEN00006-1-1,pat-SYNTHMRN-SYN000047,ORD00006,Emergency,718-7,Hemoglobin [Mass/volume] in Blood,13.1,g/dL,12.0,15.5,N,final,2026-11-23T16:43:00-03:00,2026-11-23T17:26:38-03:00
+GEN00006-1-2,pat-SYNTHMRN-SYN000047,ORD00006,Emergency,6690-2,Leukocytes [#/volume] in Blood by Automated count,7.7,10*3/uL,4.5,11.0,N,final,2026-11-23T16:43:00-03:00,2026-11-23T17:26:38-03:00
+GEN00006-1-3,pat-SYNTHMRN-SYN000047,ORD00006,Emergency,777-3,Platelets [#/volume] in Blood by Automated count,355.5,10*3/uL,150,450,N,final,2026-11-23T16:43:00-03:00,2026-11-23T17:26:38-03:00
+GEN00007-1-1,pat-SYNTHMRN-SYN000049,ORD00007,Inpatient,718-7,Hemoglobin [Mass/volume] in Blood,12.5,g/dL,12.0,15.5,N,final,2026-10-06T09:58:00-03:00,2026-10-06T11:31:39-03:00
+GEN00007-1-2,pat-SYNTHMRN-SYN000049,ORD00007,Inpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,6.4,10*3/uL,4.5,11.0,N,final,2026-10-06T09:58:00-03:00,2026-10-06T11:31:39-03:00
+GEN00007-1-3,pat-SYNTHMRN-SYN000049,ORD00007,Inpatient,777-3,Platelets [#/volume] in Blood by Automated count,329.9,10*3/uL,150,450,N,final,2026-10-06T09:58:00-03:00,2026-10-06T11:31:39-03:00
+GEN00008-1-1,pat-SYNTHMRN-SYN000010,ORD00008,Inpatient,718-7,Hemoglobin [Mass/volume] in Blood,15.9,g/dL,12.0,15.5,H,final,2026-10-18T17:58:00-03:00,2026-10-18T21:31:11-03:00
+GEN00008-1-2,pat-SYNTHMRN-SYN000010,ORD00008,Inpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,8.5,10*3/uL,4.5,11.0,N,final,2026-10-18T17:58:00-03:00,2026-10-18T21:31:11-03:00
+GEN00008-1-3,pat-SYNTHMRN-SYN000010,ORD00008,Inpatient,777-3,Platelets [#/volume] in Blood by Automated count,356.9,10*3/uL,150,450,N,final,2026-10-18T17:58:00-03:00,2026-10-18T21:31:11-03:00
+GEN00009-1-1,pat-SYNTHMRN-SYN000029,ORD00009,Emergency,2345-7,Glucose [Mass/volume] in Serum or Plasma,70.0,mg/dL,70,99,N,final,2026-11-29T16:55:00-03:00,2026-11-29T18:19:00-03:00
+GEN00010-1-1,pat-SYNTHMRN-SYN000052,ORD00010,Inpatient,718-7,Hemoglobin [Mass/volume] in Blood,17.3,g/dL,12.0,15.5,H,final,2026-10-15T06:32:00-03:00,2026-10-15T08:56:23-03:00
+GEN00010-1-2,pat-SYNTHMRN-SYN000052,ORD00010,Inpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,8.8,10*3/uL,4.5,11.0,N,final,2026-10-15T06:32:00-03:00,2026-10-15T08:56:23-03:00
+GEN00010-1-3,pat-SYNTHMRN-SYN000052,ORD00010,Inpatient,777-3,Platelets [#/volume] in Blood by Automated count,241.2,10*3/uL,150,450,N,final,2026-10-15T06:32:00-03:00,2026-10-15T08:56:23-03:00
+GEN00011-1-1,pat-SYNTHMRN-SYN000059,ORD00011,Outpatient,718-7,Hemoglobin [Mass/volume] in Blood,15.6,g/dL,12.0,15.5,H,final,2026-11-11T14:31:00-03:00,2026-11-11T19:59:45-03:00
+GEN00011-1-2,pat-SYNTHMRN-SYN000059,ORD00011,Outpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,3.9,10*3/uL,4.5,11.0,L,final,2026-11-11T14:31:00-03:00,2026-11-11T19:59:45-03:00
+GEN00011-1-3,pat-SYNTHMRN-SYN000059,ORD00011,Outpatient,777-3,Platelets [#/volume] in Blood by Automated count,257.8,10*3/uL,150,450,N,final,2026-11-11T14:31:00-03:00,2026-11-11T19:59:45-03:00
+GEN00012-1-1,pat-SYNTHMRN-SYN000029,ORD00012,Outpatient,2345-7,Glucose [Mass/volume] in Serum or Plasma,112.0,mg/dL,70,99,H,final,2026-10-28T15:57:00-03:00,2026-10-28T21:00:14-03:00
+GEN00013-1-1,pat-SYNTHMRN-SYN000020,ORD00013,Inpatient,718-7,Hemoglobin [Mass/volume] in Blood,12.0,g/dL,12.0,15.5,N,final,2026-11-18T06:48:00-03:00,2026-11-18T08:59:29-03:00
+GEN00013-1-2,pat-SYNTHMRN-SYN000020,ORD00013,Inpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,9.4,10*3/uL,4.5,11.0,N,final,2026-11-18T06:48:00-03:00,2026-11-18T08:59:29-03:00
+GEN00013-1-3,pat-SYNTHMRN-SYN000020,ORD00013,Inpatient,777-3,Platelets [#/volume] in Blood by Automated count,320.5,10*3/uL,150,450,N,final,2026-11-18T06:48:00-03:00,2026-11-18T08:59:29-03:00
+GEN00014-1-1,pat-SYNTHMRN-SYN000071,ORD00014,Outpatient,2345-7,Glucose [Mass/volume] in Serum or Plasma,98.1,mg/dL,70,99,N,final,2026-10-30T15:01:00-03:00,2026-10-30T21:14:49-03:00
+GEN00015-1-1,pat-SYNTHMRN-SYN000044,ORD00015,Emergency,718-7,Hemoglobin [Mass/volume] in Blood,14.3,g/dL,12.0,15.5,N,final,2026-11-13T15:09:00-03:00,2026-11-13T15:38:06-03:00
+GEN00015-1-2,pat-SYNTHMRN-SYN000044,ORD00015,Emergency,6690-2,Leukocytes [#/volume] in Blood by Automated count,11.7,10*3/uL,4.5,11.0,H,final,2026-11-13T15:09:00-03:00,2026-11-13T15:38:06-03:00
+GEN00015-1-3,pat-SYNTHMRN-SYN000044,ORD00015,Emergency,777-3,Platelets [#/volume] in Blood by Automated count,243.2,10*3/uL,150,450,N,final,2026-11-13T15:09:00-03:00,2026-11-13T15:38:06-03:00
+GEN00016-1-1,pat-SYNTHMRN-SYN000065,ORD00016,Emergency,2345-7,Glucose [Mass/volume] in Serum or Plasma,85.0,mg/dL,70,99,N,final,2026-10-17T14:32:00-03:00,2026-10-17T15:47:45-03:00
+GEN00017-1-1,pat-SYNTHMRN-SYN000020,ORD00017,Emergency,718-7,Hemoglobin [Mass/volume] in Blood,17.0,g/dL,12.0,15.5,H,final,2026-11-10T14:39:00-03:00,2026-11-10T15:44:35-03:00
+GEN00017-1-2,pat-SYNTHMRN-SYN000020,ORD00017,Emergency,6690-2,Leukocytes [#/volume] in Blood by Automated count,11.8,10*3/uL,4.5,11.0,H,final,2026-11-10T14:39:00-03:00,2026-11-10T15:44:35-03:00
+GEN00017-1-3,pat-SYNTHMRN-SYN000020,ORD00017,Emergency,777-3,Platelets [#/volume] in Blood by Automated count,206.1,10*3/uL,150,450,N,final,2026-11-10T14:39:00-03:00,2026-11-10T15:44:35-03:00
+GEN00018-1-1,pat-SYNTHMRN-SYN000015,ORD00018,Outpatient,2345-7,Glucose [Mass/volume] in Serum or Plasma,72.5,mg/dL,70,99,N,final,2026-11-08T11:31:00-03:00,2026-11-08T19:47:36-03:00
+GEN00019-1-1,pat-SYNTHMRN-SYN000073,ORD00019,Outpatient,2345-7,Glucose [Mass/volume] in Serum or Plasma,106.6,mg/dL,70,99,H,final,2026-10-20T10:05:00-03:00,2026-10-20T15:28:12-03:00
+GEN00020-1-1,pat-SYNTHMRN-SYN000017,ORD00020,Emergency,718-7,Hemoglobin [Mass/volume] in Blood,13.9,g/dL,12.0,15.5,N,final,2026-10-05T18:58:00-03:00,2026-10-05T19:23:20-03:00
+GEN00020-1-2,pat-SYNTHMRN-SYN000017,ORD00020,Emergency,6690-2,Leukocytes [#/volume] in Blood by Automated count,7.0,10*3/uL,4.5,11.0,N,final,2026-10-05T18:58:00-03:00,2026-10-05T19:23:20-03:00
+GEN00020-1-3,pat-SYNTHMRN-SYN000017,ORD00020,Emergency,777-3,Platelets [#/volume] in Blood by Automated count,451.6,10*3/uL,150,450,H,final,2026-10-05T18:58:00-03:00,2026-10-05T19:23:20-03:00
+GEN00021-1-1,pat-SYNTHMRN-SYN000026,ORD00021,Inpatient,2345-7,Glucose [Mass/volume] in Serum or Plasma,111.9,mg/dL,70,99,H,final,2026-10-28T09:36:00-03:00,2026-10-28T10:45:31-03:00
+GEN00022-1-1,pat-SYNTHMRN-SYN000058,ORD00022,Inpatient,718-7,Hemoglobin [Mass/volume] in Blood,15.0,g/dL,12.0,15.5,N,final,2026-10-24T13:28:00-03:00,2026-10-24T16:24:27-03:00
+GEN00022-1-2,pat-SYNTHMRN-SYN000058,ORD00022,Inpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,6.0,10*3/uL,4.5,11.0,N,final,2026-10-24T13:28:00-03:00,2026-10-24T16:24:27-03:00
+GEN00022-1-3,pat-SYNTHMRN-SYN000058,ORD00022,Inpatient,777-3,Platelets [#/volume] in Blood by Automated count,259.5,10*3/uL,150,450,N,final,2026-10-24T13:28:00-03:00,2026-10-24T16:24:27-03:00
+GEN00023-1-1,pat-SYNTHMRN-SYN000008,ORD00023,Outpatient,718-7,Hemoglobin [Mass/volume] in Blood,11.8,g/dL,12.0,15.5,L,final,2026-10-15T06:07:00-03:00,2026-10-15T12:24:55-03:00
+GEN00023-1-2,pat-SYNTHMRN-SYN000008,ORD00023,Outpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,8.9,10*3/uL,4.5,11.0,N,final,2026-10-15T06:07:00-03:00,2026-10-15T12:24:55-03:00
+GEN00023-1-3,pat-SYNTHMRN-SYN000008,ORD00023,Outpatient,777-3,Platelets [#/volume] in Blood by Automated count,315.4,10*3/uL,150,450,N,final,2026-10-15T06:07:00-03:00,2026-10-15T12:24:55-03:00
+GEN00024-1-1,pat-SYNTHMRN-SYN000017,ORD00024,Outpatient,2345-7,Glucose [Mass/volume] in Serum or Plasma,80.1,mg/dL,70,99,N,final,2026-11-12T14:17:00-03:00,2026-11-12T19:38:21-03:00
+GEN00025-1-1,pat-SYNTHMRN-SYN000053,ORD00025,Outpatient,718-7,Hemoglobin [Mass/volume] in Blood,14.6,g/dL,12.0,15.5,N,final,2026-10-16T19:23:00-03:00,2026-10-17T00:36:10-03:00
+GEN00025-1-2,pat-SYNTHMRN-SYN000053,ORD00025,Outpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,5.2,10*3/uL,4.5,11.0,N,final,2026-10-16T19:23:00-03:00,2026-10-17T00:36:10-03:00
+GEN00025-1-3,pat-SYNTHMRN-SYN000053,ORD00025,Outpatient,777-3,Platelets [#/volume] in Blood by Automated count,331.5,10*3/uL,150,450,N,final,2026-10-16T19:23:00-03:00,2026-10-17T00:36:10-03:00
+GEN00026-1-1,pat-SYNTHMRN-SYN000013,ORD00026,Emergency,718-7,Hemoglobin [Mass/volume] in Blood,10.8,g/dL,12.0,15.5,L,final,2026-11-16T06:55:00-03:00,2026-11-16T07:36:08-03:00
+GEN00026-1-2,pat-SYNTHMRN-SYN000013,ORD00026,Emergency,6690-2,Leukocytes [#/volume] in Blood by Automated count,8.5,10*3/uL,4.5,11.0,N,final,2026-11-16T06:55:00-03:00,2026-11-16T07:36:08-03:00
+GEN00026-1-3,pat-SYNTHMRN-SYN000013,ORD00026,Emergency,777-3,Platelets [#/volume] in Blood by Automated count,323.1,10*3/uL,150,450,N,final,2026-11-16T06:55:00-03:00,2026-11-16T07:36:08-03:00
+GEN00027-1-1,pat-SYNTHMRN-SYN000024,ORD00027,Outpatient,718-7,Hemoglobin [Mass/volume] in Blood,17.2,g/dL,12.0,15.5,H,final,2026-11-04T13:39:00-03:00,2026-11-04T17:39:13-03:00
+GEN00027-1-2,pat-SYNTHMRN-SYN000024,ORD00027,Outpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,3.3,10*3/uL,4.5,11.0,L,final,2026-11-04T13:39:00-03:00,2026-11-04T17:39:13-03:00
+GEN00027-1-3,pat-SYNTHMRN-SYN000024,ORD00027,Outpatient,777-3,Platelets [#/volume] in Blood by Automated count,345.6,10*3/uL,150,450,N,final,2026-11-04T13:39:00-03:00,2026-11-04T17:39:13-03:00
+GEN00028-1-1,pat-SYNTHMRN-SYN000070,ORD00028,Outpatient,2345-7,Glucose [Mass/volume] in Serum or Plasma,88.0,mg/dL,70,99,N,final,2026-11-05T07:40:00-03:00,2026-11-05T14:48:14-03:00
+GEN00029-1-1,pat-SYNTHMRN-SYN000063,ORD00029,Outpatient,718-7,Hemoglobin [Mass/volume] in Blood,11.0,g/dL,12.0,15.5,L,final,2026-11-24T10:02:00-03:00,2026-11-24T16:01:32-03:00
+GEN00029-1-2,pat-SYNTHMRN-SYN000063,ORD00029,Outpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,7.5,10*3/uL,4.5,11.0,N,final,2026-11-24T10:02:00-03:00,2026-11-24T16:01:32-03:00
+GEN00029-1-3,pat-SYNTHMRN-SYN000063,ORD00029,Outpatient,777-3,Platelets [#/volume] in Blood by Automated count,294.5,10*3/uL,150,450,N,final,2026-11-24T10:02:00-03:00,2026-11-24T16:01:32-03:00
+GEN00030-1-1,pat-SYNTHMRN-SYN000059,ORD00030,Inpatient,718-7,Hemoglobin [Mass/volume] in Blood,11.2,g/dL,12.0,15.5,L,final,2026-10-25T10:31:00-03:00,2026-10-25T12:47:38-03:00
+GEN00030-1-2,pat-SYNTHMRN-SYN000059,ORD00030,Inpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,8.1,10*3/uL,4.5,11.0,N,final,2026-10-25T10:31:00-03:00,2026-10-25T12:47:38-03:00
+GEN00030-1-3,pat-SYNTHMRN-SYN000059,ORD00030,Inpatient,777-3,Platelets [#/volume] in Blood by Automated count,174.8,10*3/uL,150,450,N,final,2026-10-25T10:31:00-03:00,2026-10-25T12:47:38-03:00
+GEN00031-1-1,pat-SYNTHMRN-SYN000028,ORD00031,Outpatient,2345-7,Glucose [Mass/volume] in Serum or Plasma,85.3,mg/dL,70,99,N,final,2026-11-01T08:38:00-03:00,2026-11-01T12:04:48-03:00
+GEN00032-1-1,pat-SYNTHMRN-SYN000075,ORD00032,Outpatient,718-7,Hemoglobin [Mass/volume] in Blood,12.6,g/dL,12.0,15.5,N,final,2026-11-17T11:21:00-03:00,2026-11-17T16:51:24-03:00
+GEN00032-1-2,pat-SYNTHMRN-SYN000075,ORD00032,Outpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,9.9,10*3/uL,4.5,11.0,N,final,2026-11-17T11:21:00-03:00,2026-11-17T16:51:24-03:00
+GEN00032-1-3,pat-SYNTHMRN-SYN000075,ORD00032,Outpatient,777-3,Platelets [#/volume] in Blood by Automated count,323.3,10*3/uL,150,450,N,final,2026-11-17T11:21:00-03:00,2026-11-17T16:51:24-03:00
+GEN00033-1-1,pat-SYNTHMRN-SYN000009,ORD00033,Outpatient,2345-7,Glucose [Mass/volume] in Serum or Plasma,105.1,mg/dL,70,99,H,final,2026-11-24T09:10:00-03:00,2026-11-24T13:13:56-03:00
+GEN00034-1-1,pat-SYNTHMRN-SYN000077,ORD00034,Outpatient,718-7,Hemoglobin [Mass/volume] in Blood,14.8,g/dL,12.0,15.5,N,final,2026-11-26T15:43:00-03:00,2026-11-26T21:29:59-03:00
+GEN00034-1-2,pat-SYNTHMRN-SYN000077,ORD00034,Outpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,5.6,10*3/uL,4.5,11.0,N,final,2026-11-26T15:43:00-03:00,2026-11-26T21:29:59-03:00
+GEN00034-1-3,pat-SYNTHMRN-SYN000077,ORD00034,Outpatient,777-3,Platelets [#/volume] in Blood by Automated count,262.2,10*3/uL,150,450,N,final,2026-11-26T15:43:00-03:00,2026-11-26T21:29:59-03:00
+GEN00035-1-1,pat-SYNTHMRN-SYN000041,ORD00035,Emergency,718-7,Hemoglobin [Mass/volume] in Blood,15.1,g/dL,12.0,15.5,N,final,2026-10-17T09:29:00-03:00,2026-10-17T10:05:53-03:00
+GEN00035-1-2,pat-SYNTHMRN-SYN000041,ORD00035,Emergency,6690-2,Leukocytes [#/volume] in Blood by Automated count,6.8,10*3/uL,4.5,11.0,N,final,2026-10-17T09:29:00-03:00,2026-10-17T10:05:53-03:00
+GEN00035-1-3,pat-SYNTHMRN-SYN000041,ORD00035,Emergency,777-3,Platelets [#/volume] in Blood by Automated count,356.3,10*3/uL,150,450,N,final,2026-10-17T09:29:00-03:00,2026-10-17T10:05:53-03:00
+GEN00036-1-1,pat-SYNTHMRN-SYN000080,ORD00036,Outpatient,2345-7,Glucose [Mass/volume] in Serum or Plasma,95.8,mg/dL,70,99,N,final,2026-11-18T07:14:00-03:00,2026-11-18T11:46:45-03:00
+GEN00037-1-1,pat-SYNTHMRN-SYN000045,ORD00037,Outpatient,2345-7,Glucose [Mass/volume] in Serum or Plasma,84.1,mg/dL,70,99,N,final,2026-10-14T14:38:00-03:00,2026-10-14T19:36:33-03:00
+GEN00038-1-1,pat-SYNTHMRN-SYN000039,ORD00038,Inpatient,718-7,Hemoglobin [Mass/volume] in Blood,13.4,g/dL,12.0,15.5,N,final,2026-10-11T13:28:00-03:00,2026-10-11T17:41:23-03:00
+GEN00038-1-2,pat-SYNTHMRN-SYN000039,ORD00038,Inpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,11.5,10*3/uL,4.5,11.0,H,final,2026-10-11T13:28:00-03:00,2026-10-11T17:41:23-03:00
+GEN00038-1-3,pat-SYNTHMRN-SYN000039,ORD00038,Inpatient,777-3,Platelets [#/volume] in Blood by Automated count,297.2,10*3/uL,150,450,N,final,2026-10-11T13:28:00-03:00,2026-10-11T17:41:23-03:00
+GEN00039-1-1,pat-SYNTHMRN-SYN000018,ORD00039,Outpatient,718-7,Hemoglobin [Mass/volume] in Blood,11.9,g/dL,12.0,15.5,L,final,2026-10-20T17:19:00-03:00,2026-10-20T23:05:26-03:00
+GEN00039-1-2,pat-SYNTHMRN-SYN000018,ORD00039,Outpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,8.4,10*3/uL,4.5,11.0,N,final,2026-10-20T17:19:00-03:00,2026-10-20T23:05:26-03:00
+GEN00039-1-3,pat-SYNTHMRN-SYN000018,ORD00039,Outpatient,777-3,Platelets [#/volume] in Blood by Automated count,343.9,10*3/uL,150,450,N,final,2026-10-20T17:19:00-03:00,2026-10-20T23:05:26-03:00
+GEN00040-1-1,pat-SYNTHMRN-SYN000034,ORD00040,Outpatient,718-7,Hemoglobin [Mass/volume] in Blood,17.1,g/dL,12.0,15.5,H,final,2026-10-14T18:14:00-03:00,2026-10-14T22:12:42-03:00
+GEN00040-1-2,pat-SYNTHMRN-SYN000034,ORD00040,Outpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,10.4,10*3/uL,4.5,11.0,N,final,2026-10-14T18:14:00-03:00,2026-10-14T22:12:42-03:00
+GEN00040-1-3,pat-SYNTHMRN-SYN000034,ORD00040,Outpatient,777-3,Platelets [#/volume] in Blood by Automated count,325.6,10*3/uL,150,450,N,final,2026-10-14T18:14:00-03:00,2026-10-14T22:12:42-03:00
+GEN00041-1-1,pat-SYNTHMRN-SYN000043,ORD00041,Outpatient,2345-7,Glucose [Mass/volume] in Serum or Plasma,85.4,mg/dL,70,99,N,final,2026-11-23T10:43:00-03:00,2026-11-23T14:00:21-03:00
+GEN00042-1-1,pat-SYNTHMRN-SYN000055,ORD00042,Emergency,718-7,Hemoglobin [Mass/volume] in Blood,16.1,g/dL,12.0,15.5,H,final,2026-11-17T13:32:00-03:00,2026-11-17T14:45:56-03:00
+GEN00042-1-2,pat-SYNTHMRN-SYN000055,ORD00042,Emergency,6690-2,Leukocytes [#/volume] in Blood by Automated count,6.9,10*3/uL,4.5,11.0,N,final,2026-11-17T13:32:00-03:00,2026-11-17T14:45:56-03:00
+GEN00042-1-3,pat-SYNTHMRN-SYN000055,ORD00042,Emergency,777-3,Platelets [#/volume] in Blood by Automated count,247.6,10*3/uL,150,450,N,final,2026-11-17T13:32:00-03:00,2026-11-17T14:45:56-03:00
+GEN00043-1-1,pat-SYNTHMRN-SYN000019,ORD00043,Emergency,718-7,Hemoglobin [Mass/volume] in Blood,14.0,g/dL,12.0,15.5,N,final,2026-10-03T12:18:00-03:00,2026-10-03T13:41:16-03:00
+GEN00043-1-2,pat-SYNTHMRN-SYN000019,ORD00043,Emergency,6690-2,Leukocytes [#/volume] in Blood by Automated count,12.8,10*3/uL,4.5,11.0,H,final,2026-10-03T12:18:00-03:00,2026-10-03T13:41:16-03:00
+GEN00043-1-3,pat-SYNTHMRN-SYN000019,ORD00043,Emergency,777-3,Platelets [#/volume] in Blood by Automated count,202.6,10*3/uL,150,450,N,final,2026-10-03T12:18:00-03:00,2026-10-03T13:41:16-03:00
+GEN00044-1-1,pat-SYNTHMRN-SYN000032,ORD00044,Outpatient,2345-7,Glucose [Mass/volume] in Serum or Plasma,114.3,mg/dL,70,99,H,final,2026-10-03T12:06:00-03:00,2026-10-03T16:10:38-03:00
+GEN00045-1-1,pat-SYNTHMRN-SYN000020,ORD00045,Inpatient,2345-7,Glucose [Mass/volume] in Serum or Plasma,106.7,mg/dL,70,99,H,final,2026-11-25T12:56:00-03:00,2026-11-25T14:58:04-03:00
+GEN00046-1-1,pat-SYNTHMRN-SYN000053,ORD00046,Outpatient,718-7,Hemoglobin [Mass/volume] in Blood,12.2,g/dL,12.0,15.5,N,final,2026-11-21T19:50:00-03:00,2026-11-22T01:17:05-03:00
+GEN00046-1-2,pat-SYNTHMRN-SYN000053,ORD00046,Outpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,11.0,10*3/uL,4.5,11.0,N,final,2026-11-21T19:50:00-03:00,2026-11-22T01:17:05-03:00
+GEN00046-1-3,pat-SYNTHMRN-SYN000053,ORD00046,Outpatient,777-3,Platelets [#/volume] in Blood by Automated count,229.3,10*3/uL,150,450,N,final,2026-11-21T19:50:00-03:00,2026-11-22T01:17:05-03:00
+GEN00047-1-1,pat-SYNTHMRN-SYN000035,ORD00047,Inpatient,718-7,Hemoglobin [Mass/volume] in Blood,12.1,g/dL,12.0,15.5,N,final,2026-11-25T18:32:00-03:00,2026-11-25T20:19:34-03:00
+GEN00047-1-2,pat-SYNTHMRN-SYN000035,ORD00047,Inpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,9.8,10*3/uL,4.5,11.0,N,final,2026-11-25T18:32:00-03:00,2026-11-25T20:19:34-03:00
+GEN00047-1-3,pat-SYNTHMRN-SYN000035,ORD00047,Inpatient,777-3,Platelets [#/volume] in Blood by Automated count,311.7,10*3/uL,150,450,N,final,2026-11-25T18:32:00-03:00,2026-11-25T20:19:34-03:00
+GEN00048-1-1,pat-SYNTHMRN-SYN000045,ORD00048,Inpatient,718-7,Hemoglobin [Mass/volume] in Blood,12.5,g/dL,12.0,15.5,N,final,2026-10-13T19:56:00-03:00,2026-10-13T22:04:29-03:00
+GEN00048-1-2,pat-SYNTHMRN-SYN000045,ORD00048,Inpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,8.8,10*3/uL,4.5,11.0,N,final,2026-10-13T19:56:00-03:00,2026-10-13T22:04:29-03:00
+GEN00048-1-3,pat-SYNTHMRN-SYN000045,ORD00048,Inpatient,777-3,Platelets [#/volume] in Blood by Automated count,297.8,10*3/uL,150,450,N,final,2026-10-13T19:56:00-03:00,2026-10-13T22:04:29-03:00
+GEN00049-1-1,pat-SYNTHMRN-SYN000036,ORD00049,Inpatient,718-7,Hemoglobin [Mass/volume] in Blood,13.5,g/dL,12.0,15.5,N,final,2026-10-22T10:45:00-03:00,2026-10-22T11:41:44-03:00
+GEN00049-1-2,pat-SYNTHMRN-SYN000036,ORD00049,Inpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,8.5,10*3/uL,4.5,11.0,N,final,2026-10-22T10:45:00-03:00,2026-10-22T11:41:44-03:00
+GEN00049-1-3,pat-SYNTHMRN-SYN000036,ORD00049,Inpatient,777-3,Platelets [#/volume] in Blood by Automated count,230.3,10*3/uL,150,450,N,final,2026-10-22T10:45:00-03:00,2026-10-22T11:41:44-03:00
+GEN00050-1-1,pat-SYNTHMRN-SYN000034,ORD00050,Inpatient,718-7,Hemoglobin [Mass/volume] in Blood,13.3,g/dL,12.0,15.5,N,final,2026-10-02T07:58:00-03:00,2026-10-02T10:30:04-03:00
+GEN00050-1-2,pat-SYNTHMRN-SYN000034,ORD00050,Inpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,9.2,10*3/uL,4.5,11.0,N,final,2026-10-02T07:58:00-03:00,2026-10-02T10:30:04-03:00
+GEN00050-1-3,pat-SYNTHMRN-SYN000034,ORD00050,Inpatient,777-3,Platelets [#/volume] in Blood by Automated count,343.8,10*3/uL,150,450,N,final,2026-10-02T07:58:00-03:00,2026-10-02T10:30:04-03:00
+GEN00051-1-1,pat-SYNTHMRN-SYN000078,ORD00051,Outpatient,2345-7,Glucose [Mass/volume] in Serum or Plasma,121.6,mg/dL,70,99,H,final,2026-11-16T19:25:00-03:00,2026-11-17T01:39:35-03:00
+GEN00052-1-1,pat-SYNTHMRN-SYN000056,ORD00052,Outpatient,718-7,Hemoglobin [Mass/volume] in Blood,12.7,g/dL,12.0,15.5,N,final,2026-10-13T10:20:00-03:00,2026-10-13T15:53:14-03:00
+GEN00052-1-2,pat-SYNTHMRN-SYN000056,ORD00052,Outpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,6.7,10*3/uL,4.5,11.0,N,final,2026-10-13T10:20:00-03:00,2026-10-13T15:53:14-03:00
+GEN00052-1-3,pat-SYNTHMRN-SYN000056,ORD00052,Outpatient,777-3,Platelets [#/volume] in Blood by Automated count,160.7,10*3/uL,150,450,N,final,2026-10-13T10:20:00-03:00,2026-10-13T15:53:14-03:00
+GEN00053-1-1,pat-SYNTHMRN-SYN000009,ORD00053,Outpatient,2345-7,Glucose [Mass/volume] in Serum or Plasma,84.0,mg/dL,70,99,N,final,2026-11-12T09:21:00-03:00,2026-11-12T15:04:06-03:00
+GEN00054-1-1,pat-SYNTHMRN-SYN000039,ORD00054,Emergency,718-7,Hemoglobin [Mass/volume] in Blood,12.4,g/dL,12.0,15.5,N,final,2026-11-12T08:07:00-03:00,2026-11-12T08:45:01-03:00
+GEN00054-1-2,pat-SYNTHMRN-SYN000039,ORD00054,Emergency,6690-2,Leukocytes [#/volume] in Blood by Automated count,6.5,10*3/uL,4.5,11.0,N,final,2026-11-12T08:07:00-03:00,2026-11-12T08:45:01-03:00
+GEN00054-1-3,pat-SYNTHMRN-SYN000039,ORD00054,Emergency,777-3,Platelets [#/volume] in Blood by Automated count,193.8,10*3/uL,150,450,N,final,2026-11-12T08:07:00-03:00,2026-11-12T08:45:01-03:00
+GEN00055-1-1,pat-SYNTHMRN-SYN000049,ORD00055,Emergency,2345-7,Glucose [Mass/volume] in Serum or Plasma,81.7,mg/dL,70,99,N,final,2026-10-13T13:10:00-03:00,2026-10-13T14:12:50-03:00
+GEN00056-1-1,pat-SYNTHMRN-SYN000001,ORD00056,Emergency,718-7,Hemoglobin [Mass/volume] in Blood,16.3,g/dL,12.0,15.5,H,final,2026-10-20T12:55:00-03:00,2026-10-20T13:46:50-03:00
+GEN00056-1-2,pat-SYNTHMRN-SYN000001,ORD00056,Emergency,6690-2,Leukocytes [#/volume] in Blood by Automated count,5.9,10*3/uL,4.5,11.0,N,final,2026-10-20T12:55:00-03:00,2026-10-20T13:46:50-03:00
+GEN00056-1-3,pat-SYNTHMRN-SYN000001,ORD00056,Emergency,777-3,Platelets [#/volume] in Blood by Automated count,246.2,10*3/uL,150,450,N,final,2026-10-20T12:55:00-03:00,2026-10-20T13:46:50-03:00
+GEN00057-1-1,pat-SYNTHMRN-SYN000066,ORD00057,Emergency,718-7,Hemoglobin [Mass/volume] in Blood,11.9,g/dL,12.0,15.5,L,final,2026-10-29T13:32:00-03:00,2026-10-29T14:39:50-03:00
+GEN00057-1-2,pat-SYNTHMRN-SYN000066,ORD00057,Emergency,6690-2,Leukocytes [#/volume] in Blood by Automated count,7.8,10*3/uL,4.5,11.0,N,final,2026-10-29T13:32:00-03:00,2026-10-29T14:39:50-03:00
+GEN00057-1-3,pat-SYNTHMRN-SYN000066,ORD00057,Emergency,777-3,Platelets [#/volume] in Blood by Automated count,319.5,10*3/uL,150,450,N,final,2026-10-29T13:32:00-03:00,2026-10-29T14:39:50-03:00
+GEN00058-1-1,pat-SYNTHMRN-SYN000043,ORD00058,Emergency,718-7,Hemoglobin [Mass/volume] in Blood,13.3,g/dL,12.0,15.5,N,final,2026-11-02T17:19:00-03:00,2026-11-02T18:15:00-03:00
+GEN00058-1-2,pat-SYNTHMRN-SYN000043,ORD00058,Emergency,6690-2,Leukocytes [#/volume] in Blood by Automated count,5.9,10*3/uL,4.5,11.0,N,final,2026-11-02T17:19:00-03:00,2026-11-02T18:15:00-03:00
+GEN00058-1-3,pat-SYNTHMRN-SYN000043,ORD00058,Emergency,777-3,Platelets [#/volume] in Blood by Automated count,424.7,10*3/uL,150,450,N,final,2026-11-02T17:19:00-03:00,2026-11-02T18:15:00-03:00
+GEN00059-1-1,pat-SYNTHMRN-SYN000061,ORD00059,Outpatient,718-7,Hemoglobin [Mass/volume] in Blood,11.8,g/dL,12.0,15.5,L,final,2026-10-10T06:25:00-03:00,2026-10-10T12:16:01-03:00
+GEN00059-1-2,pat-SYNTHMRN-SYN000061,ORD00059,Outpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,9.6,10*3/uL,4.5,11.0,N,final,2026-10-10T06:25:00-03:00,2026-10-10T12:16:01-03:00
+GEN00059-1-3,pat-SYNTHMRN-SYN000061,ORD00059,Outpatient,777-3,Platelets [#/volume] in Blood by Automated count,221.3,10*3/uL,150,450,N,final,2026-10-10T06:25:00-03:00,2026-10-10T12:16:01-03:00
+GEN00060-1-1,pat-SYNTHMRN-SYN000052,ORD00060,Outpatient,718-7,Hemoglobin [Mass/volume] in Blood,13.5,g/dL,12.0,15.5,N,final,2026-11-15T17:53:00-03:00,2026-11-15T23:22:05-03:00
+GEN00060-1-2,pat-SYNTHMRN-SYN000052,ORD00060,Outpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,7.4,10*3/uL,4.5,11.0,N,final,2026-11-15T17:53:00-03:00,2026-11-15T23:22:05-03:00
+GEN00060-1-3,pat-SYNTHMRN-SYN000052,ORD00060,Outpatient,777-3,Platelets [#/volume] in Blood by Automated count,152.8,10*3/uL,150,450,N,final,2026-11-15T17:53:00-03:00,2026-11-15T23:22:05-03:00
+GEN00061-1-1,pat-SYNTHMRN-SYN000023,ORD00061,Outpatient,2345-7,Glucose [Mass/volume] in Serum or Plasma,77.0,mg/dL,70,99,N,final,2026-10-07T19:17:00-03:00,2026-10-07T22:45:42-03:00
+GEN00062-1-1,pat-SYNTHMRN-SYN000016,ORD00062,Inpatient,718-7,Hemoglobin [Mass/volume] in Blood,11.3,g/dL,12.0,15.5,L,final,2026-11-05T10:15:00-03:00,2026-11-05T12:34:47-03:00
+GEN00062-1-2,pat-SYNTHMRN-SYN000016,ORD00062,Inpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,10.4,10*3/uL,4.5,11.0,N,final,2026-11-05T10:15:00-03:00,2026-11-05T12:34:47-03:00
+GEN00062-1-3,pat-SYNTHMRN-SYN000016,ORD00062,Inpatient,777-3,Platelets [#/volume] in Blood by Automated count,281.8,10*3/uL,150,450,N,final,2026-11-05T10:15:00-03:00,2026-11-05T12:34:47-03:00
+GEN00063-1-1,pat-SYNTHMRN-SYN000065,ORD00063,Emergency,718-7,Hemoglobin [Mass/volume] in Blood,12.6,g/dL,12.0,15.5,N,final,2026-11-18T13:33:00-03:00,2026-11-18T14:32:16-03:00
+GEN00063-1-2,pat-SYNTHMRN-SYN000065,ORD00063,Emergency,6690-2,Leukocytes [#/volume] in Blood by Automated count,9.8,10*3/uL,4.5,11.0,N,final,2026-11-18T13:33:00-03:00,2026-11-18T14:32:16-03:00
+GEN00063-1-3,pat-SYNTHMRN-SYN000065,ORD00063,Emergency,777-3,Platelets [#/volume] in Blood by Automated count,423.9,10*3/uL,150,450,N,final,2026-11-18T13:33:00-03:00,2026-11-18T14:32:16-03:00
+GEN00064-1-1,pat-SYNTHMRN-SYN000036,ORD00064,Emergency,2345-7,Glucose [Mass/volume] in Serum or Plasma,92.6,mg/dL,70,99,N,final,2026-10-29T10:25:00-03:00,2026-10-29T10:48:05-03:00
+GEN00065-1-1,pat-SYNTHMRN-SYN000037,ORD00065,Outpatient,718-7,Hemoglobin [Mass/volume] in Blood,16.5,g/dL,12.0,15.5,H,final,2026-10-18T13:30:00-03:00,2026-10-18T16:58:17-03:00
+GEN00065-1-2,pat-SYNTHMRN-SYN000037,ORD00065,Outpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,8.5,10*3/uL,4.5,11.0,N,final,2026-10-18T13:30:00-03:00,2026-10-18T16:58:17-03:00
+GEN00065-1-3,pat-SYNTHMRN-SYN000037,ORD00065,Outpatient,777-3,Platelets [#/volume] in Blood by Automated count,312.2,10*3/uL,150,450,N,final,2026-10-18T13:30:00-03:00,2026-10-18T16:58:17-03:00
+GEN00066-1-1,pat-SYNTHMRN-SYN000028,ORD00066,Outpatient,718-7,Hemoglobin [Mass/volume] in Blood,14.7,g/dL,12.0,15.5,N,final,2026-10-25T17:50:00-03:00,2026-10-25T21:23:00-03:00
+GEN00066-1-2,pat-SYNTHMRN-SYN000028,ORD00066,Outpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,6.1,10*3/uL,4.5,11.0,N,final,2026-10-25T17:50:00-03:00,2026-10-25T21:23:00-03:00
+GEN00066-1-3,pat-SYNTHMRN-SYN000028,ORD00066,Outpatient,777-3,Platelets [#/volume] in Blood by Automated count,317.5,10*3/uL,150,450,N,final,2026-10-25T17:50:00-03:00,2026-10-25T21:23:00-03:00
+GEN00067-1-1,pat-SYNTHMRN-SYN000075,ORD00067,Inpatient,2345-7,Glucose [Mass/volume] in Serum or Plasma,100.5,mg/dL,70,99,H,final,2026-10-27T12:38:00-03:00,2026-10-27T16:03:56-03:00
+GEN00068-1-1,pat-SYNTHMRN-SYN000046,ORD00068,Outpatient,718-7,Hemoglobin [Mass/volume] in Blood,15.8,g/dL,12.0,15.5,H,final,2026-11-06T12:29:00-03:00,2026-11-06T14:12:33-03:00
+GEN00068-1-2,pat-SYNTHMRN-SYN000046,ORD00068,Outpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,8.8,10*3/uL,4.5,11.0,N,final,2026-11-06T12:29:00-03:00,2026-11-06T14:12:33-03:00
+GEN00068-1-3,pat-SYNTHMRN-SYN000046,ORD00068,Outpatient,777-3,Platelets [#/volume] in Blood by Automated count,204.6,10*3/uL,150,450,N,final,2026-11-06T12:29:00-03:00,2026-11-06T14:12:33-03:00
+GEN00069-1-1,pat-SYNTHMRN-SYN000029,ORD00069,Emergency,718-7,Hemoglobin [Mass/volume] in Blood,15.4,g/dL,12.0,15.5,N,final,2026-11-17T15:19:00-03:00,2026-11-17T16:01:23-03:00
+GEN00069-1-2,pat-SYNTHMRN-SYN000029,ORD00069,Emergency,6690-2,Leukocytes [#/volume] in Blood by Automated count,4.9,10*3/uL,4.5,11.0,N,final,2026-11-17T15:19:00-03:00,2026-11-17T16:01:23-03:00
+GEN00069-1-3,pat-SYNTHMRN-SYN000029,ORD00069,Emergency,777-3,Platelets [#/volume] in Blood by Automated count,366.5,10*3/uL,150,450,N,final,2026-11-17T15:19:00-03:00,2026-11-17T16:01:23-03:00
+GEN00070-1-1,pat-SYNTHMRN-SYN000060,ORD00070,Emergency,2345-7,Glucose [Mass/volume] in Serum or Plasma,93.3,mg/dL,70,99,N,final,2026-11-21T12:54:00-03:00,2026-11-21T14:24:03-03:00
+GEN00071-1-1,pat-SYNTHMRN-SYN000004,ORD00071,Emergency,718-7,Hemoglobin [Mass/volume] in Blood,15.0,g/dL,12.0,15.5,N,final,2026-11-28T12:43:00-03:00,2026-11-28T13:06:06-03:00
+GEN00071-1-2,pat-SYNTHMRN-SYN000004,ORD00071,Emergency,6690-2,Leukocytes [#/volume] in Blood by Automated count,8.1,10*3/uL,4.5,11.0,N,final,2026-11-28T12:43:00-03:00,2026-11-28T13:06:06-03:00
+GEN00071-1-3,pat-SYNTHMRN-SYN000004,ORD00071,Emergency,777-3,Platelets [#/volume] in Blood by Automated count,346.5,10*3/uL,150,450,N,final,2026-11-28T12:43:00-03:00,2026-11-28T13:06:06-03:00
+GEN00072-1-1,pat-SYNTHMRN-SYN000044,ORD00072,Outpatient,2345-7,Glucose [Mass/volume] in Serum or Plasma,116.7,mg/dL,70,99,H,final,2026-10-21T09:36:00-03:00,2026-10-21T11:54:16-03:00
+GEN00073-1-1,pat-SYNTHMRN-SYN000011,ORD00073,Outpatient,718-7,Hemoglobin [Mass/volume] in Blood,13.1,g/dL,12.0,15.5,N,final,2026-11-23T13:11:00-03:00,2026-11-23T17:10:49-03:00
+GEN00073-1-2,pat-SYNTHMRN-SYN000011,ORD00073,Outpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,8.9,10*3/uL,4.5,11.0,N,final,2026-11-23T13:11:00-03:00,2026-11-23T17:10:49-03:00
+GEN00073-1-3,pat-SYNTHMRN-SYN000011,ORD00073,Outpatient,777-3,Platelets [#/volume] in Blood by Automated count,273.0,10*3/uL,150,450,N,final,2026-11-23T13:11:00-03:00,2026-11-23T17:10:49-03:00
+GEN00074-1-1,pat-SYNTHMRN-SYN000006,ORD00074,Inpatient,2345-7,Glucose [Mass/volume] in Serum or Plasma,92.3,mg/dL,70,99,N,final,2026-10-05T19:19:00-03:00,2026-10-05T21:45:36-03:00
+GEN00075-1-1,pat-SYNTHMRN-SYN000017,ORD00075,Outpatient,718-7,Hemoglobin [Mass/volume] in Blood,16.2,g/dL,12.0,15.5,H,final,2026-10-02T16:36:00-03:00,2026-10-02T23:09:36-03:00
+GEN00075-1-2,pat-SYNTHMRN-SYN000017,ORD00075,Outpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,5.7,10*3/uL,4.5,11.0,N,final,2026-10-02T16:36:00-03:00,2026-10-02T23:09:36-03:00
+GEN00075-1-3,pat-SYNTHMRN-SYN000017,ORD00075,Outpatient,777-3,Platelets [#/volume] in Blood by Automated count,303.4,10*3/uL,150,450,N,final,2026-10-02T16:36:00-03:00,2026-10-02T23:09:36-03:00
+GEN00076-1-1,pat-SYNTHMRN-SYN000015,ORD00076,Emergency,2345-7,Glucose [Mass/volume] in Serum or Plasma,109.3,mg/dL,70,99,H,final,2026-10-24T08:51:00-03:00,2026-10-24T10:03:48-03:00
+GEN00077-1-1,pat-SYNTHMRN-SYN000074,ORD00077,Inpatient,2345-7,Glucose [Mass/volume] in Serum or Plasma,91.3,mg/dL,70,99,N,final,2026-11-07T06:26:00-03:00,2026-11-07T10:11:04-03:00
+GEN00078-1-1,pat-SYNTHMRN-SYN000032,ORD00078,Outpatient,718-7,Hemoglobin [Mass/volume] in Blood,10.5,g/dL,12.0,15.5,L,final,2026-11-15T09:23:00-03:00,2026-11-15T15:31:15-03:00
+GEN00078-1-2,pat-SYNTHMRN-SYN000032,ORD00078,Outpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,6.5,10*3/uL,4.5,11.0,N,final,2026-11-15T09:23:00-03:00,2026-11-15T15:31:15-03:00
+GEN00078-1-3,pat-SYNTHMRN-SYN000032,ORD00078,Outpatient,777-3,Platelets [#/volume] in Blood by Automated count,266.0,10*3/uL,150,450,N,final,2026-11-15T09:23:00-03:00,2026-11-15T15:31:15-03:00
+GEN00079-1-1,pat-SYNTHMRN-SYN000069,ORD00079,Outpatient,718-7,Hemoglobin [Mass/volume] in Blood,15.0,g/dL,12.0,15.5,N,final,2026-11-06T19:21:00-03:00,2026-11-06T22:12:27-03:00
+GEN00079-1-2,pat-SYNTHMRN-SYN000069,ORD00079,Outpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,5.1,10*3/uL,4.5,11.0,N,final,2026-11-06T19:21:00-03:00,2026-11-06T22:12:27-03:00
+GEN00079-1-3,pat-SYNTHMRN-SYN000069,ORD00079,Outpatient,777-3,Platelets [#/volume] in Blood by Automated count,420.8,10*3/uL,150,450,N,final,2026-11-06T19:21:00-03:00,2026-11-06T22:12:27-03:00
+GEN00080-1-1,pat-SYNTHMRN-SYN000047,ORD00080,Outpatient,718-7,Hemoglobin [Mass/volume] in Blood,11.4,g/dL,12.0,15.5,L,final,2026-11-22T14:21:00-03:00,2026-11-22T21:24:29-03:00
+GEN00080-1-2,pat-SYNTHMRN-SYN000047,ORD00080,Outpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,4.1,10*3/uL,4.5,11.0,L,final,2026-11-22T14:21:00-03:00,2026-11-22T21:24:29-03:00
+GEN00080-1-3,pat-SYNTHMRN-SYN000047,ORD00080,Outpatient,777-3,Platelets [#/volume] in Blood by Automated count,341.3,10*3/uL,150,450,N,final,2026-11-22T14:21:00-03:00,2026-11-22T21:24:29-03:00
+GEN00081-1-1,pat-SYNTHMRN-SYN000069,ORD00081,Emergency,2345-7,Glucose [Mass/volume] in Serum or Plasma,103.4,mg/dL,70,99,H,final,2026-11-11T10:36:00-03:00,2026-11-11T10:52:16-03:00
+GEN00082-1-1,pat-SYNTHMRN-SYN000032,ORD00082,Outpatient,2345-7,Glucose [Mass/volume] in Serum or Plasma,115.3,mg/dL,70,99,H,final,2026-11-07T10:34:00-03:00,2026-11-07T19:37:48-03:00
+GEN00083-1-1,pat-SYNTHMRN-SYN000079,ORD00083,Outpatient,2345-7,Glucose [Mass/volume] in Serum or Plasma,114.0,mg/dL,70,99,H,final,2026-10-16T18:48:00-03:00,2026-10-16T21:57:19-03:00
+GEN00084-1-1,pat-SYNTHMRN-SYN000046,ORD00084,Outpatient,2345-7,Glucose [Mass/volume] in Serum or Plasma,127.3,mg/dL,70,99,H,final,2026-10-21T09:06:00-03:00,2026-10-21T11:32:56-03:00
+GEN00085-1-1,pat-SYNTHMRN-SYN000067,ORD00085,Emergency,2345-7,Glucose [Mass/volume] in Serum or Plasma,110.7,mg/dL,70,99,H,final,2026-11-14T10:42:00-03:00,2026-11-14T12:15:13-03:00
+GEN00086-1-1,pat-SYNTHMRN-SYN000061,ORD00086,Emergency,718-7,Hemoglobin [Mass/volume] in Blood,13.8,g/dL,12.0,15.5,N,final,2026-11-01T15:28:00-03:00,2026-11-01T15:51:56-03:00
+GEN00086-1-2,pat-SYNTHMRN-SYN000061,ORD00086,Emergency,6690-2,Leukocytes [#/volume] in Blood by Automated count,8.7,10*3/uL,4.5,11.0,N,final,2026-11-01T15:28:00-03:00,2026-11-01T15:51:56-03:00
+GEN00086-1-3,pat-SYNTHMRN-SYN000061,ORD00086,Emergency,777-3,Platelets [#/volume] in Blood by Automated count,321.3,10*3/uL,150,450,N,final,2026-11-01T15:28:00-03:00,2026-11-01T15:51:56-03:00
+GEN00087-1-1,pat-SYNTHMRN-SYN000075,ORD00087,Outpatient,718-7,Hemoglobin [Mass/volume] in Blood,13.1,g/dL,12.0,15.5,N,final,2026-11-14T10:09:00-03:00,2026-11-14T14:03:05-03:00
+GEN00087-1-2,pat-SYNTHMRN-SYN000075,ORD00087,Outpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,10.2,10*3/uL,4.5,11.0,N,final,2026-11-14T10:09:00-03:00,2026-11-14T14:03:05-03:00
+GEN00087-1-3,pat-SYNTHMRN-SYN000075,ORD00087,Outpatient,777-3,Platelets [#/volume] in Blood by Automated count,287.9,10*3/uL,150,450,N,final,2026-11-14T10:09:00-03:00,2026-11-14T14:03:05-03:00
+GEN00088-1-1,pat-SYNTHMRN-SYN000040,ORD00088,Outpatient,718-7,Hemoglobin [Mass/volume] in Blood,14.3,g/dL,12.0,15.5,N,final,2026-10-23T17:59:00-03:00,2026-10-23T22:38:53-03:00
+GEN00088-1-2,pat-SYNTHMRN-SYN000040,ORD00088,Outpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,9.4,10*3/uL,4.5,11.0,N,final,2026-10-23T17:59:00-03:00,2026-10-23T22:38:53-03:00
+GEN00088-1-3,pat-SYNTHMRN-SYN000040,ORD00088,Outpatient,777-3,Platelets [#/volume] in Blood by Automated count,357.7,10*3/uL,150,450,N,final,2026-10-23T17:59:00-03:00,2026-10-23T22:38:53-03:00
+GEN00089-1-1,pat-SYNTHMRN-SYN000028,ORD00089,Outpatient,2345-7,Glucose [Mass/volume] in Serum or Plasma,119.7,mg/dL,70,99,H,final,2026-11-18T17:46:00-03:00,2026-11-18T21:27:25-03:00
+GEN00090-1-1,pat-SYNTHMRN-SYN000013,ORD00090,Emergency,2345-7,Glucose [Mass/volume] in Serum or Plasma,112.3,mg/dL,70,99,H,final,2026-11-18T14:57:00-03:00,2026-11-18T15:37:43-03:00
+GEN00091-1-1,pat-SYNTHMRN-SYN000017,ORD00091,Emergency,718-7,Hemoglobin [Mass/volume] in Blood,13.3,g/dL,12.0,15.5,N,final,2026-10-20T06:14:00-03:00,2026-10-20T07:18:44-03:00
+GEN00091-1-2,pat-SYNTHMRN-SYN000017,ORD00091,Emergency,6690-2,Leukocytes [#/volume] in Blood by Automated count,7.0,10*3/uL,4.5,11.0,N,final,2026-10-20T06:14:00-03:00,2026-10-20T07:18:44-03:00
+GEN00091-1-3,pat-SYNTHMRN-SYN000017,ORD00091,Emergency,777-3,Platelets [#/volume] in Blood by Automated count,250.7,10*3/uL,150,450,N,final,2026-10-20T06:14:00-03:00,2026-10-20T07:18:44-03:00
+GEN00092-1-1,pat-SYNTHMRN-SYN000002,ORD00092,Outpatient,718-7,Hemoglobin [Mass/volume] in Blood,13.9,g/dL,12.0,15.5,N,final,2026-11-25T18:50:00-03:00,2026-11-25T21:21:08-03:00
+GEN00092-1-2,pat-SYNTHMRN-SYN000002,ORD00092,Outpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,7.7,10*3/uL,4.5,11.0,N,final,2026-11-25T18:50:00-03:00,2026-11-25T21:21:08-03:00
+GEN00092-1-3,pat-SYNTHMRN-SYN000002,ORD00092,Outpatient,777-3,Platelets [#/volume] in Blood by Automated count,313.8,10*3/uL,150,450,N,final,2026-11-25T18:50:00-03:00,2026-11-25T21:21:08-03:00
+GEN00093-1-1,pat-SYNTHMRN-SYN000009,ORD00093,Outpatient,718-7,Hemoglobin [Mass/volume] in Blood,14.6,g/dL,12.0,15.5,N,final,2026-11-25T14:09:00-03:00,2026-11-25T19:54:46-03:00
+GEN00093-1-2,pat-SYNTHMRN-SYN000009,ORD00093,Outpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,8.6,10*3/uL,4.5,11.0,N,final,2026-11-25T14:09:00-03:00,2026-11-25T19:54:46-03:00
+GEN00093-1-3,pat-SYNTHMRN-SYN000009,ORD00093,Outpatient,777-3,Platelets [#/volume] in Blood by Automated count,305.0,10*3/uL,150,450,N,final,2026-11-25T14:09:00-03:00,2026-11-25T19:54:46-03:00
+GEN00094-1-1,pat-SYNTHMRN-SYN000032,ORD00094,Outpatient,718-7,Hemoglobin [Mass/volume] in Blood,11.4,g/dL,12.0,15.5,L,final,2026-11-06T11:11:00-03:00,2026-11-06T15:21:23-03:00
+GEN00094-1-2,pat-SYNTHMRN-SYN000032,ORD00094,Outpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,7.8,10*3/uL,4.5,11.0,N,final,2026-11-06T11:11:00-03:00,2026-11-06T15:21:23-03:00
+GEN00094-1-3,pat-SYNTHMRN-SYN000032,ORD00094,Outpatient,777-3,Platelets [#/volume] in Blood by Automated count,234.6,10*3/uL,150,450,N,final,2026-11-06T11:11:00-03:00,2026-11-06T15:21:23-03:00
+GEN00095-1-1,pat-SYNTHMRN-SYN000057,ORD00095,Outpatient,718-7,Hemoglobin [Mass/volume] in Blood,12.7,g/dL,12.0,15.5,N,final,2026-11-03T12:29:00-03:00,2026-11-03T15:13:29-03:00
+GEN00095-1-2,pat-SYNTHMRN-SYN000057,ORD00095,Outpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,6.7,10*3/uL,4.5,11.0,N,final,2026-11-03T12:29:00-03:00,2026-11-03T15:13:29-03:00
+GEN00095-1-3,pat-SYNTHMRN-SYN000057,ORD00095,Outpatient,777-3,Platelets [#/volume] in Blood by Automated count,278.2,10*3/uL,150,450,N,final,2026-11-03T12:29:00-03:00,2026-11-03T15:13:29-03:00
+GEN00096-1-1,pat-SYNTHMRN-SYN000027,ORD00096,Inpatient,718-7,Hemoglobin [Mass/volume] in Blood,14.3,g/dL,12.0,15.5,N,final,2026-11-17T07:41:00-03:00,2026-11-17T09:39:24-03:00
+GEN00096-1-2,pat-SYNTHMRN-SYN000027,ORD00096,Inpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,7.6,10*3/uL,4.5,11.0,N,final,2026-11-17T07:41:00-03:00,2026-11-17T09:39:24-03:00
+GEN00096-1-3,pat-SYNTHMRN-SYN000027,ORD00096,Inpatient,777-3,Platelets [#/volume] in Blood by Automated count,391.2,10*3/uL,150,450,N,final,2026-11-17T07:41:00-03:00,2026-11-17T09:39:24-03:00
+GEN00097-1-1,pat-SYNTHMRN-SYN000077,ORD00097,Outpatient,718-7,Hemoglobin [Mass/volume] in Blood,13.9,g/dL,12.0,15.5,N,final,2026-10-11T06:02:00-03:00,2026-10-11T13:12:55-03:00
+GEN00097-1-2,pat-SYNTHMRN-SYN000077,ORD00097,Outpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,6.5,10*3/uL,4.5,11.0,N,final,2026-10-11T06:02:00-03:00,2026-10-11T13:12:55-03:00
+GEN00097-1-3,pat-SYNTHMRN-SYN000077,ORD00097,Outpatient,777-3,Platelets [#/volume] in Blood by Automated count,445.2,10*3/uL,150,450,N,final,2026-10-11T06:02:00-03:00,2026-10-11T13:12:55-03:00
+GEN00098-1-1,pat-SYNTHMRN-SYN000034,ORD00098,Outpatient,2345-7,Glucose [Mass/volume] in Serum or Plasma,77.3,mg/dL,70,99,N,final,2026-10-05T17:43:00-03:00,2026-10-05T20:15:38-03:00
+GEN00099-1-1,pat-SYNTHMRN-SYN000070,ORD00099,Outpatient,718-7,Hemoglobin [Mass/volume] in Blood,14.6,g/dL,12.0,15.5,N,final,2026-11-29T09:22:00-03:00,2026-11-29T15:52:47-03:00
+GEN00099-1-2,pat-SYNTHMRN-SYN000070,ORD00099,Outpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,7.9,10*3/uL,4.5,11.0,N,final,2026-11-29T09:22:00-03:00,2026-11-29T15:52:47-03:00
+GEN00099-1-3,pat-SYNTHMRN-SYN000070,ORD00099,Outpatient,777-3,Platelets [#/volume] in Blood by Automated count,311.9,10*3/uL,150,450,N,final,2026-11-29T09:22:00-03:00,2026-11-29T15:52:47-03:00
+GEN00100-1-1,pat-SYNTHMRN-SYN000073,ORD00100,Emergency,2345-7,Glucose [Mass/volume] in Serum or Plasma,103.6,mg/dL,70,99,H,final,2026-11-20T11:14:00-03:00,2026-11-20T11:42:33-03:00
+GEN00101-1-1,pat-SYNTHMRN-SYN000035,ORD00101,Outpatient,718-7,Hemoglobin [Mass/volume] in Blood,13.6,g/dL,12.0,15.5,N,final,2026-10-20T17:56:00-03:00,2026-10-20T21:21:37-03:00
+GEN00101-1-2,pat-SYNTHMRN-SYN000035,ORD00101,Outpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,9.7,10*3/uL,4.5,11.0,N,final,2026-10-20T17:56:00-03:00,2026-10-20T21:21:37-03:00
+GEN00101-1-3,pat-SYNTHMRN-SYN000035,ORD00101,Outpatient,777-3,Platelets [#/volume] in Blood by Automated count,311.1,10*3/uL,150,450,N,final,2026-10-20T17:56:00-03:00,2026-10-20T21:21:37-03:00
+GEN00102-1-1,pat-SYNTHMRN-SYN000012,ORD00102,Outpatient,718-7,Hemoglobin [Mass/volume] in Blood,10.8,g/dL,12.0,15.5,L,final,2026-10-21T16:18:00-03:00,2026-10-21T19:01:39-03:00
+GEN00102-1-2,pat-SYNTHMRN-SYN000012,ORD00102,Outpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,7.0,10*3/uL,4.5,11.0,N,final,2026-10-21T16:18:00-03:00,2026-10-21T19:01:39-03:00
+GEN00102-1-3,pat-SYNTHMRN-SYN000012,ORD00102,Outpatient,777-3,Platelets [#/volume] in Blood by Automated count,281.5,10*3/uL,150,450,N,final,2026-10-21T16:18:00-03:00,2026-10-21T19:01:39-03:00
+GEN00103-1-1,pat-SYNTHMRN-SYN000074,ORD00103,Inpatient,718-7,Hemoglobin [Mass/volume] in Blood,11.8,g/dL,12.0,15.5,L,final,2026-11-18T17:28:00-03:00,2026-11-18T19:29:51-03:00
+GEN00103-1-2,pat-SYNTHMRN-SYN000074,ORD00103,Inpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,4.6,10*3/uL,4.5,11.0,N,final,2026-11-18T17:28:00-03:00,2026-11-18T19:29:51-03:00
+GEN00103-1-3,pat-SYNTHMRN-SYN000074,ORD00103,Inpatient,777-3,Platelets [#/volume] in Blood by Automated count,144.9,10*3/uL,150,450,L,final,2026-11-18T17:28:00-03:00,2026-11-18T19:29:51-03:00
+GEN00104-1-1,pat-SYNTHMRN-SYN000063,ORD00104,Outpatient,2345-7,Glucose [Mass/volume] in Serum or Plasma,99.5,mg/dL,70,99,H,final,2026-10-12T15:59:00-03:00,2026-10-12T18:34:27-03:00
+GEN00105-1-1,pat-SYNTHMRN-SYN000021,ORD00105,Outpatient,718-7,Hemoglobin [Mass/volume] in Blood,12.4,g/dL,12.0,15.5,N,final,2026-10-21T17:26:00-03:00,2026-10-21T21:01:59-03:00
+GEN00105-1-2,pat-SYNTHMRN-SYN000021,ORD00105,Outpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,11.2,10*3/uL,4.5,11.0,H,final,2026-10-21T17:26:00-03:00,2026-10-21T21:01:59-03:00
+GEN00105-1-3,pat-SYNTHMRN-SYN000021,ORD00105,Outpatient,777-3,Platelets [#/volume] in Blood by Automated count,240.5,10*3/uL,150,450,N,final,2026-10-21T17:26:00-03:00,2026-10-21T21:01:59-03:00
+GEN00106-1-1,pat-SYNTHMRN-SYN000041,ORD00106,Outpatient,718-7,Hemoglobin [Mass/volume] in Blood,15.4,g/dL,12.0,15.5,N,final,2026-11-05T06:37:00-03:00,2026-11-05T12:24:52-03:00
+GEN00106-1-2,pat-SYNTHMRN-SYN000041,ORD00106,Outpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,10.1,10*3/uL,4.5,11.0,N,final,2026-11-05T06:37:00-03:00,2026-11-05T12:24:52-03:00
+GEN00106-1-3,pat-SYNTHMRN-SYN000041,ORD00106,Outpatient,777-3,Platelets [#/volume] in Blood by Automated count,177.9,10*3/uL,150,450,N,final,2026-11-05T06:37:00-03:00,2026-11-05T12:24:52-03:00
+GEN00107-1-1,pat-SYNTHMRN-SYN000060,ORD00107,Inpatient,718-7,Hemoglobin [Mass/volume] in Blood,15.0,g/dL,12.0,15.5,N,final,2026-10-01T17:13:00-03:00,2026-10-01T19:28:12-03:00
+GEN00107-1-2,pat-SYNTHMRN-SYN000060,ORD00107,Inpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,7.5,10*3/uL,4.5,11.0,N,final,2026-10-01T17:13:00-03:00,2026-10-01T19:28:12-03:00
+GEN00107-1-3,pat-SYNTHMRN-SYN000060,ORD00107,Inpatient,777-3,Platelets [#/volume] in Blood by Automated count,178.0,10*3/uL,150,450,N,final,2026-10-01T17:13:00-03:00,2026-10-01T19:28:12-03:00
+GEN00108-1-1,pat-SYNTHMRN-SYN000071,ORD00108,Outpatient,718-7,Hemoglobin [Mass/volume] in Blood,16.8,g/dL,12.0,15.5,H,final,2026-11-18T06:52:00-03:00,2026-11-18T10:10:59-03:00
+GEN00108-1-2,pat-SYNTHMRN-SYN000071,ORD00108,Outpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,6.9,10*3/uL,4.5,11.0,N,final,2026-11-18T06:52:00-03:00,2026-11-18T10:10:59-03:00
+GEN00108-1-3,pat-SYNTHMRN-SYN000071,ORD00108,Outpatient,777-3,Platelets [#/volume] in Blood by Automated count,291.9,10*3/uL,150,450,N,final,2026-11-18T06:52:00-03:00,2026-11-18T10:10:59-03:00
+GEN00109-1-1,pat-SYNTHMRN-SYN000021,ORD00109,Emergency,718-7,Hemoglobin [Mass/volume] in Blood,13.7,g/dL,12.0,15.5,N,final,2026-11-10T16:23:00-03:00,2026-11-10T17:24:04-03:00
+GEN00109-1-2,pat-SYNTHMRN-SYN000021,ORD00109,Emergency,6690-2,Leukocytes [#/volume] in Blood by Automated count,8.1,10*3/uL,4.5,11.0,N,final,2026-11-10T16:23:00-03:00,2026-11-10T17:24:04-03:00
+GEN00109-1-3,pat-SYNTHMRN-SYN000021,ORD00109,Emergency,777-3,Platelets [#/volume] in Blood by Automated count,441.6,10*3/uL,150,450,N,final,2026-11-10T16:23:00-03:00,2026-11-10T17:24:04-03:00
+GEN00110-1-1,pat-SYNTHMRN-SYN000020,ORD00110,Inpatient,718-7,Hemoglobin [Mass/volume] in Blood,11.7,g/dL,12.0,15.5,L,final,2026-10-08T13:52:00-03:00,2026-10-08T15:41:34-03:00
+GEN00110-1-2,pat-SYNTHMRN-SYN000020,ORD00110,Inpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,6.8,10*3/uL,4.5,11.0,N,final,2026-10-08T13:52:00-03:00,2026-10-08T15:41:34-03:00
+GEN00110-1-3,pat-SYNTHMRN-SYN000020,ORD00110,Inpatient,777-3,Platelets [#/volume] in Blood by Automated count,440.2,10*3/uL,150,450,N,final,2026-10-08T13:52:00-03:00,2026-10-08T15:41:34-03:00
+GEN00111-1-1,pat-SYNTHMRN-SYN000019,ORD00111,Outpatient,718-7,Hemoglobin [Mass/volume] in Blood,12.7,g/dL,12.0,15.5,N,final,2026-10-31T10:09:00-03:00,2026-10-31T17:48:33-03:00
+GEN00111-1-2,pat-SYNTHMRN-SYN000019,ORD00111,Outpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,10.6,10*3/uL,4.5,11.0,N,final,2026-10-31T10:09:00-03:00,2026-10-31T17:48:33-03:00
+GEN00111-1-3,pat-SYNTHMRN-SYN000019,ORD00111,Outpatient,777-3,Platelets [#/volume] in Blood by Automated count,180.1,10*3/uL,150,450,N,final,2026-10-31T10:09:00-03:00,2026-10-31T17:48:33-03:00
+GEN00112-1-1,pat-SYNTHMRN-SYN000054,ORD00112,Emergency,718-7,Hemoglobin [Mass/volume] in Blood,12.4,g/dL,12.0,15.5,N,final,2026-10-18T19:11:00-03:00,2026-10-18T20:18:04-03:00
+GEN00112-1-2,pat-SYNTHMRN-SYN000054,ORD00112,Emergency,6690-2,Leukocytes [#/volume] in Blood by Automated count,10.9,10*3/uL,4.5,11.0,N,final,2026-10-18T19:11:00-03:00,2026-10-18T20:18:04-03:00
+GEN00112-1-3,pat-SYNTHMRN-SYN000054,ORD00112,Emergency,777-3,Platelets [#/volume] in Blood by Automated count,292.1,10*3/uL,150,450,N,final,2026-10-18T19:11:00-03:00,2026-10-18T20:18:04-03:00
+GEN00113-1-1,pat-SYNTHMRN-SYN000063,ORD00113,Emergency,2345-7,Glucose [Mass/volume] in Serum or Plasma,102.8,mg/dL,70,99,H,final,2026-11-23T16:01:00-03:00,2026-11-23T16:28:53-03:00
+GEN00114-1-1,pat-SYNTHMRN-SYN000049,ORD00114,Emergency,718-7,Hemoglobin [Mass/volume] in Blood,14.5,g/dL,12.0,15.5,N,final,2026-10-22T15:25:00-03:00,2026-10-22T16:05:33-03:00
+GEN00114-1-2,pat-SYNTHMRN-SYN000049,ORD00114,Emergency,6690-2,Leukocytes [#/volume] in Blood by Automated count,6.5,10*3/uL,4.5,11.0,N,final,2026-10-22T15:25:00-03:00,2026-10-22T16:05:33-03:00
+GEN00114-1-3,pat-SYNTHMRN-SYN000049,ORD00114,Emergency,777-3,Platelets [#/volume] in Blood by Automated count,191.4,10*3/uL,150,450,N,final,2026-10-22T15:25:00-03:00,2026-10-22T16:05:33-03:00
+GEN00115-1-1,pat-SYNTHMRN-SYN000041,ORD00115,Outpatient,2345-7,Glucose [Mass/volume] in Serum or Plasma,64.4,mg/dL,70,99,L,final,2026-10-15T19:14:00-03:00,2026-10-15T22:31:24-03:00
+GEN00116-1-1,pat-SYNTHMRN-SYN000020,ORD00116,Emergency,718-7,Hemoglobin [Mass/volume] in Blood,14.0,g/dL,12.0,15.5,N,final,2026-10-25T17:19:00-03:00,2026-10-25T18:47:20-03:00
+GEN00116-1-2,pat-SYNTHMRN-SYN000020,ORD00116,Emergency,6690-2,Leukocytes [#/volume] in Blood by Automated count,3.7,10*3/uL,4.5,11.0,L,final,2026-10-25T17:19:00-03:00,2026-10-25T18:47:20-03:00
+GEN00116-1-3,pat-SYNTHMRN-SYN000020,ORD00116,Emergency,777-3,Platelets [#/volume] in Blood by Automated count,203.3,10*3/uL,150,450,N,final,2026-10-25T17:19:00-03:00,2026-10-25T18:47:20-03:00
+GEN00117-1-1,pat-SYNTHMRN-SYN000059,ORD00117,Outpatient,718-7,Hemoglobin [Mass/volume] in Blood,16.1,g/dL,12.0,15.5,H,final,2026-11-25T13:30:00-03:00,2026-11-25T19:14:53-03:00
+GEN00117-1-2,pat-SYNTHMRN-SYN000059,ORD00117,Outpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,8.3,10*3/uL,4.5,11.0,N,final,2026-11-25T13:30:00-03:00,2026-11-25T19:14:53-03:00
+GEN00117-1-3,pat-SYNTHMRN-SYN000059,ORD00117,Outpatient,777-3,Platelets [#/volume] in Blood by Automated count,284.1,10*3/uL,150,450,N,final,2026-11-25T13:30:00-03:00,2026-11-25T19:14:53-03:00
+GEN00118-1-1,pat-SYNTHMRN-SYN000051,ORD00118,Outpatient,718-7,Hemoglobin [Mass/volume] in Blood,11.1,g/dL,12.0,15.5,L,final,2026-11-20T10:31:00-03:00,2026-11-20T16:09:02-03:00
+GEN00118-1-2,pat-SYNTHMRN-SYN000051,ORD00118,Outpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,8.8,10*3/uL,4.5,11.0,N,final,2026-11-20T10:31:00-03:00,2026-11-20T16:09:02-03:00
+GEN00118-1-3,pat-SYNTHMRN-SYN000051,ORD00118,Outpatient,777-3,Platelets [#/volume] in Blood by Automated count,229.5,10*3/uL,150,450,N,final,2026-11-20T10:31:00-03:00,2026-11-20T16:09:02-03:00
+GEN00119-1-1,pat-SYNTHMRN-SYN000063,ORD00119,Emergency,2345-7,Glucose [Mass/volume] in Serum or Plasma,97.5,mg/dL,70,99,N,final,2026-10-21T16:41:00-03:00,2026-10-21T17:31:46-03:00
+GEN00120-1-1,pat-SYNTHMRN-SYN000030,ORD00120,Inpatient,2345-7,Glucose [Mass/volume] in Serum or Plasma,99.3,mg/dL,70,99,H,final,2026-11-10T17:40:00-03:00,2026-11-10T19:22:30-03:00
+GEN00121-1-1,pat-SYNTHMRN-SYN000057,ORD00121,Inpatient,718-7,Hemoglobin [Mass/volume] in Blood,14.0,g/dL,12.0,15.5,N,final,2026-11-10T18:00:00-03:00,2026-11-10T19:56:53-03:00
+GEN00121-1-2,pat-SYNTHMRN-SYN000057,ORD00121,Inpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,7.1,10*3/uL,4.5,11.0,N,final,2026-11-10T18:00:00-03:00,2026-11-10T19:56:53-03:00
+GEN00121-1-3,pat-SYNTHMRN-SYN000057,ORD00121,Inpatient,777-3,Platelets [#/volume] in Blood by Automated count,314.3,10*3/uL,150,450,N,final,2026-11-10T18:00:00-03:00,2026-11-10T19:56:53-03:00
+GEN00122-1-1,pat-SYNTHMRN-SYN000032,ORD00122,Outpatient,718-7,Hemoglobin [Mass/volume] in Blood,12.5,g/dL,12.0,15.5,N,final,2026-10-23T12:23:00-03:00,2026-10-23T14:06:37-03:00
+GEN00122-1-2,pat-SYNTHMRN-SYN000032,ORD00122,Outpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,7.8,10*3/uL,4.5,11.0,N,final,2026-10-23T12:23:00-03:00,2026-10-23T14:06:37-03:00
+GEN00122-1-3,pat-SYNTHMRN-SYN000032,ORD00122,Outpatient,777-3,Platelets [#/volume] in Blood by Automated count,318.4,10*3/uL,150,450,N,final,2026-10-23T12:23:00-03:00,2026-10-23T14:06:37-03:00
+GEN00123-1-1,pat-SYNTHMRN-SYN000031,ORD00123,Emergency,718-7,Hemoglobin [Mass/volume] in Blood,13.0,g/dL,12.0,15.5,N,final,2026-11-25T12:31:00-03:00,2026-11-25T13:06:04-03:00
+GEN00123-1-2,pat-SYNTHMRN-SYN000031,ORD00123,Emergency,6690-2,Leukocytes [#/volume] in Blood by Automated count,5.8,10*3/uL,4.5,11.0,N,final,2026-11-25T12:31:00-03:00,2026-11-25T13:06:04-03:00
+GEN00123-1-3,pat-SYNTHMRN-SYN000031,ORD00123,Emergency,777-3,Platelets [#/volume] in Blood by Automated count,222.4,10*3/uL,150,450,N,final,2026-11-25T12:31:00-03:00,2026-11-25T13:06:04-03:00
+GEN00124-1-1,pat-SYNTHMRN-SYN000060,ORD00124,Inpatient,2345-7,Glucose [Mass/volume] in Serum or Plasma,86.5,mg/dL,70,99,N,final,2026-11-12T06:09:00-03:00,2026-11-12T07:58:10-03:00
+GEN00125-1-1,pat-SYNTHMRN-SYN000039,ORD00125,Inpatient,718-7,Hemoglobin [Mass/volume] in Blood,14.2,g/dL,12.0,15.5,N,final,2026-10-29T11:53:00-03:00,2026-10-29T13:24:40-03:00
+GEN00125-1-2,pat-SYNTHMRN-SYN000039,ORD00125,Inpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,8.2,10*3/uL,4.5,11.0,N,final,2026-10-29T11:53:00-03:00,2026-10-29T13:24:40-03:00
+GEN00125-1-3,pat-SYNTHMRN-SYN000039,ORD00125,Inpatient,777-3,Platelets [#/volume] in Blood by Automated count,246.0,10*3/uL,150,450,N,final,2026-10-29T11:53:00-03:00,2026-10-29T13:24:40-03:00
+GEN00126-1-1,pat-SYNTHMRN-SYN000049,ORD00126,Outpatient,718-7,Hemoglobin [Mass/volume] in Blood,11.3,g/dL,12.0,15.5,L,final,2026-10-25T14:14:00-03:00,2026-10-25T14:29:00-03:00
+GEN00126-1-2,pat-SYNTHMRN-SYN000049,ORD00126,Outpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,5.7,10*3/uL,4.5,11.0,N,final,2026-10-25T14:14:00-03:00,2026-10-25T14:29:00-03:00
+GEN00126-1-3,pat-SYNTHMRN-SYN000049,ORD00126,Outpatient,777-3,Platelets [#/volume] in Blood by Automated count,502.1,10*3/uL,150,450,H,final,2026-10-25T14:14:00-03:00,2026-10-25T14:29:00-03:00
+GEN00127-1-1,pat-SYNTHMRN-SYN000073,ORD00127,Outpatient,2345-7,Glucose [Mass/volume] in Serum or Plasma,48.2,mg/dL,70,99,L,final,2026-11-12T12:45:00-03:00,2026-11-12T17:25:04-03:00
+GEN00128-1-1,pat-SYNTHMRN-SYN000037,ORD00128,Emergency,2345-7,Glucose [Mass/volume] in Serum or Plasma,128.1,mg/dL,70,99,H,final,2026-11-28T16:20:00-03:00,2026-11-28T17:27:56-03:00
+GEN00129-1-1,pat-SYNTHMRN-SYN000033,ORD00129,Outpatient,2345-7,Glucose [Mass/volume] in Serum or Plasma,70.0,mg/dL,70,99,N,final,2026-10-15T16:51:00-03:00,2026-10-15T20:28:36-03:00
+GEN00130-1-1,pat-SYNTHMRN-SYN000006,ORD00130,Emergency,718-7,Hemoglobin [Mass/volume] in Blood,14.4,g/dL,12.0,15.5,N,final,2026-11-23T08:20:00-03:00,2026-11-23T08:45:40-03:00
+GEN00130-1-2,pat-SYNTHMRN-SYN000006,ORD00130,Emergency,6690-2,Leukocytes [#/volume] in Blood by Automated count,7.3,10*3/uL,4.5,11.0,N,final,2026-11-23T08:20:00-03:00,2026-11-23T08:45:40-03:00
+GEN00130-1-3,pat-SYNTHMRN-SYN000006,ORD00130,Emergency,777-3,Platelets [#/volume] in Blood by Automated count,255.4,10*3/uL,150,450,N,final,2026-11-23T08:20:00-03:00,2026-11-23T08:45:40-03:00
+GEN00131-1-1,pat-SYNTHMRN-SYN000023,ORD00131,Emergency,718-7,Hemoglobin [Mass/volume] in Blood,10.4,g/dL,12.0,15.5,L,final,2026-10-19T11:34:00-03:00,2026-10-19T12:26:19-03:00
+GEN00131-1-2,pat-SYNTHMRN-SYN000023,ORD00131,Emergency,6690-2,Leukocytes [#/volume] in Blood by Automated count,5.7,10*3/uL,4.5,11.0,N,final,2026-10-19T11:34:00-03:00,2026-10-19T12:26:19-03:00
+GEN00131-1-3,pat-SYNTHMRN-SYN000023,ORD00131,Emergency,777-3,Platelets [#/volume] in Blood by Automated count,360.5,10*3/uL,150,450,N,final,2026-10-19T11:34:00-03:00,2026-10-19T12:26:19-03:00
+GEN00132-1-1,pat-SYNTHMRN-SYN000062,ORD00132,Outpatient,2345-7,Glucose [Mass/volume] in Serum or Plasma,130.9,mg/dL,70,99,H,final,2026-10-18T08:48:00-03:00,2026-10-18T13:17:28-03:00
+GEN00133-1-1,pat-SYNTHMRN-SYN000010,ORD00133,Outpatient,718-7,Hemoglobin [Mass/volume] in Blood,12.9,g/dL,12.0,15.5,N,final,2026-11-21T07:57:00-03:00,2026-11-21T17:21:06-03:00
+GEN00133-1-2,pat-SYNTHMRN-SYN000010,ORD00133,Outpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,6.4,10*3/uL,4.5,11.0,N,final,2026-11-21T07:57:00-03:00,2026-11-21T17:21:06-03:00
+GEN00133-1-3,pat-SYNTHMRN-SYN000010,ORD00133,Outpatient,777-3,Platelets [#/volume] in Blood by Automated count,69.2,10*3/uL,150,450,L,final,2026-11-21T07:57:00-03:00,2026-11-21T17:21:06-03:00
+GEN00134-1-1,pat-SYNTHMRN-SYN000012,ORD00134,Emergency,2345-7,Glucose [Mass/volume] in Serum or Plasma,97.9,mg/dL,70,99,N,final,2026-11-24T19:43:00-03:00,2026-11-24T20:47:27-03:00
+GEN00135-1-1,pat-SYNTHMRN-SYN000034,ORD00135,Emergency,718-7,Hemoglobin [Mass/volume] in Blood,10.2,g/dL,12.0,15.5,L,final,2026-10-30T12:17:00-03:00,2026-10-30T13:18:25-03:00
+GEN00135-1-2,pat-SYNTHMRN-SYN000034,ORD00135,Emergency,6690-2,Leukocytes [#/volume] in Blood by Automated count,8.6,10*3/uL,4.5,11.0,N,final,2026-10-30T12:17:00-03:00,2026-10-30T13:18:25-03:00
+GEN00135-1-3,pat-SYNTHMRN-SYN000034,ORD00135,Emergency,777-3,Platelets [#/volume] in Blood by Automated count,326.7,10*3/uL,150,450,N,final,2026-10-30T12:17:00-03:00,2026-10-30T13:18:25-03:00
+GEN00136-1-1,pat-SYNTHMRN-SYN000072,ORD00136,Inpatient,718-7,Hemoglobin [Mass/volume] in Blood,12.1,g/dL,12.0,15.5,N,final,2026-10-02T16:34:00-03:00,2026-10-02T17:47:16-03:00
+GEN00136-1-2,pat-SYNTHMRN-SYN000072,ORD00136,Inpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,5.8,10*3/uL,4.5,11.0,N,final,2026-10-02T16:34:00-03:00,2026-10-02T17:47:16-03:00
+GEN00136-1-3,pat-SYNTHMRN-SYN000072,ORD00136,Inpatient,777-3,Platelets [#/volume] in Blood by Automated count,222.8,10*3/uL,150,450,N,final,2026-10-02T16:34:00-03:00,2026-10-02T17:47:16-03:00
+GEN00137-1-1,pat-SYNTHMRN-SYN000015,ORD00137,Emergency,718-7,Hemoglobin [Mass/volume] in Blood,13.1,g/dL,12.0,15.5,N,final,2026-11-14T11:09:00-03:00,2026-11-14T12:29:43-03:00
+GEN00137-1-2,pat-SYNTHMRN-SYN000015,ORD00137,Emergency,6690-2,Leukocytes [#/volume] in Blood by Automated count,6.4,10*3/uL,4.5,11.0,N,final,2026-11-14T11:09:00-03:00,2026-11-14T12:29:43-03:00
+GEN00137-1-3,pat-SYNTHMRN-SYN000015,ORD00137,Emergency,777-3,Platelets [#/volume] in Blood by Automated count,291.7,10*3/uL,150,450,N,final,2026-11-14T11:09:00-03:00,2026-11-14T12:29:43-03:00
+GEN00138-1-1,pat-SYNTHMRN-SYN000059,ORD00138,Outpatient,718-7,Hemoglobin [Mass/volume] in Blood,12.8,g/dL,12.0,15.5,N,final,2026-11-26T15:10:00-03:00,2026-11-26T21:13:12-03:00
+GEN00138-1-2,pat-SYNTHMRN-SYN000059,ORD00138,Outpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,4.6,10*3/uL,4.5,11.0,N,final,2026-11-26T15:10:00-03:00,2026-11-26T21:13:12-03:00
+GEN00138-1-3,pat-SYNTHMRN-SYN000059,ORD00138,Outpatient,777-3,Platelets [#/volume] in Blood by Automated count,263.4,10*3/uL,150,450,N,final,2026-11-26T15:10:00-03:00,2026-11-26T21:13:12-03:00
+GEN00139-1-1,pat-SYNTHMRN-SYN000013,ORD00139,Inpatient,2345-7,Glucose [Mass/volume] in Serum or Plasma,67.7,mg/dL,70,99,L,final,2026-11-16T08:38:00-03:00,2026-11-16T09:23:44-03:00
+GEN00140-1-1,pat-SYNTHMRN-SYN000028,ORD00140,Emergency,718-7,Hemoglobin [Mass/volume] in Blood,12.6,g/dL,12.0,15.5,N,final,2026-10-18T06:33:00-03:00,2026-10-18T08:17:17-03:00
+GEN00140-1-2,pat-SYNTHMRN-SYN000028,ORD00140,Emergency,6690-2,Leukocytes [#/volume] in Blood by Automated count,10.1,10*3/uL,4.5,11.0,N,final,2026-10-18T06:33:00-03:00,2026-10-18T08:17:17-03:00
+GEN00140-1-3,pat-SYNTHMRN-SYN000028,ORD00140,Emergency,777-3,Platelets [#/volume] in Blood by Automated count,361.1,10*3/uL,150,450,N,final,2026-10-18T06:33:00-03:00,2026-10-18T08:17:17-03:00
+GEN00141-1-1,pat-SYNTHMRN-SYN000051,ORD00141,Outpatient,718-7,Hemoglobin [Mass/volume] in Blood,12.8,g/dL,12.0,15.5,N,final,2026-11-04T17:00:00-03:00,2026-11-05T00:20:51-03:00
+GEN00141-1-2,pat-SYNTHMRN-SYN000051,ORD00141,Outpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,7.8,10*3/uL,4.5,11.0,N,final,2026-11-04T17:00:00-03:00,2026-11-05T00:20:51-03:00
+GEN00141-1-3,pat-SYNTHMRN-SYN000051,ORD00141,Outpatient,777-3,Platelets [#/volume] in Blood by Automated count,258.7,10*3/uL,150,450,N,final,2026-11-04T17:00:00-03:00,2026-11-05T00:20:51-03:00
+GEN00142-1-1,pat-SYNTHMRN-SYN000003,ORD00142,Emergency,718-7,Hemoglobin [Mass/volume] in Blood,17.8,g/dL,12.0,15.5,H,final,2026-10-14T16:57:00-03:00,2026-10-14T17:18:20-03:00
+GEN00142-1-2,pat-SYNTHMRN-SYN000003,ORD00142,Emergency,6690-2,Leukocytes [#/volume] in Blood by Automated count,7.7,10*3/uL,4.5,11.0,N,final,2026-10-14T16:57:00-03:00,2026-10-14T17:18:20-03:00
+GEN00142-1-3,pat-SYNTHMRN-SYN000003,ORD00142,Emergency,777-3,Platelets [#/volume] in Blood by Automated count,237.2,10*3/uL,150,450,N,final,2026-10-14T16:57:00-03:00,2026-10-14T17:18:20-03:00
+GEN00143-1-1,pat-SYNTHMRN-SYN000076,ORD00143,Emergency,718-7,Hemoglobin [Mass/volume] in Blood,12.6,g/dL,12.0,15.5,N,final,2026-11-23T19:03:00-03:00,2026-11-23T19:57:36-03:00
+GEN00143-1-2,pat-SYNTHMRN-SYN000076,ORD00143,Emergency,6690-2,Leukocytes [#/volume] in Blood by Automated count,10.2,10*3/uL,4.5,11.0,N,final,2026-11-23T19:03:00-03:00,2026-11-23T19:57:36-03:00
+GEN00143-1-3,pat-SYNTHMRN-SYN000076,ORD00143,Emergency,777-3,Platelets [#/volume] in Blood by Automated count,427.5,10*3/uL,150,450,N,final,2026-11-23T19:03:00-03:00,2026-11-23T19:57:36-03:00
+GEN00144-1-1,pat-SYNTHMRN-SYN000019,ORD00144,Inpatient,2345-7,Glucose [Mass/volume] in Serum or Plasma,87.9,mg/dL,70,99,N,final,2026-10-01T10:43:00-03:00,2026-10-01T11:30:12-03:00
+GEN00145-1-1,pat-SYNTHMRN-SYN000017,ORD00145,Inpatient,718-7,Hemoglobin [Mass/volume] in Blood,12.5,g/dL,12.0,15.5,N,final,2026-10-08T17:16:00-03:00,2026-10-08T19:23:41-03:00
+GEN00145-1-2,pat-SYNTHMRN-SYN000017,ORD00145,Inpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,6.8,10*3/uL,4.5,11.0,N,final,2026-10-08T17:16:00-03:00,2026-10-08T19:23:41-03:00
+GEN00145-1-3,pat-SYNTHMRN-SYN000017,ORD00145,Inpatient,777-3,Platelets [#/volume] in Blood by Automated count,334.3,10*3/uL,150,450,N,final,2026-10-08T17:16:00-03:00,2026-10-08T19:23:41-03:00
+GEN00146-1-1,pat-SYNTHMRN-SYN000068,ORD00146,Emergency,718-7,Hemoglobin [Mass/volume] in Blood,14.3,g/dL,12.0,15.5,N,final,2026-10-04T08:09:00-03:00,2026-10-04T09:34:09-03:00
+GEN00146-1-2,pat-SYNTHMRN-SYN000068,ORD00146,Emergency,6690-2,Leukocytes [#/volume] in Blood by Automated count,5.5,10*3/uL,4.5,11.0,N,final,2026-10-04T08:09:00-03:00,2026-10-04T09:34:09-03:00
+GEN00146-1-3,pat-SYNTHMRN-SYN000068,ORD00146,Emergency,777-3,Platelets [#/volume] in Blood by Automated count,371.8,10*3/uL,150,450,N,final,2026-10-04T08:09:00-03:00,2026-10-04T09:34:09-03:00
+GEN00147-1-1,pat-SYNTHMRN-SYN000079,ORD00147,Outpatient,718-7,Hemoglobin [Mass/volume] in Blood,10.5,g/dL,12.0,15.5,L,final,2026-10-29T14:35:00-03:00,2026-10-29T19:09:58-03:00
+GEN00147-1-2,pat-SYNTHMRN-SYN000079,ORD00147,Outpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,5.0,10*3/uL,4.5,11.0,N,final,2026-10-29T14:35:00-03:00,2026-10-29T19:09:58-03:00
+GEN00147-1-3,pat-SYNTHMRN-SYN000079,ORD00147,Outpatient,777-3,Platelets [#/volume] in Blood by Automated count,278.1,10*3/uL,150,450,N,final,2026-10-29T14:35:00-03:00,2026-10-29T19:09:58-03:00
+GEN00148-1-1,pat-SYNTHMRN-SYN000052,ORD00148,Inpatient,718-7,Hemoglobin [Mass/volume] in Blood,15.2,g/dL,12.0,15.5,N,final,2026-10-02T07:02:00-03:00,2026-10-02T09:53:37-03:00
+GEN00148-1-2,pat-SYNTHMRN-SYN000052,ORD00148,Inpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,3.0,10*3/uL,4.5,11.0,L,final,2026-10-02T07:02:00-03:00,2026-10-02T09:53:37-03:00
+GEN00148-1-3,pat-SYNTHMRN-SYN000052,ORD00148,Inpatient,777-3,Platelets [#/volume] in Blood by Automated count,349.5,10*3/uL,150,450,N,final,2026-10-02T07:02:00-03:00,2026-10-02T09:53:37-03:00
+GEN00149-1-1,pat-SYNTHMRN-SYN000017,ORD00149,Outpatient,718-7,Hemoglobin [Mass/volume] in Blood,12.1,g/dL,12.0,15.5,N,final,2026-10-21T16:22:00-03:00,2026-10-21T19:11:00-03:00
+GEN00149-1-2,pat-SYNTHMRN-SYN000017,ORD00149,Outpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,4.2,10*3/uL,4.5,11.0,L,final,2026-10-21T16:22:00-03:00,2026-10-21T19:11:00-03:00
+GEN00149-1-3,pat-SYNTHMRN-SYN000017,ORD00149,Outpatient,777-3,Platelets [#/volume] in Blood by Automated count,520.3,10*3/uL,150,450,H,final,2026-10-21T16:22:00-03:00,2026-10-21T19:11:00-03:00
+GEN00150-1-1,pat-SYNTHMRN-SYN000078,ORD00150,Outpatient,718-7,Hemoglobin [Mass/volume] in Blood,12.8,g/dL,12.0,15.5,N,final,2026-11-03T11:01:00-03:00,2026-11-03T15:12:04-03:00
+GEN00150-1-2,pat-SYNTHMRN-SYN000078,ORD00150,Outpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,4.9,10*3/uL,4.5,11.0,N,final,2026-11-03T11:01:00-03:00,2026-11-03T15:12:04-03:00
+GEN00150-1-3,pat-SYNTHMRN-SYN000078,ORD00150,Outpatient,777-3,Platelets [#/volume] in Blood by Automated count,154.5,10*3/uL,150,450,N,final,2026-11-03T11:01:00-03:00,2026-11-03T15:12:04-03:00
+GEN00151-1-1,pat-SYNTHMRN-SYN000056,ORD00151,Inpatient,718-7,Hemoglobin [Mass/volume] in Blood,15.0,g/dL,12.0,15.5,N,final,2026-11-05T18:18:00-03:00,2026-11-05T20:23:08-03:00
+GEN00151-1-2,pat-SYNTHMRN-SYN000056,ORD00151,Inpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,5.2,10*3/uL,4.5,11.0,N,final,2026-11-05T18:18:00-03:00,2026-11-05T20:23:08-03:00
+GEN00151-1-3,pat-SYNTHMRN-SYN000056,ORD00151,Inpatient,777-3,Platelets [#/volume] in Blood by Automated count,313.9,10*3/uL,150,450,N,final,2026-11-05T18:18:00-03:00,2026-11-05T20:23:08-03:00
+GEN00152-1-1,pat-SYNTHMRN-SYN000033,ORD00152,Outpatient,718-7,Hemoglobin [Mass/volume] in Blood,16.6,g/dL,12.0,15.5,H,final,2026-10-07T11:20:00-03:00,2026-10-07T17:09:14-03:00
+GEN00152-1-2,pat-SYNTHMRN-SYN000033,ORD00152,Outpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,11.2,10*3/uL,4.5,11.0,H,final,2026-10-07T11:20:00-03:00,2026-10-07T17:09:14-03:00
+GEN00152-1-3,pat-SYNTHMRN-SYN000033,ORD00152,Outpatient,777-3,Platelets [#/volume] in Blood by Automated count,351.8,10*3/uL,150,450,N,final,2026-10-07T11:20:00-03:00,2026-10-07T17:09:14-03:00
+GEN00153-1-1,pat-SYNTHMRN-SYN000048,ORD00153,Outpatient,2345-7,Glucose [Mass/volume] in Serum or Plasma,87.7,mg/dL,70,99,N,final,2026-10-06T13:22:00-03:00,2026-10-06T15:37:17-03:00
+GEN00154-1-1,pat-SYNTHMRN-SYN000016,ORD00154,Outpatient,718-7,Hemoglobin [Mass/volume] in Blood,10.9,g/dL,12.0,15.5,L,final,2026-11-05T15:35:00-03:00,2026-11-05T21:55:07-03:00
+GEN00154-1-2,pat-SYNTHMRN-SYN000016,ORD00154,Outpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,3.1,10*3/uL,4.5,11.0,L,final,2026-11-05T15:35:00-03:00,2026-11-05T21:55:07-03:00
+GEN00154-1-3,pat-SYNTHMRN-SYN000016,ORD00154,Outpatient,777-3,Platelets [#/volume] in Blood by Automated count,372.9,10*3/uL,150,450,N,final,2026-11-05T15:35:00-03:00,2026-11-05T21:55:07-03:00
+GEN00155-1-1,pat-SYNTHMRN-SYN000046,ORD00155,Emergency,718-7,Hemoglobin [Mass/volume] in Blood,13.6,g/dL,12.0,15.5,N,final,2026-10-04T10:54:00-03:00,2026-10-04T11:44:13-03:00
+GEN00155-1-2,pat-SYNTHMRN-SYN000046,ORD00155,Emergency,6690-2,Leukocytes [#/volume] in Blood by Automated count,3.2,10*3/uL,4.5,11.0,L,final,2026-10-04T10:54:00-03:00,2026-10-04T11:44:13-03:00
+GEN00155-1-3,pat-SYNTHMRN-SYN000046,ORD00155,Emergency,777-3,Platelets [#/volume] in Blood by Automated count,307.3,10*3/uL,150,450,N,final,2026-10-04T10:54:00-03:00,2026-10-04T11:44:13-03:00
+GEN00156-1-1,pat-SYNTHMRN-SYN000036,ORD00156,Outpatient,718-7,Hemoglobin [Mass/volume] in Blood,10.7,g/dL,12.0,15.5,L,final,2026-10-23T15:29:00-03:00,2026-10-23T20:26:05-03:00
+GEN00156-1-2,pat-SYNTHMRN-SYN000036,ORD00156,Outpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,11.4,10*3/uL,4.5,11.0,H,final,2026-10-23T15:29:00-03:00,2026-10-23T20:26:05-03:00
+GEN00156-1-3,pat-SYNTHMRN-SYN000036,ORD00156,Outpatient,777-3,Platelets [#/volume] in Blood by Automated count,266.5,10*3/uL,150,450,N,final,2026-10-23T15:29:00-03:00,2026-10-23T20:26:05-03:00
+GEN00157-1-1,pat-SYNTHMRN-SYN000004,ORD00157,Emergency,718-7,Hemoglobin [Mass/volume] in Blood,11.5,g/dL,12.0,15.5,L,final,2026-11-09T17:31:00-03:00,2026-11-09T18:02:44-03:00
+GEN00157-1-2,pat-SYNTHMRN-SYN000004,ORD00157,Emergency,6690-2,Leukocytes [#/volume] in Blood by Automated count,9.1,10*3/uL,4.5,11.0,N,final,2026-11-09T17:31:00-03:00,2026-11-09T18:02:44-03:00
+GEN00157-1-3,pat-SYNTHMRN-SYN000004,ORD00157,Emergency,777-3,Platelets [#/volume] in Blood by Automated count,301.6,10*3/uL,150,450,N,final,2026-11-09T17:31:00-03:00,2026-11-09T18:02:44-03:00
+GEN00158-1-1,pat-SYNTHMRN-SYN000045,ORD00158,Inpatient,718-7,Hemoglobin [Mass/volume] in Blood,12.1,g/dL,12.0,15.5,N,final,2026-11-18T11:16:00-03:00,2026-11-18T13:53:07-03:00
+GEN00158-1-2,pat-SYNTHMRN-SYN000045,ORD00158,Inpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,6.4,10*3/uL,4.5,11.0,N,final,2026-11-18T11:16:00-03:00,2026-11-18T13:53:07-03:00
+GEN00158-1-3,pat-SYNTHMRN-SYN000045,ORD00158,Inpatient,777-3,Platelets [#/volume] in Blood by Automated count,315.8,10*3/uL,150,450,N,final,2026-11-18T11:16:00-03:00,2026-11-18T13:53:07-03:00
+GEN00159-1-1,pat-SYNTHMRN-SYN000068,ORD00159,Outpatient,718-7,Hemoglobin [Mass/volume] in Blood,14.3,g/dL,12.0,15.5,N,final,2026-11-10T06:31:00-03:00,2026-11-10T09:23:49-03:00
+GEN00159-1-2,pat-SYNTHMRN-SYN000068,ORD00159,Outpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,5.0,10*3/uL,4.5,11.0,N,final,2026-11-10T06:31:00-03:00,2026-11-10T09:23:49-03:00
+GEN00159-1-3,pat-SYNTHMRN-SYN000068,ORD00159,Outpatient,777-3,Platelets [#/volume] in Blood by Automated count,383.2,10*3/uL,150,450,N,final,2026-11-10T06:31:00-03:00,2026-11-10T09:23:49-03:00
+GEN00160-1-1,pat-SYNTHMRN-SYN000007,ORD00160,Emergency,718-7,Hemoglobin [Mass/volume] in Blood,13.1,g/dL,12.0,15.5,N,final,2026-11-19T15:41:00-03:00,2026-11-19T16:26:08-03:00
+GEN00160-1-2,pat-SYNTHMRN-SYN000007,ORD00160,Emergency,6690-2,Leukocytes [#/volume] in Blood by Automated count,9.5,10*3/uL,4.5,11.0,N,final,2026-11-19T15:41:00-03:00,2026-11-19T16:26:08-03:00
+GEN00160-1-3,pat-SYNTHMRN-SYN000007,ORD00160,Emergency,777-3,Platelets [#/volume] in Blood by Automated count,332.5,10*3/uL,150,450,N,final,2026-11-19T15:41:00-03:00,2026-11-19T16:26:08-03:00
+GEN00161-1-1,pat-SYNTHMRN-SYN000054,ORD00161,Emergency,718-7,Hemoglobin [Mass/volume] in Blood,12.8,g/dL,12.0,15.5,N,final,2026-10-28T14:17:00-03:00,2026-10-28T15:02:14-03:00
+GEN00161-1-2,pat-SYNTHMRN-SYN000054,ORD00161,Emergency,6690-2,Leukocytes [#/volume] in Blood by Automated count,5.8,10*3/uL,4.5,11.0,N,final,2026-10-28T14:17:00-03:00,2026-10-28T15:02:14-03:00
+GEN00161-1-3,pat-SYNTHMRN-SYN000054,ORD00161,Emergency,777-3,Platelets [#/volume] in Blood by Automated count,317.8,10*3/uL,150,450,N,final,2026-10-28T14:17:00-03:00,2026-10-28T15:02:14-03:00
+GEN00162-1-1,pat-SYNTHMRN-SYN000040,ORD00162,Outpatient,718-7,Hemoglobin [Mass/volume] in Blood,14.9,g/dL,12.0,15.5,N,final,2026-11-13T16:07:00-03:00,2026-11-13T18:37:06-03:00
+GEN00162-1-2,pat-SYNTHMRN-SYN000040,ORD00162,Outpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,9.3,10*3/uL,4.5,11.0,N,final,2026-11-13T16:07:00-03:00,2026-11-13T18:37:06-03:00
+GEN00162-1-3,pat-SYNTHMRN-SYN000040,ORD00162,Outpatient,777-3,Platelets [#/volume] in Blood by Automated count,293.3,10*3/uL,150,450,N,final,2026-11-13T16:07:00-03:00,2026-11-13T18:37:06-03:00
+GEN00163-1-1,pat-SYNTHMRN-SYN000033,ORD00163,Outpatient,718-7,Hemoglobin [Mass/volume] in Blood,14.9,g/dL,12.0,15.5,N,final,2026-10-14T19:05:00-03:00,2026-10-15T00:16:49-03:00
+GEN00163-1-2,pat-SYNTHMRN-SYN000033,ORD00163,Outpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,6.4,10*3/uL,4.5,11.0,N,final,2026-10-14T19:05:00-03:00,2026-10-15T00:16:49-03:00
+GEN00163-1-3,pat-SYNTHMRN-SYN000033,ORD00163,Outpatient,777-3,Platelets [#/volume] in Blood by Automated count,307.8,10*3/uL,150,450,N,final,2026-10-14T19:05:00-03:00,2026-10-15T00:16:49-03:00
+GEN00164-1-1,pat-SYNTHMRN-SYN000072,ORD00164,Outpatient,2345-7,Glucose [Mass/volume] in Serum or Plasma,89.5,mg/dL,70,99,N,final,2026-11-04T18:00:00-03:00,2026-11-04T22:11:14-03:00
+GEN00165-1-1,pat-SYNTHMRN-SYN000003,ORD00165,Outpatient,718-7,Hemoglobin [Mass/volume] in Blood,14.3,g/dL,12.0,15.5,N,final,2026-11-25T18:39:00-03:00,2026-11-25T23:43:15-03:00
+GEN00165-1-2,pat-SYNTHMRN-SYN000003,ORD00165,Outpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,5.4,10*3/uL,4.5,11.0,N,final,2026-11-25T18:39:00-03:00,2026-11-25T23:43:15-03:00
+GEN00165-1-3,pat-SYNTHMRN-SYN000003,ORD00165,Outpatient,777-3,Platelets [#/volume] in Blood by Automated count,325.0,10*3/uL,150,450,N,final,2026-11-25T18:39:00-03:00,2026-11-25T23:43:15-03:00
+GEN00166-1-1,pat-SYNTHMRN-SYN000052,ORD00166,Outpatient,718-7,Hemoglobin [Mass/volume] in Blood,16.2,g/dL,12.0,15.5,H,final,2026-11-10T13:07:00-03:00,2026-11-10T15:58:38-03:00
+GEN00166-1-2,pat-SYNTHMRN-SYN000052,ORD00166,Outpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,4.3,10*3/uL,4.5,11.0,L,final,2026-11-10T13:07:00-03:00,2026-11-10T15:58:38-03:00
+GEN00166-1-3,pat-SYNTHMRN-SYN000052,ORD00166,Outpatient,777-3,Platelets [#/volume] in Blood by Automated count,187.9,10*3/uL,150,450,N,final,2026-11-10T13:07:00-03:00,2026-11-10T15:58:38-03:00
+GEN00167-1-1,pat-SYNTHMRN-SYN000014,ORD00167,Outpatient,718-7,Hemoglobin [Mass/volume] in Blood,12.6,g/dL,12.0,15.5,N,final,2026-11-28T12:10:00-03:00,2026-11-28T15:44:28-03:00
+GEN00167-1-2,pat-SYNTHMRN-SYN000014,ORD00167,Outpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,5.9,10*3/uL,4.5,11.0,N,final,2026-11-28T12:10:00-03:00,2026-11-28T15:44:28-03:00
+GEN00167-1-3,pat-SYNTHMRN-SYN000014,ORD00167,Outpatient,777-3,Platelets [#/volume] in Blood by Automated count,332.0,10*3/uL,150,450,N,final,2026-11-28T12:10:00-03:00,2026-11-28T15:44:28-03:00
+GEN00168-1-1,pat-SYNTHMRN-SYN000022,ORD00168,Outpatient,718-7,Hemoglobin [Mass/volume] in Blood,12.1,g/dL,12.0,15.5,N,final,2026-10-22T09:46:00-03:00,2026-10-22T12:36:49-03:00
+GEN00168-1-2,pat-SYNTHMRN-SYN000022,ORD00168,Outpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,8.7,10*3/uL,4.5,11.0,N,final,2026-10-22T09:46:00-03:00,2026-10-22T12:36:49-03:00
+GEN00168-1-3,pat-SYNTHMRN-SYN000022,ORD00168,Outpatient,777-3,Platelets [#/volume] in Blood by Automated count,419.9,10*3/uL,150,450,N,final,2026-10-22T09:46:00-03:00,2026-10-22T12:36:49-03:00
+GEN00169-1-1,pat-SYNTHMRN-SYN000019,ORD00169,Inpatient,718-7,Hemoglobin [Mass/volume] in Blood,14.4,g/dL,12.0,15.5,N,final,2026-10-23T18:24:00-03:00,2026-10-23T20:40:51-03:00
+GEN00169-1-2,pat-SYNTHMRN-SYN000019,ORD00169,Inpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,4.4,10*3/uL,4.5,11.0,L,final,2026-10-23T18:24:00-03:00,2026-10-23T20:40:51-03:00
+GEN00169-1-3,pat-SYNTHMRN-SYN000019,ORD00169,Inpatient,777-3,Platelets [#/volume] in Blood by Automated count,208.9,10*3/uL,150,450,N,final,2026-10-23T18:24:00-03:00,2026-10-23T20:40:51-03:00
+GEN00170-1-1,pat-SYNTHMRN-SYN000064,ORD00170,Outpatient,718-7,Hemoglobin [Mass/volume] in Blood,12.8,g/dL,12.0,15.5,N,final,2026-11-11T07:17:00-03:00,2026-11-11T09:35:11-03:00
+GEN00170-1-2,pat-SYNTHMRN-SYN000064,ORD00170,Outpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,5.5,10*3/uL,4.5,11.0,N,final,2026-11-11T07:17:00-03:00,2026-11-11T09:35:11-03:00
+GEN00170-1-3,pat-SYNTHMRN-SYN000064,ORD00170,Outpatient,777-3,Platelets [#/volume] in Blood by Automated count,139.8,10*3/uL,150,450,L,final,2026-11-11T07:17:00-03:00,2026-11-11T09:35:11-03:00
+GEN00171-1-1,pat-SYNTHMRN-SYN000042,ORD00171,Inpatient,2345-7,Glucose [Mass/volume] in Serum or Plasma,88.6,mg/dL,70,99,N,final,2026-11-11T16:50:00-03:00,2026-11-11T18:33:14-03:00
+GEN00172-1-1,pat-SYNTHMRN-SYN000039,ORD00172,Outpatient,2345-7,Glucose [Mass/volume] in Serum or Plasma,86.9,mg/dL,70,99,N,final,2026-10-05T14:00:00-03:00,2026-10-05T16:54:19-03:00
+GEN00173-1-1,pat-SYNTHMRN-SYN000005,ORD00173,Outpatient,718-7,Hemoglobin [Mass/volume] in Blood,13.0,g/dL,12.0,15.5,N,final,2026-10-05T11:17:00-03:00,2026-10-05T15:33:28-03:00
+GEN00173-1-2,pat-SYNTHMRN-SYN000005,ORD00173,Outpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,10.2,10*3/uL,4.5,11.0,N,final,2026-10-05T11:17:00-03:00,2026-10-05T15:33:28-03:00
+GEN00173-1-3,pat-SYNTHMRN-SYN000005,ORD00173,Outpatient,777-3,Platelets [#/volume] in Blood by Automated count,171.5,10*3/uL,150,450,N,final,2026-10-05T11:17:00-03:00,2026-10-05T15:33:28-03:00
+GEN00174-1-1,pat-SYNTHMRN-SYN000060,ORD00174,Emergency,718-7,Hemoglobin [Mass/volume] in Blood,12.9,g/dL,12.0,15.5,N,final,2026-11-09T16:08:00-03:00,2026-11-09T17:17:45-03:00
+GEN00174-1-2,pat-SYNTHMRN-SYN000060,ORD00174,Emergency,6690-2,Leukocytes [#/volume] in Blood by Automated count,12.1,10*3/uL,4.5,11.0,H,final,2026-11-09T16:08:00-03:00,2026-11-09T17:17:45-03:00
+GEN00174-1-3,pat-SYNTHMRN-SYN000060,ORD00174,Emergency,777-3,Platelets [#/volume] in Blood by Automated count,334.7,10*3/uL,150,450,N,final,2026-11-09T16:08:00-03:00,2026-11-09T17:17:45-03:00
+GEN00175-1-1,pat-SYNTHMRN-SYN000078,ORD00175,Outpatient,718-7,Hemoglobin [Mass/volume] in Blood,14.1,g/dL,12.0,15.5,N,final,2026-11-06T17:07:00-03:00,2026-11-06T21:24:30-03:00
+GEN00175-1-2,pat-SYNTHMRN-SYN000078,ORD00175,Outpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,11.2,10*3/uL,4.5,11.0,H,final,2026-11-06T17:07:00-03:00,2026-11-06T21:24:30-03:00
+GEN00175-1-3,pat-SYNTHMRN-SYN000078,ORD00175,Outpatient,777-3,Platelets [#/volume] in Blood by Automated count,393.7,10*3/uL,150,450,N,final,2026-11-06T17:07:00-03:00,2026-11-06T21:24:30-03:00
+GEN00176-1-1,pat-SYNTHMRN-SYN000023,ORD00176,Outpatient,718-7,Hemoglobin [Mass/volume] in Blood,8.9,g/dL,12.0,15.5,L,final,2026-10-22T18:11:00-03:00,2026-10-22T21:03:10-03:00
+GEN00176-1-2,pat-SYNTHMRN-SYN000023,ORD00176,Outpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,4.4,10*3/uL,4.5,11.0,L,final,2026-10-22T18:11:00-03:00,2026-10-22T21:03:10-03:00
+GEN00176-1-3,pat-SYNTHMRN-SYN000023,ORD00176,Outpatient,777-3,Platelets [#/volume] in Blood by Automated count,273.5,10*3/uL,150,450,N,final,2026-10-22T18:11:00-03:00,2026-10-22T21:03:10-03:00
+GEN00177-1-1,pat-SYNTHMRN-SYN000050,ORD00177,Inpatient,718-7,Hemoglobin [Mass/volume] in Blood,15.4,g/dL,12.0,15.5,N,final,2026-10-24T12:21:00-03:00,2026-10-24T14:27:09-03:00
+GEN00177-1-2,pat-SYNTHMRN-SYN000050,ORD00177,Inpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,8.2,10*3/uL,4.5,11.0,N,final,2026-10-24T12:21:00-03:00,2026-10-24T14:27:09-03:00
+GEN00177-1-3,pat-SYNTHMRN-SYN000050,ORD00177,Inpatient,777-3,Platelets [#/volume] in Blood by Automated count,178.0,10*3/uL,150,450,N,final,2026-10-24T12:21:00-03:00,2026-10-24T14:27:09-03:00
+GEN00178-1-1,pat-SYNTHMRN-SYN000050,ORD00178,Outpatient,718-7,Hemoglobin [Mass/volume] in Blood,11.3,g/dL,12.0,15.5,L,final,2026-10-05T11:37:00-03:00,2026-10-05T15:16:49-03:00
+GEN00178-1-2,pat-SYNTHMRN-SYN000050,ORD00178,Outpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,11.1,10*3/uL,4.5,11.0,H,final,2026-10-05T11:37:00-03:00,2026-10-05T15:16:49-03:00
+GEN00178-1-3,pat-SYNTHMRN-SYN000050,ORD00178,Outpatient,777-3,Platelets [#/volume] in Blood by Automated count,199.7,10*3/uL,150,450,N,final,2026-10-05T11:37:00-03:00,2026-10-05T15:16:49-03:00
+GEN00179-1-1,pat-SYNTHMRN-SYN000019,ORD00179,Emergency,2345-7,Glucose [Mass/volume] in Serum or Plasma,120.4,mg/dL,70,99,H,final,2026-10-22T07:23:00-03:00,2026-10-22T07:59:29-03:00
+GEN00180-1-1,pat-SYNTHMRN-SYN000011,ORD00180,Outpatient,718-7,Hemoglobin [Mass/volume] in Blood,15.6,g/dL,12.0,15.5,H,final,2026-11-12T12:41:00-03:00,2026-11-12T14:54:41-03:00
+GEN00180-1-2,pat-SYNTHMRN-SYN000011,ORD00180,Outpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,8.7,10*3/uL,4.5,11.0,N,final,2026-11-12T12:41:00-03:00,2026-11-12T14:54:41-03:00
+GEN00180-1-3,pat-SYNTHMRN-SYN000011,ORD00180,Outpatient,777-3,Platelets [#/volume] in Blood by Automated count,180.1,10*3/uL,150,450,N,final,2026-11-12T12:41:00-03:00,2026-11-12T14:54:41-03:00
+GEN00181-1-1,pat-SYNTHMRN-SYN000068,ORD00181,Inpatient,718-7,Hemoglobin [Mass/volume] in Blood,11.9,g/dL,12.0,15.5,L,final,2026-11-23T18:36:00-03:00,2026-11-23T20:12:00-03:00
+GEN00181-1-2,pat-SYNTHMRN-SYN000068,ORD00181,Inpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,9.3,10*3/uL,4.5,11.0,N,final,2026-11-23T18:36:00-03:00,2026-11-23T20:12:00-03:00
+GEN00181-1-3,pat-SYNTHMRN-SYN000068,ORD00181,Inpatient,777-3,Platelets [#/volume] in Blood by Automated count,297.9,10*3/uL,150,450,N,final,2026-11-23T18:36:00-03:00,2026-11-23T20:12:00-03:00
+GEN00182-1-1,pat-SYNTHMRN-SYN000063,ORD00182,Inpatient,718-7,Hemoglobin [Mass/volume] in Blood,13.6,g/dL,12.0,15.5,N,final,2026-10-14T11:49:00-03:00,2026-10-14T14:13:22-03:00
+GEN00182-1-2,pat-SYNTHMRN-SYN000063,ORD00182,Inpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,6.3,10*3/uL,4.5,11.0,N,final,2026-10-14T11:49:00-03:00,2026-10-14T14:13:22-03:00
+GEN00182-1-3,pat-SYNTHMRN-SYN000063,ORD00182,Inpatient,777-3,Platelets [#/volume] in Blood by Automated count,425.1,10*3/uL,150,450,N,final,2026-10-14T11:49:00-03:00,2026-10-14T14:13:22-03:00
+GEN00183-1-1,pat-SYNTHMRN-SYN000068,ORD00183,Emergency,718-7,Hemoglobin [Mass/volume] in Blood,15.9,g/dL,12.0,15.5,H,final,2026-11-02T19:09:00-03:00,2026-11-02T19:40:04-03:00
+GEN00183-1-2,pat-SYNTHMRN-SYN000068,ORD00183,Emergency,6690-2,Leukocytes [#/volume] in Blood by Automated count,8.9,10*3/uL,4.5,11.0,N,final,2026-11-02T19:09:00-03:00,2026-11-02T19:40:04-03:00
+GEN00183-1-3,pat-SYNTHMRN-SYN000068,ORD00183,Emergency,777-3,Platelets [#/volume] in Blood by Automated count,347.1,10*3/uL,150,450,N,final,2026-11-02T19:09:00-03:00,2026-11-02T19:40:04-03:00
+GEN00184-1-1,pat-SYNTHMRN-SYN000080,ORD00184,Inpatient,2345-7,Glucose [Mass/volume] in Serum or Plasma,112.7,mg/dL,70,99,H,final,2026-10-11T09:05:00-03:00,2026-10-11T12:24:55-03:00
+GEN00185-1-1,pat-SYNTHMRN-SYN000031,ORD00185,Emergency,2345-7,Glucose [Mass/volume] in Serum or Plasma,76.7,mg/dL,70,99,N,final,2026-10-27T12:13:00-03:00,2026-10-27T12:37:47-03:00
+GEN00186-1-1,pat-SYNTHMRN-SYN000031,ORD00186,Outpatient,718-7,Hemoglobin [Mass/volume] in Blood,11.9,g/dL,12.0,15.5,L,final,2026-11-20T13:39:00-03:00,2026-11-20T18:13:01-03:00
+GEN00186-1-2,pat-SYNTHMRN-SYN000031,ORD00186,Outpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,8.5,10*3/uL,4.5,11.0,N,final,2026-11-20T13:39:00-03:00,2026-11-20T18:13:01-03:00
+GEN00186-1-3,pat-SYNTHMRN-SYN000031,ORD00186,Outpatient,777-3,Platelets [#/volume] in Blood by Automated count,224.1,10*3/uL,150,450,N,final,2026-11-20T13:39:00-03:00,2026-11-20T18:13:01-03:00
+GEN00187-1-1,pat-SYNTHMRN-SYN000037,ORD00187,Outpatient,2345-7,Glucose [Mass/volume] in Serum or Plasma,95.7,mg/dL,70,99,N,final,2026-11-06T13:31:00-03:00,2026-11-06T16:03:31-03:00
+GEN00188-1-1,pat-SYNTHMRN-SYN000078,ORD00188,Outpatient,718-7,Hemoglobin [Mass/volume] in Blood,15.9,g/dL,12.0,15.5,H,final,2026-10-11T19:56:00-03:00,2026-10-12T01:31:59-03:00
+GEN00188-1-2,pat-SYNTHMRN-SYN000078,ORD00188,Outpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,9.4,10*3/uL,4.5,11.0,N,final,2026-10-11T19:56:00-03:00,2026-10-12T01:31:59-03:00
+GEN00188-1-3,pat-SYNTHMRN-SYN000078,ORD00188,Outpatient,777-3,Platelets [#/volume] in Blood by Automated count,217.7,10*3/uL,150,450,N,final,2026-10-11T19:56:00-03:00,2026-10-12T01:31:59-03:00
+GEN00189-1-1,pat-SYNTHMRN-SYN000016,ORD00189,Inpatient,718-7,Hemoglobin [Mass/volume] in Blood,12.3,g/dL,12.0,15.5,N,final,2026-10-07T18:08:00-03:00,2026-10-07T20:10:45-03:00
+GEN00189-1-2,pat-SYNTHMRN-SYN000016,ORD00189,Inpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,8.4,10*3/uL,4.5,11.0,N,final,2026-10-07T18:08:00-03:00,2026-10-07T20:10:45-03:00
+GEN00189-1-3,pat-SYNTHMRN-SYN000016,ORD00189,Inpatient,777-3,Platelets [#/volume] in Blood by Automated count,264.7,10*3/uL,150,450,N,final,2026-10-07T18:08:00-03:00,2026-10-07T20:10:45-03:00
+GEN00190-1-1,pat-SYNTHMRN-SYN000029,ORD00190,Inpatient,2345-7,Glucose [Mass/volume] in Serum or Plasma,68.4,mg/dL,70,99,L,final,2026-10-28T07:33:00-03:00,2026-10-28T10:45:35-03:00
+GEN00191-1-1,pat-SYNTHMRN-SYN000048,ORD00191,Outpatient,718-7,Hemoglobin [Mass/volume] in Blood,13.5,g/dL,12.0,15.5,N,final,2026-10-27T06:54:00-03:00,2026-10-27T12:15:22-03:00
+GEN00191-1-2,pat-SYNTHMRN-SYN000048,ORD00191,Outpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,12.4,10*3/uL,4.5,11.0,H,final,2026-10-27T06:54:00-03:00,2026-10-27T12:15:22-03:00
+GEN00191-1-3,pat-SYNTHMRN-SYN000048,ORD00191,Outpatient,777-3,Platelets [#/volume] in Blood by Automated count,322.6,10*3/uL,150,450,N,final,2026-10-27T06:54:00-03:00,2026-10-27T12:15:22-03:00
+GEN00192-1-1,pat-SYNTHMRN-SYN000019,ORD00192,Emergency,718-7,Hemoglobin [Mass/volume] in Blood,16.5,g/dL,12.0,15.5,H,final,2026-11-23T18:11:00-03:00,2026-11-23T18:49:11-03:00
+GEN00192-1-2,pat-SYNTHMRN-SYN000019,ORD00192,Emergency,6690-2,Leukocytes [#/volume] in Blood by Automated count,7.0,10*3/uL,4.5,11.0,N,final,2026-11-23T18:11:00-03:00,2026-11-23T18:49:11-03:00
+GEN00192-1-3,pat-SYNTHMRN-SYN000019,ORD00192,Emergency,777-3,Platelets [#/volume] in Blood by Automated count,248.8,10*3/uL,150,450,N,final,2026-11-23T18:11:00-03:00,2026-11-23T18:49:11-03:00
+GEN00193-1-1,pat-SYNTHMRN-SYN000001,ORD00193,Outpatient,2345-7,Glucose [Mass/volume] in Serum or Plasma,97.5,mg/dL,70,99,N,final,2026-11-15T14:00:00-03:00,2026-11-15T20:57:23-03:00
+GEN00194-1-1,pat-SYNTHMRN-SYN000078,ORD00194,Inpatient,718-7,Hemoglobin [Mass/volume] in Blood,14.4,g/dL,12.0,15.5,N,final,2026-10-10T15:21:00-03:00,2026-10-10T18:46:07-03:00
+GEN00194-1-2,pat-SYNTHMRN-SYN000078,ORD00194,Inpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,7.2,10*3/uL,4.5,11.0,N,final,2026-10-10T15:21:00-03:00,2026-10-10T18:46:07-03:00
+GEN00194-1-3,pat-SYNTHMRN-SYN000078,ORD00194,Inpatient,777-3,Platelets [#/volume] in Blood by Automated count,313.7,10*3/uL,150,450,N,final,2026-10-10T15:21:00-03:00,2026-10-10T18:46:07-03:00
+GEN00195-1-1,pat-SYNTHMRN-SYN000059,ORD00195,Emergency,718-7,Hemoglobin [Mass/volume] in Blood,12.0,g/dL,12.0,15.5,N,final,2026-10-27T16:54:00-03:00,2026-10-27T17:48:36-03:00
+GEN00195-1-2,pat-SYNTHMRN-SYN000059,ORD00195,Emergency,6690-2,Leukocytes [#/volume] in Blood by Automated count,4.4,10*3/uL,4.5,11.0,L,final,2026-10-27T16:54:00-03:00,2026-10-27T17:48:36-03:00
+GEN00195-1-3,pat-SYNTHMRN-SYN000059,ORD00195,Emergency,777-3,Platelets [#/volume] in Blood by Automated count,264.6,10*3/uL,150,450,N,final,2026-10-27T16:54:00-03:00,2026-10-27T17:48:36-03:00
+GEN00196-1-1,pat-SYNTHMRN-SYN000038,ORD00196,Emergency,718-7,Hemoglobin [Mass/volume] in Blood,12.8,g/dL,12.0,15.5,N,final,2026-11-06T10:07:00-03:00,2026-11-06T10:43:13-03:00
+GEN00196-1-2,pat-SYNTHMRN-SYN000038,ORD00196,Emergency,6690-2,Leukocytes [#/volume] in Blood by Automated count,4.6,10*3/uL,4.5,11.0,N,final,2026-11-06T10:07:00-03:00,2026-11-06T10:43:13-03:00
+GEN00196-1-3,pat-SYNTHMRN-SYN000038,ORD00196,Emergency,777-3,Platelets [#/volume] in Blood by Automated count,349.2,10*3/uL,150,450,N,final,2026-11-06T10:07:00-03:00,2026-11-06T10:43:13-03:00
+GEN00197-1-1,pat-SYNTHMRN-SYN000009,ORD00197,Inpatient,2345-7,Glucose [Mass/volume] in Serum or Plasma,87.4,mg/dL,70,99,N,final,2026-10-06T14:56:00-03:00,2026-10-06T15:45:00-03:00
+GEN00198-1-1,pat-SYNTHMRN-SYN000061,ORD00198,Outpatient,718-7,Hemoglobin [Mass/volume] in Blood,14.6,g/dL,12.0,15.5,N,final,2026-11-02T15:27:00-03:00,2026-11-02T18:25:27-03:00
+GEN00198-1-2,pat-SYNTHMRN-SYN000061,ORD00198,Outpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,7.4,10*3/uL,4.5,11.0,N,final,2026-11-02T15:27:00-03:00,2026-11-02T18:25:27-03:00
+GEN00198-1-3,pat-SYNTHMRN-SYN000061,ORD00198,Outpatient,777-3,Platelets [#/volume] in Blood by Automated count,214.8,10*3/uL,150,450,N,final,2026-11-02T15:27:00-03:00,2026-11-02T18:25:27-03:00
+GEN00199-1-1,pat-SYNTHMRN-SYN000014,ORD00199,Outpatient,2345-7,Glucose [Mass/volume] in Serum or Plasma,79.9,mg/dL,70,99,N,final,2026-10-05T11:53:00-03:00,2026-10-05T15:45:58-03:00
+GEN00200-1-1,pat-SYNTHMRN-SYN000023,ORD00200,Emergency,2345-7,Glucose [Mass/volume] in Serum or Plasma,49.6,mg/dL,70,99,L,final,2026-10-03T12:00:00-03:00,2026-10-03T12:38:15-03:00
+GEN00201-1-1,pat-SYNTHMRN-SYN000018,ORD00201,Outpatient,718-7,Hemoglobin [Mass/volume] in Blood,11.9,g/dL,12.0,15.5,L,final,2026-10-31T16:46:00-03:00,2026-10-31T22:43:18-03:00
+GEN00201-1-2,pat-SYNTHMRN-SYN000018,ORD00201,Outpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,7.2,10*3/uL,4.5,11.0,N,final,2026-10-31T16:46:00-03:00,2026-10-31T22:43:18-03:00
+GEN00201-1-3,pat-SYNTHMRN-SYN000018,ORD00201,Outpatient,777-3,Platelets [#/volume] in Blood by Automated count,313.1,10*3/uL,150,450,N,final,2026-10-31T16:46:00-03:00,2026-10-31T22:43:18-03:00
+GEN00202-1-1,pat-SYNTHMRN-SYN000040,ORD00202,Outpatient,718-7,Hemoglobin [Mass/volume] in Blood,13.5,g/dL,12.0,15.5,N,final,2026-10-13T06:42:00-03:00,2026-10-13T12:26:52-03:00
+GEN00202-1-2,pat-SYNTHMRN-SYN000040,ORD00202,Outpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,7.3,10*3/uL,4.5,11.0,N,final,2026-10-13T06:42:00-03:00,2026-10-13T12:26:52-03:00
+GEN00202-1-3,pat-SYNTHMRN-SYN000040,ORD00202,Outpatient,777-3,Platelets [#/volume] in Blood by Automated count,423.8,10*3/uL,150,450,N,final,2026-10-13T06:42:00-03:00,2026-10-13T12:26:52-03:00
+GEN00203-1-1,pat-SYNTHMRN-SYN000007,ORD00203,Outpatient,2345-7,Glucose [Mass/volume] in Serum or Plasma,104.1,mg/dL,70,99,H,final,2026-10-13T10:52:00-03:00,2026-10-13T14:30:40-03:00
+GEN00204-1-1,pat-SYNTHMRN-SYN000057,ORD00204,Inpatient,2345-7,Glucose [Mass/volume] in Serum or Plasma,127.7,mg/dL,70,99,H,final,2026-10-24T13:27:00-03:00,2026-10-24T14:14:55-03:00
+GEN00205-1-1,pat-SYNTHMRN-SYN000067,ORD00205,Outpatient,718-7,Hemoglobin [Mass/volume] in Blood,14.4,g/dL,12.0,15.5,N,final,2026-11-01T17:48:00-03:00,2026-11-02T01:11:20-03:00
+GEN00205-1-2,pat-SYNTHMRN-SYN000067,ORD00205,Outpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,0.9,10*3/uL,4.5,11.0,L,final,2026-11-01T17:48:00-03:00,2026-11-02T01:11:20-03:00
+GEN00205-1-3,pat-SYNTHMRN-SYN000067,ORD00205,Outpatient,777-3,Platelets [#/volume] in Blood by Automated count,400.2,10*3/uL,150,450,N,final,2026-11-01T17:48:00-03:00,2026-11-02T01:11:20-03:00
+GEN00206-1-1,pat-SYNTHMRN-SYN000014,ORD00206,Outpatient,718-7,Hemoglobin [Mass/volume] in Blood,12.4,g/dL,12.0,15.5,N,final,2026-10-12T15:18:00-03:00,2026-10-12T18:39:50-03:00
+GEN00206-1-2,pat-SYNTHMRN-SYN000014,ORD00206,Outpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,5.5,10*3/uL,4.5,11.0,N,final,2026-10-12T15:18:00-03:00,2026-10-12T18:39:50-03:00
+GEN00206-1-3,pat-SYNTHMRN-SYN000014,ORD00206,Outpatient,777-3,Platelets [#/volume] in Blood by Automated count,239.3,10*3/uL,150,450,N,final,2026-10-12T15:18:00-03:00,2026-10-12T18:39:50-03:00
+GEN00207-1-1,pat-SYNTHMRN-SYN000006,ORD00207,Outpatient,2345-7,Glucose [Mass/volume] in Serum or Plasma,82.9,mg/dL,70,99,N,final,2026-11-14T13:34:00-03:00,2026-11-14T21:28:02-03:00
+GEN00208-1-1,pat-SYNTHMRN-SYN000008,ORD00208,Emergency,718-7,Hemoglobin [Mass/volume] in Blood,12.4,g/dL,12.0,15.5,N,final,2026-10-28T10:41:00-03:00,2026-10-28T11:16:16-03:00
+GEN00208-1-2,pat-SYNTHMRN-SYN000008,ORD00208,Emergency,6690-2,Leukocytes [#/volume] in Blood by Automated count,8.4,10*3/uL,4.5,11.0,N,final,2026-10-28T10:41:00-03:00,2026-10-28T11:16:16-03:00
+GEN00208-1-3,pat-SYNTHMRN-SYN000008,ORD00208,Emergency,777-3,Platelets [#/volume] in Blood by Automated count,175.5,10*3/uL,150,450,N,final,2026-10-28T10:41:00-03:00,2026-10-28T11:16:16-03:00
+GEN00209-1-1,pat-SYNTHMRN-SYN000057,ORD00209,Inpatient,718-7,Hemoglobin [Mass/volume] in Blood,14.7,g/dL,12.0,15.5,N,final,2026-10-02T08:26:00-03:00,2026-10-02T11:32:30-03:00
+GEN00209-1-2,pat-SYNTHMRN-SYN000057,ORD00209,Inpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,6.0,10*3/uL,4.5,11.0,N,final,2026-10-02T08:26:00-03:00,2026-10-02T11:32:30-03:00
+GEN00209-1-3,pat-SYNTHMRN-SYN000057,ORD00209,Inpatient,777-3,Platelets [#/volume] in Blood by Automated count,348.5,10*3/uL,150,450,N,final,2026-10-02T08:26:00-03:00,2026-10-02T11:32:30-03:00
+GEN00210-1-1,pat-SYNTHMRN-SYN000058,ORD00210,Emergency,2345-7,Glucose [Mass/volume] in Serum or Plasma,118.0,mg/dL,70,99,H,final,2026-11-06T06:33:00-03:00,2026-11-06T06:59:27-03:00
+GEN00211-1-1,pat-SYNTHMRN-SYN000051,ORD00211,Emergency,718-7,Hemoglobin [Mass/volume] in Blood,17.6,g/dL,12.0,15.5,H,final,2026-11-06T08:20:00-03:00,2026-11-06T08:57:49-03:00
+GEN00211-1-2,pat-SYNTHMRN-SYN000051,ORD00211,Emergency,6690-2,Leukocytes [#/volume] in Blood by Automated count,8.8,10*3/uL,4.5,11.0,N,final,2026-11-06T08:20:00-03:00,2026-11-06T08:57:49-03:00
+GEN00211-1-3,pat-SYNTHMRN-SYN000051,ORD00211,Emergency,777-3,Platelets [#/volume] in Blood by Automated count,298.3,10*3/uL,150,450,N,final,2026-11-06T08:20:00-03:00,2026-11-06T08:57:49-03:00
+GEN00212-1-1,pat-SYNTHMRN-SYN000016,ORD00212,Inpatient,718-7,Hemoglobin [Mass/volume] in Blood,15.3,g/dL,12.0,15.5,N,final,2026-11-03T12:36:00-03:00,2026-11-03T14:33:02-03:00
+GEN00212-1-2,pat-SYNTHMRN-SYN000016,ORD00212,Inpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,9.2,10*3/uL,4.5,11.0,N,final,2026-11-03T12:36:00-03:00,2026-11-03T14:33:02-03:00
+GEN00212-1-3,pat-SYNTHMRN-SYN000016,ORD00212,Inpatient,777-3,Platelets [#/volume] in Blood by Automated count,288.5,10*3/uL,150,450,N,final,2026-11-03T12:36:00-03:00,2026-11-03T14:33:02-03:00
+GEN00213-1-1,pat-SYNTHMRN-SYN000018,ORD00213,Outpatient,2345-7,Glucose [Mass/volume] in Serum or Plasma,107.4,mg/dL,70,99,H,final,2026-11-28T14:22:00-03:00,2026-11-28T15:57:41-03:00
+GEN00214-1-1,pat-SYNTHMRN-SYN000041,ORD00214,Inpatient,2345-7,Glucose [Mass/volume] in Serum or Plasma,74.0,mg/dL,70,99,N,final,2026-10-29T07:29:00-03:00,2026-10-29T09:15:39-03:00
+GEN00215-1-1,pat-SYNTHMRN-SYN000023,ORD00215,Inpatient,2345-7,Glucose [Mass/volume] in Serum or Plasma,95.5,mg/dL,70,99,N,final,2026-10-19T11:07:00-03:00,2026-10-19T12:45:40-03:00
+GEN00216-1-1,pat-SYNTHMRN-SYN000064,ORD00216,Outpatient,718-7,Hemoglobin [Mass/volume] in Blood,13.1,g/dL,12.0,15.5,N,final,2026-10-13T19:31:00-03:00,2026-10-13T22:15:00-03:00
+GEN00216-1-2,pat-SYNTHMRN-SYN000064,ORD00216,Outpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,8.3,10*3/uL,4.5,11.0,N,final,2026-10-13T19:31:00-03:00,2026-10-13T22:15:00-03:00
+GEN00216-1-3,pat-SYNTHMRN-SYN000064,ORD00216,Outpatient,777-3,Platelets [#/volume] in Blood by Automated count,194.4,10*3/uL,150,450,N,final,2026-10-13T19:31:00-03:00,2026-10-13T22:15:00-03:00
+GEN00217-1-1,pat-SYNTHMRN-SYN000051,ORD00217,Outpatient,2345-7,Glucose [Mass/volume] in Serum or Plasma,74.4,mg/dL,70,99,N,final,2026-11-09T07:28:00-03:00,2026-11-09T11:08:03-03:00
+GEN00218-1-1,pat-SYNTHMRN-SYN000010,ORD00218,Inpatient,718-7,Hemoglobin [Mass/volume] in Blood,14.2,g/dL,12.0,15.5,N,final,2026-11-19T12:59:00-03:00,2026-11-19T14:52:15-03:00
+GEN00218-1-2,pat-SYNTHMRN-SYN000010,ORD00218,Inpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,4.8,10*3/uL,4.5,11.0,N,final,2026-11-19T12:59:00-03:00,2026-11-19T14:52:15-03:00
+GEN00218-1-3,pat-SYNTHMRN-SYN000010,ORD00218,Inpatient,777-3,Platelets [#/volume] in Blood by Automated count,310.6,10*3/uL,150,450,N,final,2026-11-19T12:59:00-03:00,2026-11-19T14:52:15-03:00
+GEN00219-1-1,pat-SYNTHMRN-SYN000076,ORD00219,Emergency,718-7,Hemoglobin [Mass/volume] in Blood,13.2,g/dL,12.0,15.5,N,final,2026-10-09T19:18:00-03:00,2026-10-09T20:19:23-03:00
+GEN00219-1-2,pat-SYNTHMRN-SYN000076,ORD00219,Emergency,6690-2,Leukocytes [#/volume] in Blood by Automated count,8.0,10*3/uL,4.5,11.0,N,final,2026-10-09T19:18:00-03:00,2026-10-09T20:19:23-03:00
+GEN00219-1-3,pat-SYNTHMRN-SYN000076,ORD00219,Emergency,777-3,Platelets [#/volume] in Blood by Automated count,275.6,10*3/uL,150,450,N,final,2026-10-09T19:18:00-03:00,2026-10-09T20:19:23-03:00
+GEN00220-1-1,pat-SYNTHMRN-SYN000022,ORD00220,Outpatient,718-7,Hemoglobin [Mass/volume] in Blood,13.1,g/dL,12.0,15.5,N,final,2026-10-08T14:50:00-03:00,2026-10-08T19:45:04-03:00
+GEN00220-1-2,pat-SYNTHMRN-SYN000022,ORD00220,Outpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,9.9,10*3/uL,4.5,11.0,N,final,2026-10-08T14:50:00-03:00,2026-10-08T19:45:04-03:00
+GEN00220-1-3,pat-SYNTHMRN-SYN000022,ORD00220,Outpatient,777-3,Platelets [#/volume] in Blood by Automated count,258.6,10*3/uL,150,450,N,final,2026-10-08T14:50:00-03:00,2026-10-08T19:45:04-03:00
+GEN00221-1-1,pat-SYNTHMRN-SYN000071,ORD00221,Outpatient,718-7,Hemoglobin [Mass/volume] in Blood,12.0,g/dL,12.0,15.5,N,final,2026-10-19T07:20:00-03:00,2026-10-19T09:58:00-03:00
+GEN00221-1-2,pat-SYNTHMRN-SYN000071,ORD00221,Outpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,10.0,10*3/uL,4.5,11.0,N,final,2026-10-19T07:20:00-03:00,2026-10-19T09:58:00-03:00
+GEN00221-1-3,pat-SYNTHMRN-SYN000071,ORD00221,Outpatient,777-3,Platelets [#/volume] in Blood by Automated count,353.4,10*3/uL,150,450,N,final,2026-10-19T07:20:00-03:00,2026-10-19T09:58:00-03:00
+GEN00222-1-1,pat-SYNTHMRN-SYN000080,ORD00222,Outpatient,2345-7,Glucose [Mass/volume] in Serum or Plasma,74.8,mg/dL,70,99,N,final,2026-11-07T15:54:00-03:00,2026-11-07T18:31:27-03:00
+GEN00223-1-1,pat-SYNTHMRN-SYN000004,ORD00223,Inpatient,718-7,Hemoglobin [Mass/volume] in Blood,12.7,g/dL,12.0,15.5,N,final,2026-11-06T06:42:00-03:00,2026-11-06T09:50:22-03:00
+GEN00223-1-2,pat-SYNTHMRN-SYN000004,ORD00223,Inpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,7.3,10*3/uL,4.5,11.0,N,final,2026-11-06T06:42:00-03:00,2026-11-06T09:50:22-03:00
+GEN00223-1-3,pat-SYNTHMRN-SYN000004,ORD00223,Inpatient,777-3,Platelets [#/volume] in Blood by Automated count,344.8,10*3/uL,150,450,N,final,2026-11-06T06:42:00-03:00,2026-11-06T09:50:22-03:00
+GEN00224-1-1,pat-SYNTHMRN-SYN000004,ORD00224,Emergency,718-7,Hemoglobin [Mass/volume] in Blood,12.7,g/dL,12.0,15.5,N,final,2026-11-06T13:06:00-03:00,2026-11-06T13:41:54-03:00
+GEN00224-1-2,pat-SYNTHMRN-SYN000004,ORD00224,Emergency,6690-2,Leukocytes [#/volume] in Blood by Automated count,9.8,10*3/uL,4.5,11.0,N,final,2026-11-06T13:06:00-03:00,2026-11-06T13:41:54-03:00
+GEN00224-1-3,pat-SYNTHMRN-SYN000004,ORD00224,Emergency,777-3,Platelets [#/volume] in Blood by Automated count,265.3,10*3/uL,150,450,N,final,2026-11-06T13:06:00-03:00,2026-11-06T13:41:54-03:00
+GEN00225-1-1,pat-SYNTHMRN-SYN000039,ORD00225,Emergency,718-7,Hemoglobin [Mass/volume] in Blood,12.7,g/dL,12.0,15.5,N,final,2026-11-21T19:46:00-03:00,2026-11-21T20:44:08-03:00
+GEN00225-1-2,pat-SYNTHMRN-SYN000039,ORD00225,Emergency,6690-2,Leukocytes [#/volume] in Blood by Automated count,5.3,10*3/uL,4.5,11.0,N,final,2026-11-21T19:46:00-03:00,2026-11-21T20:44:08-03:00
+GEN00225-1-3,pat-SYNTHMRN-SYN000039,ORD00225,Emergency,777-3,Platelets [#/volume] in Blood by Automated count,335.2,10*3/uL,150,450,N,final,2026-11-21T19:46:00-03:00,2026-11-21T20:44:08-03:00
+GEN00226-1-1,pat-SYNTHMRN-SYN000041,ORD00226,Outpatient,2345-7,Glucose [Mass/volume] in Serum or Plasma,58.4,mg/dL,70,99,L,final,2026-10-22T16:21:00-03:00,2026-10-22T22:47:35-03:00
+GEN00227-1-1,pat-SYNTHMRN-SYN000072,ORD00227,Outpatient,718-7,Hemoglobin [Mass/volume] in Blood,14.4,g/dL,12.0,15.5,N,final,2026-10-09T18:58:00-03:00,2026-10-09T23:00:13-03:00
+GEN00227-1-2,pat-SYNTHMRN-SYN000072,ORD00227,Outpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,6.2,10*3/uL,4.5,11.0,N,final,2026-10-09T18:58:00-03:00,2026-10-09T23:00:13-03:00
+GEN00227-1-3,pat-SYNTHMRN-SYN000072,ORD00227,Outpatient,777-3,Platelets [#/volume] in Blood by Automated count,303.7,10*3/uL,150,450,N,final,2026-10-09T18:58:00-03:00,2026-10-09T23:00:13-03:00
+GEN00228-1-1,pat-SYNTHMRN-SYN000079,ORD00228,Inpatient,718-7,Hemoglobin [Mass/volume] in Blood,12.8,g/dL,12.0,15.5,N,final,2026-10-04T10:57:00-03:00,2026-10-04T15:48:21-03:00
+GEN00228-1-2,pat-SYNTHMRN-SYN000079,ORD00228,Inpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,9.4,10*3/uL,4.5,11.0,N,final,2026-10-04T10:57:00-03:00,2026-10-04T15:48:21-03:00
+GEN00228-1-3,pat-SYNTHMRN-SYN000079,ORD00228,Inpatient,777-3,Platelets [#/volume] in Blood by Automated count,118.2,10*3/uL,150,450,L,final,2026-10-04T10:57:00-03:00,2026-10-04T15:48:21-03:00
+GEN00229-1-1,pat-SYNTHMRN-SYN000021,ORD00229,Outpatient,718-7,Hemoglobin [Mass/volume] in Blood,13.4,g/dL,12.0,15.5,N,final,2026-11-16T11:20:00-03:00,2026-11-16T13:41:41-03:00
+GEN00229-1-2,pat-SYNTHMRN-SYN000021,ORD00229,Outpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,7.2,10*3/uL,4.5,11.0,N,final,2026-11-16T11:20:00-03:00,2026-11-16T13:41:41-03:00
+GEN00229-1-3,pat-SYNTHMRN-SYN000021,ORD00229,Outpatient,777-3,Platelets [#/volume] in Blood by Automated count,306.2,10*3/uL,150,450,N,final,2026-11-16T11:20:00-03:00,2026-11-16T13:41:41-03:00
+GEN00230-1-1,pat-SYNTHMRN-SYN000031,ORD00230,Outpatient,718-7,Hemoglobin [Mass/volume] in Blood,14.0,g/dL,12.0,15.5,N,final,2026-10-26T14:37:00-03:00,2026-10-26T18:20:42-03:00
+GEN00230-1-2,pat-SYNTHMRN-SYN000031,ORD00230,Outpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,2.9,10*3/uL,4.5,11.0,L,final,2026-10-26T14:37:00-03:00,2026-10-26T18:20:42-03:00
+GEN00230-1-3,pat-SYNTHMRN-SYN000031,ORD00230,Outpatient,777-3,Platelets [#/volume] in Blood by Automated count,295.3,10*3/uL,150,450,N,final,2026-10-26T14:37:00-03:00,2026-10-26T18:20:42-03:00
+GEN00231-1-1,pat-SYNTHMRN-SYN000069,ORD00231,Outpatient,718-7,Hemoglobin [Mass/volume] in Blood,14.1,g/dL,12.0,15.5,N,final,2026-11-11T17:28:00-03:00,2026-11-11T22:03:09-03:00
+GEN00231-1-2,pat-SYNTHMRN-SYN000069,ORD00231,Outpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,7.2,10*3/uL,4.5,11.0,N,final,2026-11-11T17:28:00-03:00,2026-11-11T22:03:09-03:00
+GEN00231-1-3,pat-SYNTHMRN-SYN000069,ORD00231,Outpatient,777-3,Platelets [#/volume] in Blood by Automated count,366.0,10*3/uL,150,450,N,final,2026-11-11T17:28:00-03:00,2026-11-11T22:03:09-03:00
+GEN00232-1-1,pat-SYNTHMRN-SYN000007,ORD00232,Outpatient,718-7,Hemoglobin [Mass/volume] in Blood,15.5,g/dL,12.0,15.5,N,final,2026-10-26T12:14:00-03:00,2026-10-26T16:50:20-03:00
+GEN00232-1-2,pat-SYNTHMRN-SYN000007,ORD00232,Outpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,9.7,10*3/uL,4.5,11.0,N,final,2026-10-26T12:14:00-03:00,2026-10-26T16:50:20-03:00
+GEN00232-1-3,pat-SYNTHMRN-SYN000007,ORD00232,Outpatient,777-3,Platelets [#/volume] in Blood by Automated count,332.2,10*3/uL,150,450,N,final,2026-10-26T12:14:00-03:00,2026-10-26T16:50:20-03:00
+GEN00233-1-1,pat-SYNTHMRN-SYN000080,ORD00233,Outpatient,2345-7,Glucose [Mass/volume] in Serum or Plasma,129.2,mg/dL,70,99,H,final,2026-11-18T15:23:00-03:00,2026-11-18T22:10:33-03:00
+GEN00234-1-1,pat-SYNTHMRN-SYN000044,ORD00234,Emergency,718-7,Hemoglobin [Mass/volume] in Blood,14.3,g/dL,12.0,15.5,N,final,2026-10-26T12:22:00-03:00,2026-10-26T13:01:09-03:00
+GEN00234-1-2,pat-SYNTHMRN-SYN000044,ORD00234,Emergency,6690-2,Leukocytes [#/volume] in Blood by Automated count,5.6,10*3/uL,4.5,11.0,N,final,2026-10-26T12:22:00-03:00,2026-10-26T13:01:09-03:00
+GEN00234-1-3,pat-SYNTHMRN-SYN000044,ORD00234,Emergency,777-3,Platelets [#/volume] in Blood by Automated count,241.4,10*3/uL,150,450,N,final,2026-10-26T12:22:00-03:00,2026-10-26T13:01:09-03:00
+GEN00235-1-1,pat-SYNTHMRN-SYN000043,ORD00235,Outpatient,2345-7,Glucose [Mass/volume] in Serum or Plasma,94.8,mg/dL,70,99,N,final,2026-10-03T06:46:00-03:00,2026-10-03T11:15:42-03:00
+GEN00236-1-1,pat-SYNTHMRN-SYN000079,ORD00236,Outpatient,718-7,Hemoglobin [Mass/volume] in Blood,15.0,g/dL,12.0,15.5,N,final,2026-11-27T14:47:00-03:00,2026-11-27T17:16:01-03:00
+GEN00236-1-2,pat-SYNTHMRN-SYN000079,ORD00236,Outpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,9.0,10*3/uL,4.5,11.0,N,final,2026-11-27T14:47:00-03:00,2026-11-27T17:16:01-03:00
+GEN00236-1-3,pat-SYNTHMRN-SYN000079,ORD00236,Outpatient,777-3,Platelets [#/volume] in Blood by Automated count,200.3,10*3/uL,150,450,N,final,2026-11-27T14:47:00-03:00,2026-11-27T17:16:01-03:00
+GEN00237-1-1,pat-SYNTHMRN-SYN000073,ORD00237,Emergency,718-7,Hemoglobin [Mass/volume] in Blood,12.2,g/dL,12.0,15.5,N,final,2026-11-02T14:41:00-03:00,2026-11-02T15:32:03-03:00
+GEN00237-1-2,pat-SYNTHMRN-SYN000073,ORD00237,Emergency,6690-2,Leukocytes [#/volume] in Blood by Automated count,4.6,10*3/uL,4.5,11.0,N,final,2026-11-02T14:41:00-03:00,2026-11-02T15:32:03-03:00
+GEN00237-1-3,pat-SYNTHMRN-SYN000073,ORD00237,Emergency,777-3,Platelets [#/volume] in Blood by Automated count,91.5,10*3/uL,150,450,L,final,2026-11-02T14:41:00-03:00,2026-11-02T15:32:03-03:00
+GEN00238-1-1,pat-SYNTHMRN-SYN000004,ORD00238,Emergency,718-7,Hemoglobin [Mass/volume] in Blood,15.9,g/dL,12.0,15.5,H,final,2026-11-07T11:15:00-03:00,2026-11-07T12:14:51-03:00
+GEN00238-1-2,pat-SYNTHMRN-SYN000004,ORD00238,Emergency,6690-2,Leukocytes [#/volume] in Blood by Automated count,10.2,10*3/uL,4.5,11.0,N,final,2026-11-07T11:15:00-03:00,2026-11-07T12:14:51-03:00
+GEN00238-1-3,pat-SYNTHMRN-SYN000004,ORD00238,Emergency,777-3,Platelets [#/volume] in Blood by Automated count,271.6,10*3/uL,150,450,N,final,2026-11-07T11:15:00-03:00,2026-11-07T12:14:51-03:00
+GEN00239-1-1,pat-SYNTHMRN-SYN000062,ORD00239,Outpatient,718-7,Hemoglobin [Mass/volume] in Blood,12.0,g/dL,12.0,15.5,N,final,2026-10-15T18:18:00-03:00,2026-10-15T20:57:31-03:00
+GEN00239-1-2,pat-SYNTHMRN-SYN000062,ORD00239,Outpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,8.1,10*3/uL,4.5,11.0,N,final,2026-10-15T18:18:00-03:00,2026-10-15T20:57:31-03:00
+GEN00239-1-3,pat-SYNTHMRN-SYN000062,ORD00239,Outpatient,777-3,Platelets [#/volume] in Blood by Automated count,252.0,10*3/uL,150,450,N,final,2026-10-15T18:18:00-03:00,2026-10-15T20:57:31-03:00
+GEN00240-1-1,pat-SYNTHMRN-SYN000015,ORD00240,Outpatient,718-7,Hemoglobin [Mass/volume] in Blood,14.2,g/dL,12.0,15.5,N,final,2026-11-13T10:08:00-03:00,2026-11-13T12:46:25-03:00
+GEN00240-1-2,pat-SYNTHMRN-SYN000015,ORD00240,Outpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,6.1,10*3/uL,4.5,11.0,N,final,2026-11-13T10:08:00-03:00,2026-11-13T12:46:25-03:00
+GEN00240-1-3,pat-SYNTHMRN-SYN000015,ORD00240,Outpatient,777-3,Platelets [#/volume] in Blood by Automated count,318.1,10*3/uL,150,450,N,final,2026-11-13T10:08:00-03:00,2026-11-13T12:46:25-03:00
+GEN00241-1-1,pat-SYNTHMRN-SYN000061,ORD00241,Emergency,2345-7,Glucose [Mass/volume] in Serum or Plasma,89.6,mg/dL,70,99,N,final,2026-11-02T19:13:00-03:00,2026-11-02T19:57:29-03:00
+GEN00242-1-1,pat-SYNTHMRN-SYN000042,ORD00242,Outpatient,2345-7,Glucose [Mass/volume] in Serum or Plasma,98.4,mg/dL,70,99,N,final,2026-10-09T14:51:00-03:00,2026-10-09T17:30:03-03:00
+GEN00243-1-1,pat-SYNTHMRN-SYN000044,ORD00243,Inpatient,718-7,Hemoglobin [Mass/volume] in Blood,10.7,g/dL,12.0,15.5,L,final,2026-10-12T13:50:00-03:00,2026-10-12T15:12:03-03:00
+GEN00243-1-2,pat-SYNTHMRN-SYN000044,ORD00243,Inpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,5.7,10*3/uL,4.5,11.0,N,final,2026-10-12T13:50:00-03:00,2026-10-12T15:12:03-03:00
+GEN00243-1-3,pat-SYNTHMRN-SYN000044,ORD00243,Inpatient,777-3,Platelets [#/volume] in Blood by Automated count,159.1,10*3/uL,150,450,N,final,2026-10-12T13:50:00-03:00,2026-10-12T15:12:03-03:00
+GEN00244-1-1,pat-SYNTHMRN-SYN000032,ORD00244,Outpatient,718-7,Hemoglobin [Mass/volume] in Blood,17.2,g/dL,12.0,15.5,H,final,2026-10-17T16:24:00-03:00,2026-10-17T20:35:55-03:00
+GEN00244-1-2,pat-SYNTHMRN-SYN000032,ORD00244,Outpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,11.2,10*3/uL,4.5,11.0,H,final,2026-10-17T16:24:00-03:00,2026-10-17T20:35:55-03:00
+GEN00244-1-3,pat-SYNTHMRN-SYN000032,ORD00244,Outpatient,777-3,Platelets [#/volume] in Blood by Automated count,274.7,10*3/uL,150,450,N,final,2026-10-17T16:24:00-03:00,2026-10-17T20:35:55-03:00
+GEN00245-1-1,pat-SYNTHMRN-SYN000063,ORD00245,Emergency,718-7,Hemoglobin [Mass/volume] in Blood,16.6,g/dL,12.0,15.5,H,final,2026-11-15T09:32:00-03:00,2026-11-15T10:05:07-03:00
+GEN00245-1-2,pat-SYNTHMRN-SYN000063,ORD00245,Emergency,6690-2,Leukocytes [#/volume] in Blood by Automated count,7.9,10*3/uL,4.5,11.0,N,final,2026-11-15T09:32:00-03:00,2026-11-15T10:05:07-03:00
+GEN00245-1-3,pat-SYNTHMRN-SYN000063,ORD00245,Emergency,777-3,Platelets [#/volume] in Blood by Automated count,228.6,10*3/uL,150,450,N,final,2026-11-15T09:32:00-03:00,2026-11-15T10:05:07-03:00
+GEN00246-1-1,pat-SYNTHMRN-SYN000049,ORD00246,Emergency,2345-7,Glucose [Mass/volume] in Serum or Plasma,106.2,mg/dL,70,99,H,final,2026-10-08T15:47:00-03:00,2026-10-08T16:20:34-03:00
+GEN00247-1-1,pat-SYNTHMRN-SYN000006,ORD00247,Outpatient,718-7,Hemoglobin [Mass/volume] in Blood,12.2,g/dL,12.0,15.5,N,final,2026-11-19T19:43:00-03:00,2026-11-19T23:25:41-03:00
+GEN00247-1-2,pat-SYNTHMRN-SYN000006,ORD00247,Outpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,5.8,10*3/uL,4.5,11.0,N,final,2026-11-19T19:43:00-03:00,2026-11-19T23:25:41-03:00
+GEN00247-1-3,pat-SYNTHMRN-SYN000006,ORD00247,Outpatient,777-3,Platelets [#/volume] in Blood by Automated count,311.8,10*3/uL,150,450,N,final,2026-11-19T19:43:00-03:00,2026-11-19T23:25:41-03:00
+GEN00248-1-1,pat-SYNTHMRN-SYN000069,ORD00248,Outpatient,718-7,Hemoglobin [Mass/volume] in Blood,13.1,g/dL,12.0,15.5,N,final,2026-10-31T09:39:00-03:00,2026-10-31T13:48:23-03:00
+GEN00248-1-2,pat-SYNTHMRN-SYN000069,ORD00248,Outpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,10.2,10*3/uL,4.5,11.0,N,final,2026-10-31T09:39:00-03:00,2026-10-31T13:48:23-03:00
+GEN00248-1-3,pat-SYNTHMRN-SYN000069,ORD00248,Outpatient,777-3,Platelets [#/volume] in Blood by Automated count,373.3,10*3/uL,150,450,N,final,2026-10-31T09:39:00-03:00,2026-10-31T13:48:23-03:00
+GEN00249-1-1,pat-SYNTHMRN-SYN000068,ORD00249,Outpatient,718-7,Hemoglobin [Mass/volume] in Blood,14.3,g/dL,12.0,15.5,N,final,2026-10-16T10:08:00-03:00,2026-10-16T14:12:09-03:00
+GEN00249-1-2,pat-SYNTHMRN-SYN000068,ORD00249,Outpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,6.2,10*3/uL,4.5,11.0,N,final,2026-10-16T10:08:00-03:00,2026-10-16T14:12:09-03:00
+GEN00249-1-3,pat-SYNTHMRN-SYN000068,ORD00249,Outpatient,777-3,Platelets [#/volume] in Blood by Automated count,369.2,10*3/uL,150,450,N,final,2026-10-16T10:08:00-03:00,2026-10-16T14:12:09-03:00
+GEN00250-1-1,pat-SYNTHMRN-SYN000071,ORD00250,Outpatient,2345-7,Glucose [Mass/volume] in Serum or Plasma,117.9,mg/dL,70,99,H,final,2026-11-13T19:09:00-03:00,2026-11-14T00:15:48-03:00
+GEN00251-1-1,pat-SYNTHMRN-SYN000026,ORD00251,Outpatient,2345-7,Glucose [Mass/volume] in Serum or Plasma,110.4,mg/dL,70,99,H,final,2026-11-26T14:07:00-03:00,2026-11-26T17:51:01-03:00
+GEN00252-1-1,pat-SYNTHMRN-SYN000074,ORD00252,Outpatient,718-7,Hemoglobin [Mass/volume] in Blood,10.5,g/dL,12.0,15.5,L,final,2026-10-04T19:07:00-03:00,2026-10-05T00:26:43-03:00
+GEN00252-1-2,pat-SYNTHMRN-SYN000074,ORD00252,Outpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,12.2,10*3/uL,4.5,11.0,H,final,2026-10-04T19:07:00-03:00,2026-10-05T00:26:43-03:00
+GEN00252-1-3,pat-SYNTHMRN-SYN000074,ORD00252,Outpatient,777-3,Platelets [#/volume] in Blood by Automated count,331.9,10*3/uL,150,450,N,final,2026-10-04T19:07:00-03:00,2026-10-05T00:26:43-03:00
+GEN00253-1-1,pat-SYNTHMRN-SYN000005,ORD00253,Inpatient,2345-7,Glucose [Mass/volume] in Serum or Plasma,108.7,mg/dL,70,99,H,final,2026-10-27T09:00:00-03:00,2026-10-27T10:20:48-03:00
+GEN00254-1-1,pat-SYNTHMRN-SYN000038,ORD00254,Inpatient,2345-7,Glucose [Mass/volume] in Serum or Plasma,97.4,mg/dL,70,99,N,final,2026-11-29T18:46:00-03:00,2026-11-29T22:50:02-03:00
+GEN00255-1-1,pat-SYNTHMRN-SYN000070,ORD00255,Outpatient,718-7,Hemoglobin [Mass/volume] in Blood,13.0,g/dL,12.0,15.5,N,final,2026-10-07T11:43:00-03:00,2026-10-07T16:17:36-03:00
+GEN00255-1-2,pat-SYNTHMRN-SYN000070,ORD00255,Outpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,5.6,10*3/uL,4.5,11.0,N,final,2026-10-07T11:43:00-03:00,2026-10-07T16:17:36-03:00
+GEN00255-1-3,pat-SYNTHMRN-SYN000070,ORD00255,Outpatient,777-3,Platelets [#/volume] in Blood by Automated count,288.3,10*3/uL,150,450,N,final,2026-10-07T11:43:00-03:00,2026-10-07T16:17:36-03:00
+GEN00256-1-1,pat-SYNTHMRN-SYN000059,ORD00256,Outpatient,718-7,Hemoglobin [Mass/volume] in Blood,13.3,g/dL,12.0,15.5,N,final,2026-11-21T07:55:00-03:00,2026-11-21T13:27:07-03:00
+GEN00256-1-2,pat-SYNTHMRN-SYN000059,ORD00256,Outpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,6.4,10*3/uL,4.5,11.0,N,final,2026-11-21T07:55:00-03:00,2026-11-21T13:27:07-03:00
+GEN00256-1-3,pat-SYNTHMRN-SYN000059,ORD00256,Outpatient,777-3,Platelets [#/volume] in Blood by Automated count,347.1,10*3/uL,150,450,N,final,2026-11-21T07:55:00-03:00,2026-11-21T13:27:07-03:00
+GEN00257-1-1,pat-SYNTHMRN-SYN000079,ORD00257,Outpatient,2345-7,Glucose [Mass/volume] in Serum or Plasma,75.7,mg/dL,70,99,N,final,2026-11-13T18:55:00-03:00,2026-11-14T01:00:33-03:00
+GEN00258-1-1,pat-SYNTHMRN-SYN000013,ORD00258,Outpatient,718-7,Hemoglobin [Mass/volume] in Blood,14.7,g/dL,12.0,15.5,N,final,2026-11-02T11:35:00-03:00,2026-11-02T16:22:07-03:00
+GEN00258-1-2,pat-SYNTHMRN-SYN000013,ORD00258,Outpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,7.4,10*3/uL,4.5,11.0,N,final,2026-11-02T11:35:00-03:00,2026-11-02T16:22:07-03:00
+GEN00258-1-3,pat-SYNTHMRN-SYN000013,ORD00258,Outpatient,777-3,Platelets [#/volume] in Blood by Automated count,352.2,10*3/uL,150,450,N,final,2026-11-02T11:35:00-03:00,2026-11-02T16:22:07-03:00
+GEN00259-1-1,pat-SYNTHMRN-SYN000043,ORD00259,Emergency,718-7,Hemoglobin [Mass/volume] in Blood,13.4,g/dL,12.0,15.5,N,final,2026-10-16T13:37:00-03:00,2026-10-16T14:21:35-03:00
+GEN00259-1-2,pat-SYNTHMRN-SYN000043,ORD00259,Emergency,6690-2,Leukocytes [#/volume] in Blood by Automated count,5.5,10*3/uL,4.5,11.0,N,final,2026-10-16T13:37:00-03:00,2026-10-16T14:21:35-03:00
+GEN00259-1-3,pat-SYNTHMRN-SYN000043,ORD00259,Emergency,777-3,Platelets [#/volume] in Blood by Automated count,188.9,10*3/uL,150,450,N,final,2026-10-16T13:37:00-03:00,2026-10-16T14:21:35-03:00
+GEN00260-1-1,pat-SYNTHMRN-SYN000040,ORD00260,Outpatient,718-7,Hemoglobin [Mass/volume] in Blood,10.3,g/dL,12.0,15.5,L,final,2026-10-04T17:23:00-03:00,2026-10-04T21:14:51-03:00
+GEN00260-1-2,pat-SYNTHMRN-SYN000040,ORD00260,Outpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,10.3,10*3/uL,4.5,11.0,N,final,2026-10-04T17:23:00-03:00,2026-10-04T21:14:51-03:00
+GEN00260-1-3,pat-SYNTHMRN-SYN000040,ORD00260,Outpatient,777-3,Platelets [#/volume] in Blood by Automated count,201.1,10*3/uL,150,450,N,final,2026-10-04T17:23:00-03:00,2026-10-04T21:14:51-03:00
+GEN00261-1-1,pat-SYNTHMRN-SYN000038,ORD00261,Emergency,718-7,Hemoglobin [Mass/volume] in Blood,17.6,g/dL,12.0,15.5,H,final,2026-11-14T08:00:00-03:00,2026-11-14T09:13:05-03:00
+GEN00261-1-2,pat-SYNTHMRN-SYN000038,ORD00261,Emergency,6690-2,Leukocytes [#/volume] in Blood by Automated count,5.0,10*3/uL,4.5,11.0,N,final,2026-11-14T08:00:00-03:00,2026-11-14T09:13:05-03:00
+GEN00261-1-3,pat-SYNTHMRN-SYN000038,ORD00261,Emergency,777-3,Platelets [#/volume] in Blood by Automated count,302.0,10*3/uL,150,450,N,final,2026-11-14T08:00:00-03:00,2026-11-14T09:13:05-03:00
+GEN00262-1-1,pat-SYNTHMRN-SYN000071,ORD00262,Outpatient,2345-7,Glucose [Mass/volume] in Serum or Plasma,63.6,mg/dL,70,99,L,final,2026-11-08T12:22:00-03:00,2026-11-08T18:07:46-03:00
+GEN00263-1-1,pat-SYNTHMRN-SYN000077,ORD00263,Emergency,2345-7,Glucose [Mass/volume] in Serum or Plasma,105.6,mg/dL,70,99,H,final,2026-11-22T09:43:00-03:00,2026-11-22T11:06:53-03:00
+GEN00264-1-1,pat-SYNTHMRN-SYN000073,ORD00264,Outpatient,718-7,Hemoglobin [Mass/volume] in Blood,10.6,g/dL,12.0,15.5,L,final,2026-11-15T12:10:00-03:00,2026-11-15T19:46:37-03:00
+GEN00264-1-2,pat-SYNTHMRN-SYN000073,ORD00264,Outpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,8.2,10*3/uL,4.5,11.0,N,final,2026-11-15T12:10:00-03:00,2026-11-15T19:46:37-03:00
+GEN00264-1-3,pat-SYNTHMRN-SYN000073,ORD00264,Outpatient,777-3,Platelets [#/volume] in Blood by Automated count,384.8,10*3/uL,150,450,N,final,2026-11-15T12:10:00-03:00,2026-11-15T19:46:37-03:00
+GEN00265-1-1,pat-SYNTHMRN-SYN000057,ORD00265,Inpatient,718-7,Hemoglobin [Mass/volume] in Blood,15.6,g/dL,12.0,15.5,H,final,2026-10-11T11:35:00-03:00,2026-10-11T14:44:30-03:00
+GEN00265-1-2,pat-SYNTHMRN-SYN000057,ORD00265,Inpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,9.6,10*3/uL,4.5,11.0,N,final,2026-10-11T11:35:00-03:00,2026-10-11T14:44:30-03:00
+GEN00265-1-3,pat-SYNTHMRN-SYN000057,ORD00265,Inpatient,777-3,Platelets [#/volume] in Blood by Automated count,341.7,10*3/uL,150,450,N,final,2026-10-11T11:35:00-03:00,2026-10-11T14:44:30-03:00
+GEN00266-1-1,pat-SYNTHMRN-SYN000066,ORD00266,Outpatient,718-7,Hemoglobin [Mass/volume] in Blood,12.8,g/dL,12.0,15.5,N,final,2026-11-21T06:56:00-03:00,2026-11-21T10:13:31-03:00
+GEN00266-1-2,pat-SYNTHMRN-SYN000066,ORD00266,Outpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,6.5,10*3/uL,4.5,11.0,N,final,2026-11-21T06:56:00-03:00,2026-11-21T10:13:31-03:00
+GEN00266-1-3,pat-SYNTHMRN-SYN000066,ORD00266,Outpatient,777-3,Platelets [#/volume] in Blood by Automated count,229.3,10*3/uL,150,450,N,final,2026-11-21T06:56:00-03:00,2026-11-21T10:13:31-03:00
+GEN00267-1-1,pat-SYNTHMRN-SYN000001,ORD00267,Outpatient,2345-7,Glucose [Mass/volume] in Serum or Plasma,93.4,mg/dL,70,99,N,final,2026-10-02T12:45:00-03:00,2026-10-02T16:22:27-03:00
+GEN00268-1-1,pat-SYNTHMRN-SYN000008,ORD00268,Outpatient,2345-7,Glucose [Mass/volume] in Serum or Plasma,113.6,mg/dL,70,99,H,final,2026-10-23T17:57:00-03:00,2026-10-24T00:54:36-03:00
+GEN00269-1-1,pat-SYNTHMRN-SYN000018,ORD00269,Outpatient,2345-7,Glucose [Mass/volume] in Serum or Plasma,92.5,mg/dL,70,99,N,final,2026-10-03T10:53:00-03:00,2026-10-03T19:16:53-03:00
+GEN00270-1-1,pat-SYNTHMRN-SYN000049,ORD00270,Inpatient,718-7,Hemoglobin [Mass/volume] in Blood,12.8,g/dL,12.0,15.5,N,final,2026-10-27T12:23:00-03:00,2026-10-27T14:58:28-03:00
+GEN00270-1-2,pat-SYNTHMRN-SYN000049,ORD00270,Inpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,12.4,10*3/uL,4.5,11.0,H,final,2026-10-27T12:23:00-03:00,2026-10-27T14:58:28-03:00
+GEN00270-1-3,pat-SYNTHMRN-SYN000049,ORD00270,Inpatient,777-3,Platelets [#/volume] in Blood by Automated count,389.7,10*3/uL,150,450,N,final,2026-10-27T12:23:00-03:00,2026-10-27T14:58:28-03:00
+GEN00271-1-1,pat-SYNTHMRN-SYN000045,ORD00271,Outpatient,718-7,Hemoglobin [Mass/volume] in Blood,13.5,g/dL,12.0,15.5,N,final,2026-11-25T15:12:00-03:00,2026-11-25T20:35:51-03:00
+GEN00271-1-2,pat-SYNTHMRN-SYN000045,ORD00271,Outpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,11.7,10*3/uL,4.5,11.0,H,final,2026-11-25T15:12:00-03:00,2026-11-25T20:35:51-03:00
+GEN00271-1-3,pat-SYNTHMRN-SYN000045,ORD00271,Outpatient,777-3,Platelets [#/volume] in Blood by Automated count,449.3,10*3/uL,150,450,N,final,2026-11-25T15:12:00-03:00,2026-11-25T20:35:51-03:00
+GEN00272-1-1,pat-SYNTHMRN-SYN000039,ORD00272,Emergency,718-7,Hemoglobin [Mass/volume] in Blood,12.0,g/dL,12.0,15.5,N,final,2026-11-23T06:03:00-03:00,2026-11-23T06:44:48-03:00
+GEN00272-1-2,pat-SYNTHMRN-SYN000039,ORD00272,Emergency,6690-2,Leukocytes [#/volume] in Blood by Automated count,6.2,10*3/uL,4.5,11.0,N,final,2026-11-23T06:03:00-03:00,2026-11-23T06:44:48-03:00
+GEN00272-1-3,pat-SYNTHMRN-SYN000039,ORD00272,Emergency,777-3,Platelets [#/volume] in Blood by Automated count,329.8,10*3/uL,150,450,N,final,2026-11-23T06:03:00-03:00,2026-11-23T06:44:48-03:00
+GEN00273-1-1,pat-SYNTHMRN-SYN000025,ORD00273,Outpatient,2345-7,Glucose [Mass/volume] in Serum or Plasma,87.3,mg/dL,70,99,N,final,2026-10-30T11:54:00-03:00,2026-10-30T15:47:34-03:00
+GEN00274-1-1,pat-SYNTHMRN-SYN000003,ORD00274,Outpatient,718-7,Hemoglobin [Mass/volume] in Blood,14.5,g/dL,12.0,15.5,N,final,2026-11-21T17:16:00-03:00,2026-11-22T01:15:59-03:00
+GEN00274-1-2,pat-SYNTHMRN-SYN000003,ORD00274,Outpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,4.3,10*3/uL,4.5,11.0,L,final,2026-11-21T17:16:00-03:00,2026-11-22T01:15:59-03:00
+GEN00274-1-3,pat-SYNTHMRN-SYN000003,ORD00274,Outpatient,777-3,Platelets [#/volume] in Blood by Automated count,329.4,10*3/uL,150,450,N,final,2026-11-21T17:16:00-03:00,2026-11-22T01:15:59-03:00
+GEN00275-1-1,pat-SYNTHMRN-SYN000006,ORD00275,Outpatient,718-7,Hemoglobin [Mass/volume] in Blood,14.7,g/dL,12.0,15.5,N,final,2026-11-25T06:49:00-03:00,2026-11-25T10:54:46-03:00
+GEN00275-1-2,pat-SYNTHMRN-SYN000006,ORD00275,Outpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,7.9,10*3/uL,4.5,11.0,N,final,2026-11-25T06:49:00-03:00,2026-11-25T10:54:46-03:00
+GEN00275-1-3,pat-SYNTHMRN-SYN000006,ORD00275,Outpatient,777-3,Platelets [#/volume] in Blood by Automated count,269.4,10*3/uL,150,450,N,final,2026-11-25T06:49:00-03:00,2026-11-25T10:54:46-03:00
+GEN00276-1-1,pat-SYNTHMRN-SYN000074,ORD00276,Outpatient,718-7,Hemoglobin [Mass/volume] in Blood,12.2,g/dL,12.0,15.5,N,final,2026-11-02T10:56:00-03:00,2026-11-02T13:13:29-03:00
+GEN00276-1-2,pat-SYNTHMRN-SYN000074,ORD00276,Outpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,6.6,10*3/uL,4.5,11.0,N,final,2026-11-02T10:56:00-03:00,2026-11-02T13:13:29-03:00
+GEN00276-1-3,pat-SYNTHMRN-SYN000074,ORD00276,Outpatient,777-3,Platelets [#/volume] in Blood by Automated count,351.2,10*3/uL,150,450,N,final,2026-11-02T10:56:00-03:00,2026-11-02T13:13:29-03:00
+GEN00277-1-1,pat-SYNTHMRN-SYN000053,ORD00277,Emergency,718-7,Hemoglobin [Mass/volume] in Blood,15.1,g/dL,12.0,15.5,N,final,2026-10-10T17:16:00-03:00,2026-10-10T19:08:49-03:00
+GEN00277-1-2,pat-SYNTHMRN-SYN000053,ORD00277,Emergency,6690-2,Leukocytes [#/volume] in Blood by Automated count,10.9,10*3/uL,4.5,11.0,N,final,2026-10-10T17:16:00-03:00,2026-10-10T19:08:49-03:00
+GEN00277-1-3,pat-SYNTHMRN-SYN000053,ORD00277,Emergency,777-3,Platelets [#/volume] in Blood by Automated count,169.1,10*3/uL,150,450,N,final,2026-10-10T17:16:00-03:00,2026-10-10T19:08:49-03:00
+GEN00278-1-1,pat-SYNTHMRN-SYN000064,ORD00278,Outpatient,718-7,Hemoglobin [Mass/volume] in Blood,15.5,g/dL,12.0,15.5,N,final,2026-11-10T17:35:00-03:00,2026-11-10T20:27:34-03:00
+GEN00278-1-2,pat-SYNTHMRN-SYN000064,ORD00278,Outpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,5.4,10*3/uL,4.5,11.0,N,final,2026-11-10T17:35:00-03:00,2026-11-10T20:27:34-03:00
+GEN00278-1-3,pat-SYNTHMRN-SYN000064,ORD00278,Outpatient,777-3,Platelets [#/volume] in Blood by Automated count,356.3,10*3/uL,150,450,N,final,2026-11-10T17:35:00-03:00,2026-11-10T20:27:34-03:00
+GEN00279-1-1,pat-SYNTHMRN-SYN000039,ORD00279,Outpatient,718-7,Hemoglobin [Mass/volume] in Blood,11.8,g/dL,12.0,15.5,L,final,2026-11-14T13:06:00-03:00,2026-11-14T18:45:41-03:00
+GEN00279-1-2,pat-SYNTHMRN-SYN000039,ORD00279,Outpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,8.5,10*3/uL,4.5,11.0,N,final,2026-11-14T13:06:00-03:00,2026-11-14T18:45:41-03:00
+GEN00279-1-3,pat-SYNTHMRN-SYN000039,ORD00279,Outpatient,777-3,Platelets [#/volume] in Blood by Automated count,235.1,10*3/uL,150,450,N,final,2026-11-14T13:06:00-03:00,2026-11-14T18:45:41-03:00
+GEN00280-1-1,pat-SYNTHMRN-SYN000008,ORD00280,Inpatient,718-7,Hemoglobin [Mass/volume] in Blood,13.2,g/dL,12.0,15.5,N,final,2026-11-15T08:27:00-03:00,2026-11-15T12:28:31-03:00
+GEN00280-1-2,pat-SYNTHMRN-SYN000008,ORD00280,Inpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,8.5,10*3/uL,4.5,11.0,N,final,2026-11-15T08:27:00-03:00,2026-11-15T12:28:31-03:00
+GEN00280-1-3,pat-SYNTHMRN-SYN000008,ORD00280,Inpatient,777-3,Platelets [#/volume] in Blood by Automated count,334.5,10*3/uL,150,450,N,final,2026-11-15T08:27:00-03:00,2026-11-15T12:28:31-03:00
+GEN00281-1-1,pat-SYNTHMRN-SYN000058,ORD00281,Emergency,2345-7,Glucose [Mass/volume] in Serum or Plasma,111.9,mg/dL,70,99,H,final,2026-10-14T11:38:00-03:00,2026-10-14T12:44:08-03:00
+GEN00282-1-1,pat-SYNTHMRN-SYN000078,ORD00282,Outpatient,718-7,Hemoglobin [Mass/volume] in Blood,12.9,g/dL,12.0,15.5,N,final,2026-10-13T06:52:00-03:00,2026-10-13T11:30:01-03:00
+GEN00282-1-2,pat-SYNTHMRN-SYN000078,ORD00282,Outpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,7.7,10*3/uL,4.5,11.0,N,final,2026-10-13T06:52:00-03:00,2026-10-13T11:30:01-03:00
+GEN00282-1-3,pat-SYNTHMRN-SYN000078,ORD00282,Outpatient,777-3,Platelets [#/volume] in Blood by Automated count,161.9,10*3/uL,150,450,N,final,2026-10-13T06:52:00-03:00,2026-10-13T11:30:01-03:00
+GEN00283-1-1,pat-SYNTHMRN-SYN000043,ORD00283,Outpatient,718-7,Hemoglobin [Mass/volume] in Blood,13.0,g/dL,12.0,15.5,N,final,2026-11-05T09:42:00-03:00,2026-11-05T14:30:44-03:00
+GEN00283-1-2,pat-SYNTHMRN-SYN000043,ORD00283,Outpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,8.7,10*3/uL,4.5,11.0,N,final,2026-11-05T09:42:00-03:00,2026-11-05T14:30:44-03:00
+GEN00283-1-3,pat-SYNTHMRN-SYN000043,ORD00283,Outpatient,777-3,Platelets [#/volume] in Blood by Automated count,412.4,10*3/uL,150,450,N,final,2026-11-05T09:42:00-03:00,2026-11-05T14:30:44-03:00
+GEN00284-1-1,pat-SYNTHMRN-SYN000032,ORD00284,Outpatient,2345-7,Glucose [Mass/volume] in Serum or Plasma,78.7,mg/dL,70,99,N,final,2026-11-17T18:52:00-03:00,2026-11-17T22:27:48-03:00
+GEN00285-1-1,pat-SYNTHMRN-SYN000037,ORD00285,Outpatient,718-7,Hemoglobin [Mass/volume] in Blood,13.3,g/dL,12.0,15.5,N,final,2026-10-16T15:25:00-03:00,2026-10-16T18:07:30-03:00
+GEN00285-1-2,pat-SYNTHMRN-SYN000037,ORD00285,Outpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,7.2,10*3/uL,4.5,11.0,N,final,2026-10-16T15:25:00-03:00,2026-10-16T18:07:30-03:00
+GEN00285-1-3,pat-SYNTHMRN-SYN000037,ORD00285,Outpatient,777-3,Platelets [#/volume] in Blood by Automated count,385.7,10*3/uL,150,450,N,final,2026-10-16T15:25:00-03:00,2026-10-16T18:07:30-03:00
+GEN00286-1-1,pat-SYNTHMRN-SYN000061,ORD00286,Outpatient,2345-7,Glucose [Mass/volume] in Serum or Plasma,107.0,mg/dL,70,99,H,final,2026-11-01T13:57:00-03:00,2026-11-01T18:59:09-03:00
+GEN00287-1-1,pat-SYNTHMRN-SYN000029,ORD00287,Outpatient,2345-7,Glucose [Mass/volume] in Serum or Plasma,98.3,mg/dL,70,99,N,final,2026-10-21T13:03:00-03:00,2026-10-21T18:49:05-03:00
+GEN00288-1-1,pat-SYNTHMRN-SYN000038,ORD00288,Emergency,718-7,Hemoglobin [Mass/volume] in Blood,15.0,g/dL,12.0,15.5,N,final,2026-11-07T15:53:00-03:00,2026-11-07T16:45:37-03:00
+GEN00288-1-2,pat-SYNTHMRN-SYN000038,ORD00288,Emergency,6690-2,Leukocytes [#/volume] in Blood by Automated count,8.7,10*3/uL,4.5,11.0,N,final,2026-11-07T15:53:00-03:00,2026-11-07T16:45:37-03:00
+GEN00288-1-3,pat-SYNTHMRN-SYN000038,ORD00288,Emergency,777-3,Platelets [#/volume] in Blood by Automated count,208.5,10*3/uL,150,450,N,final,2026-11-07T15:53:00-03:00,2026-11-07T16:45:37-03:00
+GEN00289-1-1,pat-SYNTHMRN-SYN000063,ORD00289,Outpatient,2345-7,Glucose [Mass/volume] in Serum or Plasma,79.8,mg/dL,70,99,N,final,2026-11-11T17:41:00-03:00,2026-11-11T20:39:36-03:00
+GEN00290-1-1,pat-SYNTHMRN-SYN000022,ORD00290,Emergency,718-7,Hemoglobin [Mass/volume] in Blood,13.3,g/dL,12.0,15.5,N,final,2026-10-11T18:30:00-03:00,2026-10-11T19:19:32-03:00
+GEN00290-1-2,pat-SYNTHMRN-SYN000022,ORD00290,Emergency,6690-2,Leukocytes [#/volume] in Blood by Automated count,12.5,10*3/uL,4.5,11.0,H,final,2026-10-11T18:30:00-03:00,2026-10-11T19:19:32-03:00
+GEN00290-1-3,pat-SYNTHMRN-SYN000022,ORD00290,Emergency,777-3,Platelets [#/volume] in Blood by Automated count,133.9,10*3/uL,150,450,L,final,2026-10-11T18:30:00-03:00,2026-10-11T19:19:32-03:00
+GEN00291-1-1,pat-SYNTHMRN-SYN000010,ORD00291,Outpatient,2345-7,Glucose [Mass/volume] in Serum or Plasma,69.3,mg/dL,70,99,L,final,2026-10-04T14:56:00-03:00,2026-10-04T18:53:43-03:00
+GEN00292-1-1,pat-SYNTHMRN-SYN000030,ORD00292,Inpatient,718-7,Hemoglobin [Mass/volume] in Blood,14.5,g/dL,12.0,15.5,N,final,2026-10-27T08:20:00-03:00,2026-10-27T10:37:11-03:00
+GEN00292-1-2,pat-SYNTHMRN-SYN000030,ORD00292,Inpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,6.7,10*3/uL,4.5,11.0,N,final,2026-10-27T08:20:00-03:00,2026-10-27T10:37:11-03:00
+GEN00292-1-3,pat-SYNTHMRN-SYN000030,ORD00292,Inpatient,777-3,Platelets [#/volume] in Blood by Automated count,297.7,10*3/uL,150,450,N,final,2026-10-27T08:20:00-03:00,2026-10-27T10:37:11-03:00
+GEN00293-1-1,pat-SYNTHMRN-SYN000062,ORD00293,Inpatient,2345-7,Glucose [Mass/volume] in Serum or Plasma,98.2,mg/dL,70,99,N,final,2026-11-10T17:22:00-03:00,2026-11-10T20:13:31-03:00
+GEN00294-1-1,pat-SYNTHMRN-SYN000036,ORD00294,Outpatient,718-7,Hemoglobin [Mass/volume] in Blood,15.4,g/dL,12.0,15.5,N,final,2026-10-27T06:12:00-03:00,2026-10-27T09:49:19-03:00
+GEN00294-1-2,pat-SYNTHMRN-SYN000036,ORD00294,Outpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,6.6,10*3/uL,4.5,11.0,N,final,2026-10-27T06:12:00-03:00,2026-10-27T09:49:19-03:00
+GEN00294-1-3,pat-SYNTHMRN-SYN000036,ORD00294,Outpatient,777-3,Platelets [#/volume] in Blood by Automated count,209.6,10*3/uL,150,450,N,final,2026-10-27T06:12:00-03:00,2026-10-27T09:49:19-03:00
+GEN00295-1-1,pat-SYNTHMRN-SYN000013,ORD00295,Outpatient,718-7,Hemoglobin [Mass/volume] in Blood,15.8,g/dL,12.0,15.5,H,final,2026-11-28T09:03:00-03:00,2026-11-28T14:48:16-03:00
+GEN00295-1-2,pat-SYNTHMRN-SYN000013,ORD00295,Outpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,7.4,10*3/uL,4.5,11.0,N,final,2026-11-28T09:03:00-03:00,2026-11-28T14:48:16-03:00
+GEN00295-1-3,pat-SYNTHMRN-SYN000013,ORD00295,Outpatient,777-3,Platelets [#/volume] in Blood by Automated count,364.8,10*3/uL,150,450,N,final,2026-11-28T09:03:00-03:00,2026-11-28T14:48:16-03:00
+GEN00296-1-1,pat-SYNTHMRN-SYN000052,ORD00296,Outpatient,718-7,Hemoglobin [Mass/volume] in Blood,16.1,g/dL,12.0,15.5,H,final,2026-11-20T12:46:00-03:00,2026-11-20T16:51:32-03:00
+GEN00296-1-2,pat-SYNTHMRN-SYN000052,ORD00296,Outpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,6.1,10*3/uL,4.5,11.0,N,final,2026-11-20T12:46:00-03:00,2026-11-20T16:51:32-03:00
+GEN00296-1-3,pat-SYNTHMRN-SYN000052,ORD00296,Outpatient,777-3,Platelets [#/volume] in Blood by Automated count,432.8,10*3/uL,150,450,N,final,2026-11-20T12:46:00-03:00,2026-11-20T16:51:32-03:00
+GEN00297-1-1,pat-SYNTHMRN-SYN000005,ORD00297,Inpatient,718-7,Hemoglobin [Mass/volume] in Blood,15.0,g/dL,12.0,15.5,N,final,2026-10-06T17:09:00-03:00,2026-10-06T18:30:19-03:00
+GEN00297-1-2,pat-SYNTHMRN-SYN000005,ORD00297,Inpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,7.7,10*3/uL,4.5,11.0,N,final,2026-10-06T17:09:00-03:00,2026-10-06T18:30:19-03:00
+GEN00297-1-3,pat-SYNTHMRN-SYN000005,ORD00297,Inpatient,777-3,Platelets [#/volume] in Blood by Automated count,293.8,10*3/uL,150,450,N,final,2026-10-06T17:09:00-03:00,2026-10-06T18:30:19-03:00
+GEN00298-1-1,pat-SYNTHMRN-SYN000056,ORD00298,Outpatient,718-7,Hemoglobin [Mass/volume] in Blood,17.4,g/dL,12.0,15.5,H,final,2026-10-11T07:24:00-03:00,2026-10-11T10:21:49-03:00
+GEN00298-1-2,pat-SYNTHMRN-SYN000056,ORD00298,Outpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,12.0,10*3/uL,4.5,11.0,H,final,2026-10-11T07:24:00-03:00,2026-10-11T10:21:49-03:00
+GEN00298-1-3,pat-SYNTHMRN-SYN000056,ORD00298,Outpatient,777-3,Platelets [#/volume] in Blood by Automated count,262.2,10*3/uL,150,450,N,final,2026-10-11T07:24:00-03:00,2026-10-11T10:21:49-03:00
+GEN00299-1-1,pat-SYNTHMRN-SYN000073,ORD00299,Outpatient,718-7,Hemoglobin [Mass/volume] in Blood,13.8,g/dL,12.0,15.5,N,final,2026-11-28T06:43:00-03:00,2026-11-28T13:03:15-03:00
+GEN00299-1-2,pat-SYNTHMRN-SYN000073,ORD00299,Outpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,11.6,10*3/uL,4.5,11.0,H,final,2026-11-28T06:43:00-03:00,2026-11-28T13:03:15-03:00
+GEN00299-1-3,pat-SYNTHMRN-SYN000073,ORD00299,Outpatient,777-3,Platelets [#/volume] in Blood by Automated count,212.7,10*3/uL,150,450,N,final,2026-11-28T06:43:00-03:00,2026-11-28T13:03:15-03:00
+GEN00300-1-1,pat-SYNTHMRN-SYN000041,ORD00300,Outpatient,718-7,Hemoglobin [Mass/volume] in Blood,14.5,g/dL,12.0,15.5,N,final,2026-11-06T17:13:00-03:00,2026-11-06T21:25:27-03:00
+GEN00300-1-2,pat-SYNTHMRN-SYN000041,ORD00300,Outpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,9.2,10*3/uL,4.5,11.0,N,final,2026-11-06T17:13:00-03:00,2026-11-06T21:25:27-03:00
+GEN00300-1-3,pat-SYNTHMRN-SYN000041,ORD00300,Outpatient,777-3,Platelets [#/volume] in Blood by Automated count,156.0,10*3/uL,150,450,N,final,2026-11-06T17:13:00-03:00,2026-11-06T21:25:27-03:00
+GEN00301-1-1,pat-SYNTHMRN-SYN000073,ORD00301,Outpatient,718-7,Hemoglobin [Mass/volume] in Blood,12.2,g/dL,12.0,15.5,N,final,2026-11-29T07:18:00-03:00,2026-11-29T13:53:13-03:00
+GEN00301-1-2,pat-SYNTHMRN-SYN000073,ORD00301,Outpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,9.0,10*3/uL,4.5,11.0,N,final,2026-11-29T07:18:00-03:00,2026-11-29T13:53:13-03:00
+GEN00301-1-3,pat-SYNTHMRN-SYN000073,ORD00301,Outpatient,777-3,Platelets [#/volume] in Blood by Automated count,246.5,10*3/uL,150,450,N,final,2026-11-29T07:18:00-03:00,2026-11-29T13:53:13-03:00
+GEN00302-1-1,pat-SYNTHMRN-SYN000011,ORD00302,Outpatient,718-7,Hemoglobin [Mass/volume] in Blood,13.5,g/dL,12.0,15.5,N,final,2026-11-18T18:37:00-03:00,2026-11-18T23:04:32-03:00
+GEN00302-1-2,pat-SYNTHMRN-SYN000011,ORD00302,Outpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,3.5,10*3/uL,4.5,11.0,L,final,2026-11-18T18:37:00-03:00,2026-11-18T23:04:32-03:00
+GEN00302-1-3,pat-SYNTHMRN-SYN000011,ORD00302,Outpatient,777-3,Platelets [#/volume] in Blood by Automated count,348.8,10*3/uL,150,450,N,final,2026-11-18T18:37:00-03:00,2026-11-18T23:04:32-03:00
+GEN00303-1-1,pat-SYNTHMRN-SYN000077,ORD00303,Emergency,718-7,Hemoglobin [Mass/volume] in Blood,13.2,g/dL,12.0,15.5,N,final,2026-10-22T16:19:00-03:00,2026-10-22T17:04:34-03:00
+GEN00303-1-2,pat-SYNTHMRN-SYN000077,ORD00303,Emergency,6690-2,Leukocytes [#/volume] in Blood by Automated count,6.4,10*3/uL,4.5,11.0,N,final,2026-10-22T16:19:00-03:00,2026-10-22T17:04:34-03:00
+GEN00303-1-3,pat-SYNTHMRN-SYN000077,ORD00303,Emergency,777-3,Platelets [#/volume] in Blood by Automated count,537.9,10*3/uL,150,450,H,final,2026-10-22T16:19:00-03:00,2026-10-22T17:04:34-03:00
+GEN00304-1-1,pat-SYNTHMRN-SYN000049,ORD00304,Outpatient,718-7,Hemoglobin [Mass/volume] in Blood,11.5,g/dL,12.0,15.5,L,final,2026-11-01T09:53:00-03:00,2026-11-01T14:15:05-03:00
+GEN00304-1-2,pat-SYNTHMRN-SYN000049,ORD00304,Outpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,10.0,10*3/uL,4.5,11.0,N,final,2026-11-01T09:53:00-03:00,2026-11-01T14:15:05-03:00
+GEN00304-1-3,pat-SYNTHMRN-SYN000049,ORD00304,Outpatient,777-3,Platelets [#/volume] in Blood by Automated count,347.0,10*3/uL,150,450,N,final,2026-11-01T09:53:00-03:00,2026-11-01T14:15:05-03:00
+GEN00305-1-1,pat-SYNTHMRN-SYN000011,ORD00305,Emergency,718-7,Hemoglobin [Mass/volume] in Blood,15.5,g/dL,12.0,15.5,N,final,2026-11-21T10:12:00-03:00,2026-11-21T10:46:51-03:00
+GEN00305-1-2,pat-SYNTHMRN-SYN000011,ORD00305,Emergency,6690-2,Leukocytes [#/volume] in Blood by Automated count,8.6,10*3/uL,4.5,11.0,N,final,2026-11-21T10:12:00-03:00,2026-11-21T10:46:51-03:00
+GEN00305-1-3,pat-SYNTHMRN-SYN000011,ORD00305,Emergency,777-3,Platelets [#/volume] in Blood by Automated count,355.5,10*3/uL,150,450,N,final,2026-11-21T10:12:00-03:00,2026-11-21T10:46:51-03:00
+GEN00306-1-1,pat-SYNTHMRN-SYN000040,ORD00306,Outpatient,718-7,Hemoglobin [Mass/volume] in Blood,12.9,g/dL,12.0,15.5,N,final,2026-10-24T07:49:00-03:00,2026-10-24T13:28:53-03:00
+GEN00306-1-2,pat-SYNTHMRN-SYN000040,ORD00306,Outpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,9.4,10*3/uL,4.5,11.0,N,final,2026-10-24T07:49:00-03:00,2026-10-24T13:28:53-03:00
+GEN00306-1-3,pat-SYNTHMRN-SYN000040,ORD00306,Outpatient,777-3,Platelets [#/volume] in Blood by Automated count,334.3,10*3/uL,150,450,N,final,2026-10-24T07:49:00-03:00,2026-10-24T13:28:53-03:00
+GEN00307-1-1,pat-SYNTHMRN-SYN000014,ORD00307,Emergency,718-7,Hemoglobin [Mass/volume] in Blood,14.2,g/dL,12.0,15.5,N,final,2026-11-05T15:28:00-03:00,2026-11-05T16:08:46-03:00
+GEN00307-1-2,pat-SYNTHMRN-SYN000014,ORD00307,Emergency,6690-2,Leukocytes [#/volume] in Blood by Automated count,5.8,10*3/uL,4.5,11.0,N,final,2026-11-05T15:28:00-03:00,2026-11-05T16:08:46-03:00
+GEN00307-1-3,pat-SYNTHMRN-SYN000014,ORD00307,Emergency,777-3,Platelets [#/volume] in Blood by Automated count,249.1,10*3/uL,150,450,N,final,2026-11-05T15:28:00-03:00,2026-11-05T16:08:46-03:00
+GEN00308-1-1,pat-SYNTHMRN-SYN000050,ORD00308,Outpatient,2345-7,Glucose [Mass/volume] in Serum or Plasma,73.2,mg/dL,70,99,N,final,2026-10-25T06:12:00-03:00,2026-10-25T11:24:17-03:00
+GEN00309-1-1,pat-SYNTHMRN-SYN000049,ORD00309,Emergency,718-7,Hemoglobin [Mass/volume] in Blood,14.9,g/dL,12.0,15.5,N,final,2026-10-16T15:45:00-03:00,2026-10-16T16:28:31-03:00
+GEN00309-1-2,pat-SYNTHMRN-SYN000049,ORD00309,Emergency,6690-2,Leukocytes [#/volume] in Blood by Automated count,8.2,10*3/uL,4.5,11.0,N,final,2026-10-16T15:45:00-03:00,2026-10-16T16:28:31-03:00
+GEN00309-1-3,pat-SYNTHMRN-SYN000049,ORD00309,Emergency,777-3,Platelets [#/volume] in Blood by Automated count,328.4,10*3/uL,150,450,N,final,2026-10-16T15:45:00-03:00,2026-10-16T16:28:31-03:00
+GEN00310-1-1,pat-SYNTHMRN-SYN000010,ORD00310,Outpatient,718-7,Hemoglobin [Mass/volume] in Blood,12.7,g/dL,12.0,15.5,N,final,2026-10-18T13:11:00-03:00,2026-10-18T21:43:27-03:00
+GEN00310-1-2,pat-SYNTHMRN-SYN000010,ORD00310,Outpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,4.4,10*3/uL,4.5,11.0,L,final,2026-10-18T13:11:00-03:00,2026-10-18T21:43:27-03:00
+GEN00310-1-3,pat-SYNTHMRN-SYN000010,ORD00310,Outpatient,777-3,Platelets [#/volume] in Blood by Automated count,292.9,10*3/uL,150,450,N,final,2026-10-18T13:11:00-03:00,2026-10-18T21:43:27-03:00
+GEN00311-1-1,pat-SYNTHMRN-SYN000001,ORD00311,Outpatient,2345-7,Glucose [Mass/volume] in Serum or Plasma,117.8,mg/dL,70,99,H,final,2026-10-30T07:49:00-03:00,2026-10-30T10:51:16-03:00
+GEN00312-1-1,pat-SYNTHMRN-SYN000056,ORD00312,Outpatient,2345-7,Glucose [Mass/volume] in Serum or Plasma,58.4,mg/dL,70,99,L,final,2026-11-21T11:37:00-03:00,2026-11-21T20:35:00-03:00
+GEN00313-1-1,pat-SYNTHMRN-SYN000026,ORD00313,Outpatient,718-7,Hemoglobin [Mass/volume] in Blood,15.0,g/dL,12.0,15.5,N,final,2026-10-09T11:07:00-03:00,2026-10-09T15:44:10-03:00
+GEN00313-1-2,pat-SYNTHMRN-SYN000026,ORD00313,Outpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,5.9,10*3/uL,4.5,11.0,N,final,2026-10-09T11:07:00-03:00,2026-10-09T15:44:10-03:00
+GEN00313-1-3,pat-SYNTHMRN-SYN000026,ORD00313,Outpatient,777-3,Platelets [#/volume] in Blood by Automated count,408.2,10*3/uL,150,450,N,final,2026-10-09T11:07:00-03:00,2026-10-09T15:44:10-03:00
+GEN00314-1-1,pat-SYNTHMRN-SYN000032,ORD00314,Inpatient,718-7,Hemoglobin [Mass/volume] in Blood,16.4,g/dL,12.0,15.5,H,final,2026-11-10T14:22:00-03:00,2026-11-10T16:08:02-03:00
+GEN00314-1-2,pat-SYNTHMRN-SYN000032,ORD00314,Inpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,4.0,10*3/uL,4.5,11.0,L,final,2026-11-10T14:22:00-03:00,2026-11-10T16:08:02-03:00
+GEN00314-1-3,pat-SYNTHMRN-SYN000032,ORD00314,Inpatient,777-3,Platelets [#/volume] in Blood by Automated count,429.2,10*3/uL,150,450,N,final,2026-11-10T14:22:00-03:00,2026-11-10T16:08:02-03:00
+GEN00315-1-1,pat-SYNTHMRN-SYN000024,ORD00315,Inpatient,2345-7,Glucose [Mass/volume] in Serum or Plasma,82.2,mg/dL,70,99,N,final,2026-10-13T16:06:00-03:00,2026-10-13T16:27:14-03:00
+GEN00316-1-1,pat-SYNTHMRN-SYN000038,ORD00316,Outpatient,2345-7,Glucose [Mass/volume] in Serum or Plasma,110.7,mg/dL,70,99,H,final,2026-10-30T18:05:00-03:00,2026-10-31T00:32:50-03:00
+GEN00317-1-1,pat-SYNTHMRN-SYN000018,ORD00317,Emergency,718-7,Hemoglobin [Mass/volume] in Blood,15.9,g/dL,12.0,15.5,H,final,2026-11-20T12:58:00-03:00,2026-11-20T13:44:09-03:00
+GEN00317-1-2,pat-SYNTHMRN-SYN000018,ORD00317,Emergency,6690-2,Leukocytes [#/volume] in Blood by Automated count,6.6,10*3/uL,4.5,11.0,N,final,2026-11-20T12:58:00-03:00,2026-11-20T13:44:09-03:00
+GEN00317-1-3,pat-SYNTHMRN-SYN000018,ORD00317,Emergency,777-3,Platelets [#/volume] in Blood by Automated count,152.2,10*3/uL,150,450,N,final,2026-11-20T12:58:00-03:00,2026-11-20T13:44:09-03:00
+GEN00318-1-1,pat-SYNTHMRN-SYN000062,ORD00318,Inpatient,718-7,Hemoglobin [Mass/volume] in Blood,12.8,g/dL,12.0,15.5,N,final,2026-10-05T13:39:00-03:00,2026-10-05T14:05:59-03:00
+GEN00318-1-2,pat-SYNTHMRN-SYN000062,ORD00318,Inpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,9.0,10*3/uL,4.5,11.0,N,final,2026-10-05T13:39:00-03:00,2026-10-05T14:05:59-03:00
+GEN00318-1-3,pat-SYNTHMRN-SYN000062,ORD00318,Inpatient,777-3,Platelets [#/volume] in Blood by Automated count,229.2,10*3/uL,150,450,N,final,2026-10-05T13:39:00-03:00,2026-10-05T14:05:59-03:00
+GEN00319-1-1,pat-SYNTHMRN-SYN000069,ORD00319,Inpatient,718-7,Hemoglobin [Mass/volume] in Blood,13.2,g/dL,12.0,15.5,N,final,2026-10-03T19:29:00-03:00,2026-10-03T22:41:18-03:00
+GEN00319-1-2,pat-SYNTHMRN-SYN000069,ORD00319,Inpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,7.4,10*3/uL,4.5,11.0,N,final,2026-10-03T19:29:00-03:00,2026-10-03T22:41:18-03:00
+GEN00319-1-3,pat-SYNTHMRN-SYN000069,ORD00319,Inpatient,777-3,Platelets [#/volume] in Blood by Automated count,408.3,10*3/uL,150,450,N,final,2026-10-03T19:29:00-03:00,2026-10-03T22:41:18-03:00
+GEN00320-1-1,pat-SYNTHMRN-SYN000073,ORD00320,Emergency,2345-7,Glucose [Mass/volume] in Serum or Plasma,79.7,mg/dL,70,99,N,final,2026-10-11T17:02:00-03:00,2026-10-11T17:55:11-03:00
+GEN00321-1-1,pat-SYNTHMRN-SYN000056,ORD00321,Inpatient,718-7,Hemoglobin [Mass/volume] in Blood,14.3,g/dL,12.0,15.5,N,final,2026-11-18T11:39:00-03:00,2026-11-18T14:03:13-03:00
+GEN00321-1-2,pat-SYNTHMRN-SYN000056,ORD00321,Inpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,7.3,10*3/uL,4.5,11.0,N,final,2026-11-18T11:39:00-03:00,2026-11-18T14:03:13-03:00
+GEN00321-1-3,pat-SYNTHMRN-SYN000056,ORD00321,Inpatient,777-3,Platelets [#/volume] in Blood by Automated count,187.8,10*3/uL,150,450,N,final,2026-11-18T11:39:00-03:00,2026-11-18T14:03:13-03:00
+GEN00322-1-1,pat-SYNTHMRN-SYN000048,ORD00322,Outpatient,718-7,Hemoglobin [Mass/volume] in Blood,11.5,g/dL,12.0,15.5,L,final,2026-11-14T15:49:00-03:00,2026-11-14T21:46:55-03:00
+GEN00322-1-2,pat-SYNTHMRN-SYN000048,ORD00322,Outpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,5.4,10*3/uL,4.5,11.0,N,final,2026-11-14T15:49:00-03:00,2026-11-14T21:46:55-03:00
+GEN00322-1-3,pat-SYNTHMRN-SYN000048,ORD00322,Outpatient,777-3,Platelets [#/volume] in Blood by Automated count,289.8,10*3/uL,150,450,N,final,2026-11-14T15:49:00-03:00,2026-11-14T21:46:55-03:00
+GEN00323-1-1,pat-SYNTHMRN-SYN000054,ORD00323,Outpatient,2345-7,Glucose [Mass/volume] in Serum or Plasma,113.4,mg/dL,70,99,H,final,2026-10-02T14:14:00-03:00,2026-10-02T20:29:58-03:00
+GEN00324-1-1,pat-SYNTHMRN-SYN000044,ORD00324,Outpatient,718-7,Hemoglobin [Mass/volume] in Blood,15.4,g/dL,12.0,15.5,N,final,2026-11-16T08:25:00-03:00,2026-11-16T12:50:49-03:00
+GEN00324-1-2,pat-SYNTHMRN-SYN000044,ORD00324,Outpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,5.1,10*3/uL,4.5,11.0,N,final,2026-11-16T08:25:00-03:00,2026-11-16T12:50:49-03:00
+GEN00324-1-3,pat-SYNTHMRN-SYN000044,ORD00324,Outpatient,777-3,Platelets [#/volume] in Blood by Automated count,302.8,10*3/uL,150,450,N,final,2026-11-16T08:25:00-03:00,2026-11-16T12:50:49-03:00
+GEN00325-1-1,pat-SYNTHMRN-SYN000039,ORD00325,Outpatient,718-7,Hemoglobin [Mass/volume] in Blood,13.3,g/dL,12.0,15.5,N,final,2026-11-14T13:43:00-03:00,2026-11-14T19:12:52-03:00
+GEN00325-1-2,pat-SYNTHMRN-SYN000039,ORD00325,Outpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,6.8,10*3/uL,4.5,11.0,N,final,2026-11-14T13:43:00-03:00,2026-11-14T19:12:52-03:00
+GEN00325-1-3,pat-SYNTHMRN-SYN000039,ORD00325,Outpatient,777-3,Platelets [#/volume] in Blood by Automated count,322.1,10*3/uL,150,450,N,final,2026-11-14T13:43:00-03:00,2026-11-14T19:12:52-03:00
+GEN00326-1-1,pat-SYNTHMRN-SYN000032,ORD00326,Inpatient,718-7,Hemoglobin [Mass/volume] in Blood,13.1,g/dL,12.0,15.5,N,final,2026-11-21T08:48:00-03:00,2026-11-21T10:46:03-03:00
+GEN00326-1-2,pat-SYNTHMRN-SYN000032,ORD00326,Inpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,5.2,10*3/uL,4.5,11.0,N,final,2026-11-21T08:48:00-03:00,2026-11-21T10:46:03-03:00
+GEN00326-1-3,pat-SYNTHMRN-SYN000032,ORD00326,Inpatient,777-3,Platelets [#/volume] in Blood by Automated count,329.8,10*3/uL,150,450,N,final,2026-11-21T08:48:00-03:00,2026-11-21T10:46:03-03:00
+GEN00327-1-1,pat-SYNTHMRN-SYN000024,ORD00327,Emergency,718-7,Hemoglobin [Mass/volume] in Blood,13.8,g/dL,12.0,15.5,N,final,2026-11-21T12:54:00-03:00,2026-11-21T13:52:06-03:00
+GEN00327-1-2,pat-SYNTHMRN-SYN000024,ORD00327,Emergency,6690-2,Leukocytes [#/volume] in Blood by Automated count,6.3,10*3/uL,4.5,11.0,N,final,2026-11-21T12:54:00-03:00,2026-11-21T13:52:06-03:00
+GEN00327-1-3,pat-SYNTHMRN-SYN000024,ORD00327,Emergency,777-3,Platelets [#/volume] in Blood by Automated count,255.1,10*3/uL,150,450,N,final,2026-11-21T12:54:00-03:00,2026-11-21T13:52:06-03:00
+GEN00328-1-1,pat-SYNTHMRN-SYN000028,ORD00328,Outpatient,718-7,Hemoglobin [Mass/volume] in Blood,10.7,g/dL,12.0,15.5,L,final,2026-11-07T13:19:00-03:00,2026-11-07T18:58:07-03:00
+GEN00328-1-2,pat-SYNTHMRN-SYN000028,ORD00328,Outpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,8.3,10*3/uL,4.5,11.0,N,final,2026-11-07T13:19:00-03:00,2026-11-07T18:58:07-03:00
+GEN00328-1-3,pat-SYNTHMRN-SYN000028,ORD00328,Outpatient,777-3,Platelets [#/volume] in Blood by Automated count,304.2,10*3/uL,150,450,N,final,2026-11-07T13:19:00-03:00,2026-11-07T18:58:07-03:00
+GEN00329-1-1,pat-SYNTHMRN-SYN000042,ORD00329,Outpatient,718-7,Hemoglobin [Mass/volume] in Blood,15.2,g/dL,12.0,15.5,N,final,2026-11-25T15:09:00-03:00,2026-11-25T20:43:27-03:00
+GEN00329-1-2,pat-SYNTHMRN-SYN000042,ORD00329,Outpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,1.7,10*3/uL,4.5,11.0,L,final,2026-11-25T15:09:00-03:00,2026-11-25T20:43:27-03:00
+GEN00329-1-3,pat-SYNTHMRN-SYN000042,ORD00329,Outpatient,777-3,Platelets [#/volume] in Blood by Automated count,303.7,10*3/uL,150,450,N,final,2026-11-25T15:09:00-03:00,2026-11-25T20:43:27-03:00
+GEN00330-1-1,pat-SYNTHMRN-SYN000051,ORD00330,Outpatient,718-7,Hemoglobin [Mass/volume] in Blood,16.1,g/dL,12.0,15.5,H,final,2026-10-21T16:11:00-03:00,2026-10-21T18:37:17-03:00
+GEN00330-1-2,pat-SYNTHMRN-SYN000051,ORD00330,Outpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,4.4,10*3/uL,4.5,11.0,L,final,2026-10-21T16:11:00-03:00,2026-10-21T18:37:17-03:00
+GEN00330-1-3,pat-SYNTHMRN-SYN000051,ORD00330,Outpatient,777-3,Platelets [#/volume] in Blood by Automated count,191.4,10*3/uL,150,450,N,final,2026-10-21T16:11:00-03:00,2026-10-21T18:37:17-03:00
+GEN00331-1-1,pat-SYNTHMRN-SYN000079,ORD00331,Outpatient,718-7,Hemoglobin [Mass/volume] in Blood,12.4,g/dL,12.0,15.5,N,final,2026-11-15T19:39:00-03:00,2026-11-16T00:27:04-03:00
+GEN00331-1-2,pat-SYNTHMRN-SYN000079,ORD00331,Outpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,7.5,10*3/uL,4.5,11.0,N,final,2026-11-15T19:39:00-03:00,2026-11-16T00:27:04-03:00
+GEN00331-1-3,pat-SYNTHMRN-SYN000079,ORD00331,Outpatient,777-3,Platelets [#/volume] in Blood by Automated count,329.8,10*3/uL,150,450,N,final,2026-11-15T19:39:00-03:00,2026-11-16T00:27:04-03:00
+GEN00332-1-1,pat-SYNTHMRN-SYN000050,ORD00332,Outpatient,718-7,Hemoglobin [Mass/volume] in Blood,14.8,g/dL,12.0,15.5,N,final,2026-10-24T17:50:00-03:00,2026-10-25T00:40:56-03:00
+GEN00332-1-2,pat-SYNTHMRN-SYN000050,ORD00332,Outpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,8.6,10*3/uL,4.5,11.0,N,final,2026-10-24T17:50:00-03:00,2026-10-25T00:40:56-03:00
+GEN00332-1-3,pat-SYNTHMRN-SYN000050,ORD00332,Outpatient,777-3,Platelets [#/volume] in Blood by Automated count,394.5,10*3/uL,150,450,N,final,2026-10-24T17:50:00-03:00,2026-10-25T00:40:56-03:00
+GEN00333-1-1,pat-SYNTHMRN-SYN000023,ORD00333,Inpatient,718-7,Hemoglobin [Mass/volume] in Blood,13.7,g/dL,12.0,15.5,N,final,2026-11-14T17:00:00-03:00,2026-11-14T19:15:44-03:00
+GEN00333-1-2,pat-SYNTHMRN-SYN000023,ORD00333,Inpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,6.4,10*3/uL,4.5,11.0,N,final,2026-11-14T17:00:00-03:00,2026-11-14T19:15:44-03:00
+GEN00333-1-3,pat-SYNTHMRN-SYN000023,ORD00333,Inpatient,777-3,Platelets [#/volume] in Blood by Automated count,370.5,10*3/uL,150,450,N,final,2026-11-14T17:00:00-03:00,2026-11-14T19:15:44-03:00
+GEN00334-1-1,pat-SYNTHMRN-SYN000063,ORD00334,Inpatient,718-7,Hemoglobin [Mass/volume] in Blood,9.8,g/dL,12.0,15.5,L,final,2026-10-04T12:07:00-03:00,2026-10-04T15:55:21-03:00
+GEN00334-1-2,pat-SYNTHMRN-SYN000063,ORD00334,Inpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,4.8,10*3/uL,4.5,11.0,N,final,2026-10-04T12:07:00-03:00,2026-10-04T15:55:21-03:00
+GEN00334-1-3,pat-SYNTHMRN-SYN000063,ORD00334,Inpatient,777-3,Platelets [#/volume] in Blood by Automated count,286.8,10*3/uL,150,450,N,final,2026-10-04T12:07:00-03:00,2026-10-04T15:55:21-03:00
+GEN00335-1-1,pat-SYNTHMRN-SYN000057,ORD00335,Outpatient,718-7,Hemoglobin [Mass/volume] in Blood,13.8,g/dL,12.0,15.5,N,final,2026-11-13T14:23:00-03:00,2026-11-13T18:41:15-03:00
+GEN00335-1-2,pat-SYNTHMRN-SYN000057,ORD00335,Outpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,7.5,10*3/uL,4.5,11.0,N,final,2026-11-13T14:23:00-03:00,2026-11-13T18:41:15-03:00
+GEN00335-1-3,pat-SYNTHMRN-SYN000057,ORD00335,Outpatient,777-3,Platelets [#/volume] in Blood by Automated count,223.7,10*3/uL,150,450,N,final,2026-11-13T14:23:00-03:00,2026-11-13T18:41:15-03:00
+GEN00336-1-1,pat-SYNTHMRN-SYN000022,ORD00336,Emergency,2345-7,Glucose [Mass/volume] in Serum or Plasma,83.6,mg/dL,70,99,N,final,2026-10-18T09:50:00-03:00,2026-10-18T10:18:14-03:00
+GEN00337-1-1,pat-SYNTHMRN-SYN000074,ORD00337,Emergency,718-7,Hemoglobin [Mass/volume] in Blood,10.7,g/dL,12.0,15.5,L,final,2026-11-01T15:22:00-03:00,2026-11-01T16:31:27-03:00
+GEN00337-1-2,pat-SYNTHMRN-SYN000074,ORD00337,Emergency,6690-2,Leukocytes [#/volume] in Blood by Automated count,4.7,10*3/uL,4.5,11.0,N,final,2026-11-01T15:22:00-03:00,2026-11-01T16:31:27-03:00
+GEN00337-1-3,pat-SYNTHMRN-SYN000074,ORD00337,Emergency,777-3,Platelets [#/volume] in Blood by Automated count,400.4,10*3/uL,150,450,N,final,2026-11-01T15:22:00-03:00,2026-11-01T16:31:27-03:00
+GEN00338-1-1,pat-SYNTHMRN-SYN000070,ORD00338,Emergency,718-7,Hemoglobin [Mass/volume] in Blood,14.8,g/dL,12.0,15.5,N,final,2026-10-03T18:58:00-03:00,2026-10-03T19:28:55-03:00
+GEN00338-1-2,pat-SYNTHMRN-SYN000070,ORD00338,Emergency,6690-2,Leukocytes [#/volume] in Blood by Automated count,6.5,10*3/uL,4.5,11.0,N,final,2026-10-03T18:58:00-03:00,2026-10-03T19:28:55-03:00
+GEN00338-1-3,pat-SYNTHMRN-SYN000070,ORD00338,Emergency,777-3,Platelets [#/volume] in Blood by Automated count,240.4,10*3/uL,150,450,N,final,2026-10-03T18:58:00-03:00,2026-10-03T19:28:55-03:00
+GEN00339-1-1,pat-SYNTHMRN-SYN000045,ORD00339,Outpatient,2345-7,Glucose [Mass/volume] in Serum or Plasma,114.7,mg/dL,70,99,H,final,2026-11-25T06:33:00-03:00,2026-11-25T12:56:41-03:00
+GEN00340-1-1,pat-SYNTHMRN-SYN000027,ORD00340,Inpatient,2345-7,Glucose [Mass/volume] in Serum or Plasma,87.2,mg/dL,70,99,N,final,2026-10-08T19:14:00-03:00,2026-10-08T20:40:46-03:00
+GEN00341-1-1,pat-SYNTHMRN-SYN000022,ORD00341,Emergency,718-7,Hemoglobin [Mass/volume] in Blood,10.7,g/dL,12.0,15.5,L,final,2026-11-15T16:24:00-03:00,2026-11-15T17:35:46-03:00
+GEN00341-1-2,pat-SYNTHMRN-SYN000022,ORD00341,Emergency,6690-2,Leukocytes [#/volume] in Blood by Automated count,8.4,10*3/uL,4.5,11.0,N,final,2026-11-15T16:24:00-03:00,2026-11-15T17:35:46-03:00
+GEN00341-1-3,pat-SYNTHMRN-SYN000022,ORD00341,Emergency,777-3,Platelets [#/volume] in Blood by Automated count,192.3,10*3/uL,150,450,N,final,2026-11-15T16:24:00-03:00,2026-11-15T17:35:46-03:00
+GEN00342-1-1,pat-SYNTHMRN-SYN000022,ORD00342,Emergency,718-7,Hemoglobin [Mass/volume] in Blood,12.3,g/dL,12.0,15.5,N,final,2026-11-04T10:47:00-03:00,2026-11-04T11:28:17-03:00
+GEN00342-1-2,pat-SYNTHMRN-SYN000022,ORD00342,Emergency,6690-2,Leukocytes [#/volume] in Blood by Automated count,6.9,10*3/uL,4.5,11.0,N,final,2026-11-04T10:47:00-03:00,2026-11-04T11:28:17-03:00
+GEN00342-1-3,pat-SYNTHMRN-SYN000022,ORD00342,Emergency,777-3,Platelets [#/volume] in Blood by Automated count,447.1,10*3/uL,150,450,N,final,2026-11-04T10:47:00-03:00,2026-11-04T11:28:17-03:00
+GEN00343-1-1,pat-SYNTHMRN-SYN000018,ORD00343,Inpatient,2345-7,Glucose [Mass/volume] in Serum or Plasma,56.7,mg/dL,70,99,L,final,2026-11-27T17:35:00-03:00,2026-11-27T19:55:55-03:00
+GEN00344-1-1,pat-SYNTHMRN-SYN000017,ORD00344,Outpatient,718-7,Hemoglobin [Mass/volume] in Blood,10.7,g/dL,12.0,15.5,L,final,2026-10-18T17:11:00-03:00,2026-10-18T21:53:57-03:00
+GEN00344-1-2,pat-SYNTHMRN-SYN000017,ORD00344,Outpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,7.6,10*3/uL,4.5,11.0,N,final,2026-10-18T17:11:00-03:00,2026-10-18T21:53:57-03:00
+GEN00344-1-3,pat-SYNTHMRN-SYN000017,ORD00344,Outpatient,777-3,Platelets [#/volume] in Blood by Automated count,170.2,10*3/uL,150,450,N,final,2026-10-18T17:11:00-03:00,2026-10-18T21:53:57-03:00
+GEN00345-1-1,pat-SYNTHMRN-SYN000035,ORD00345,Emergency,718-7,Hemoglobin [Mass/volume] in Blood,14.0,g/dL,12.0,15.5,N,final,2026-11-01T08:25:00-03:00,2026-11-01T09:21:48-03:00
+GEN00345-1-2,pat-SYNTHMRN-SYN000035,ORD00345,Emergency,6690-2,Leukocytes [#/volume] in Blood by Automated count,8.4,10*3/uL,4.5,11.0,N,final,2026-11-01T08:25:00-03:00,2026-11-01T09:21:48-03:00
+GEN00345-1-3,pat-SYNTHMRN-SYN000035,ORD00345,Emergency,777-3,Platelets [#/volume] in Blood by Automated count,158.4,10*3/uL,150,450,N,final,2026-11-01T08:25:00-03:00,2026-11-01T09:21:48-03:00
+GEN00346-1-1,pat-SYNTHMRN-SYN000048,ORD00346,Emergency,718-7,Hemoglobin [Mass/volume] in Blood,13.8,g/dL,12.0,15.5,N,final,2026-10-26T14:47:00-03:00,2026-10-26T15:11:15-03:00
+GEN00346-1-2,pat-SYNTHMRN-SYN000048,ORD00346,Emergency,6690-2,Leukocytes [#/volume] in Blood by Automated count,10.3,10*3/uL,4.5,11.0,N,final,2026-10-26T14:47:00-03:00,2026-10-26T15:11:15-03:00
+GEN00346-1-3,pat-SYNTHMRN-SYN000048,ORD00346,Emergency,777-3,Platelets [#/volume] in Blood by Automated count,176.2,10*3/uL,150,450,N,final,2026-10-26T14:47:00-03:00,2026-10-26T15:11:15-03:00
+GEN00347-1-1,pat-SYNTHMRN-SYN000046,ORD00347,Inpatient,2345-7,Glucose [Mass/volume] in Serum or Plasma,78.6,mg/dL,70,99,N,final,2026-10-06T18:28:00-03:00,2026-10-06T20:39:58-03:00
+GEN00348-1-1,pat-SYNTHMRN-SYN000042,ORD00348,Outpatient,2345-7,Glucose [Mass/volume] in Serum or Plasma,116.1,mg/dL,70,99,H,final,2026-10-28T09:36:00-03:00,2026-10-28T12:38:12-03:00
+GEN00349-1-1,pat-SYNTHMRN-SYN000007,ORD00349,Emergency,718-7,Hemoglobin [Mass/volume] in Blood,11.4,g/dL,12.0,15.5,L,final,2026-11-06T14:16:00-03:00,2026-11-06T14:39:57-03:00
+GEN00349-1-2,pat-SYNTHMRN-SYN000007,ORD00349,Emergency,6690-2,Leukocytes [#/volume] in Blood by Automated count,12.4,10*3/uL,4.5,11.0,H,final,2026-11-06T14:16:00-03:00,2026-11-06T14:39:57-03:00
+GEN00349-1-3,pat-SYNTHMRN-SYN000007,ORD00349,Emergency,777-3,Platelets [#/volume] in Blood by Automated count,308.8,10*3/uL,150,450,N,final,2026-11-06T14:16:00-03:00,2026-11-06T14:39:57-03:00
+GEN00350-1-1,pat-SYNTHMRN-SYN000055,ORD00350,Outpatient,718-7,Hemoglobin [Mass/volume] in Blood,12.8,g/dL,12.0,15.5,N,final,2026-10-11T13:31:00-03:00,2026-10-11T18:43:27-03:00
+GEN00350-1-2,pat-SYNTHMRN-SYN000055,ORD00350,Outpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,6.6,10*3/uL,4.5,11.0,N,final,2026-10-11T13:31:00-03:00,2026-10-11T18:43:27-03:00
+GEN00350-1-3,pat-SYNTHMRN-SYN000055,ORD00350,Outpatient,777-3,Platelets [#/volume] in Blood by Automated count,251.9,10*3/uL,150,450,N,final,2026-10-11T13:31:00-03:00,2026-10-11T18:43:27-03:00
+GEN00351-1-1,pat-SYNTHMRN-SYN000047,ORD00351,Outpatient,718-7,Hemoglobin [Mass/volume] in Blood,16.1,g/dL,12.0,15.5,H,final,2026-11-29T10:40:00-03:00,2026-11-29T13:19:39-03:00
+GEN00351-1-2,pat-SYNTHMRN-SYN000047,ORD00351,Outpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,8.5,10*3/uL,4.5,11.0,N,final,2026-11-29T10:40:00-03:00,2026-11-29T13:19:39-03:00
+GEN00351-1-3,pat-SYNTHMRN-SYN000047,ORD00351,Outpatient,777-3,Platelets [#/volume] in Blood by Automated count,359.3,10*3/uL,150,450,N,final,2026-11-29T10:40:00-03:00,2026-11-29T13:19:39-03:00
+GEN00352-1-1,pat-SYNTHMRN-SYN000030,ORD00352,Emergency,718-7,Hemoglobin [Mass/volume] in Blood,14.0,g/dL,12.0,15.5,N,final,2026-10-20T18:23:00-03:00,2026-10-20T19:13:55-03:00
+GEN00352-1-2,pat-SYNTHMRN-SYN000030,ORD00352,Emergency,6690-2,Leukocytes [#/volume] in Blood by Automated count,7.6,10*3/uL,4.5,11.0,N,final,2026-10-20T18:23:00-03:00,2026-10-20T19:13:55-03:00
+GEN00352-1-3,pat-SYNTHMRN-SYN000030,ORD00352,Emergency,777-3,Platelets [#/volume] in Blood by Automated count,321.4,10*3/uL,150,450,N,final,2026-10-20T18:23:00-03:00,2026-10-20T19:13:55-03:00
+GEN00353-1-1,pat-SYNTHMRN-SYN000057,ORD00353,Emergency,718-7,Hemoglobin [Mass/volume] in Blood,10.8,g/dL,12.0,15.5,L,final,2026-11-07T09:51:00-03:00,2026-11-07T10:40:22-03:00
+GEN00353-1-2,pat-SYNTHMRN-SYN000057,ORD00353,Emergency,6690-2,Leukocytes [#/volume] in Blood by Automated count,9.7,10*3/uL,4.5,11.0,N,final,2026-11-07T09:51:00-03:00,2026-11-07T10:40:22-03:00
+GEN00353-1-3,pat-SYNTHMRN-SYN000057,ORD00353,Emergency,777-3,Platelets [#/volume] in Blood by Automated count,283.8,10*3/uL,150,450,N,final,2026-11-07T09:51:00-03:00,2026-11-07T10:40:22-03:00
+GEN00354-1-1,pat-SYNTHMRN-SYN000050,ORD00354,Outpatient,718-7,Hemoglobin [Mass/volume] in Blood,12.9,g/dL,12.0,15.5,N,final,2026-10-09T14:09:00-03:00,2026-10-09T18:22:30-03:00
+GEN00354-1-2,pat-SYNTHMRN-SYN000050,ORD00354,Outpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,6.2,10*3/uL,4.5,11.0,N,final,2026-10-09T14:09:00-03:00,2026-10-09T18:22:30-03:00
+GEN00354-1-3,pat-SYNTHMRN-SYN000050,ORD00354,Outpatient,777-3,Platelets [#/volume] in Blood by Automated count,339.9,10*3/uL,150,450,N,final,2026-10-09T14:09:00-03:00,2026-10-09T18:22:30-03:00
+GEN00355-1-1,pat-SYNTHMRN-SYN000018,ORD00355,Inpatient,718-7,Hemoglobin [Mass/volume] in Blood,13.1,g/dL,12.0,15.5,N,final,2026-10-25T19:12:00-03:00,2026-10-25T21:50:12-03:00
+GEN00355-1-2,pat-SYNTHMRN-SYN000018,ORD00355,Inpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,4.6,10*3/uL,4.5,11.0,N,final,2026-10-25T19:12:00-03:00,2026-10-25T21:50:12-03:00
+GEN00355-1-3,pat-SYNTHMRN-SYN000018,ORD00355,Inpatient,777-3,Platelets [#/volume] in Blood by Automated count,247.5,10*3/uL,150,450,N,final,2026-10-25T19:12:00-03:00,2026-10-25T21:50:12-03:00
+GEN00356-1-1,pat-SYNTHMRN-SYN000028,ORD00356,Outpatient,718-7,Hemoglobin [Mass/volume] in Blood,14.9,g/dL,12.0,15.5,N,final,2026-10-11T13:30:00-03:00,2026-10-11T20:16:21-03:00
+GEN00356-1-2,pat-SYNTHMRN-SYN000028,ORD00356,Outpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,5.7,10*3/uL,4.5,11.0,N,final,2026-10-11T13:30:00-03:00,2026-10-11T20:16:21-03:00
+GEN00356-1-3,pat-SYNTHMRN-SYN000028,ORD00356,Outpatient,777-3,Platelets [#/volume] in Blood by Automated count,143.8,10*3/uL,150,450,L,final,2026-10-11T13:30:00-03:00,2026-10-11T20:16:21-03:00
+GEN00357-1-1,pat-SYNTHMRN-SYN000016,ORD00357,Outpatient,718-7,Hemoglobin [Mass/volume] in Blood,16.3,g/dL,12.0,15.5,H,final,2026-10-06T07:42:00-03:00,2026-10-06T09:00:54-03:00
+GEN00357-1-2,pat-SYNTHMRN-SYN000016,ORD00357,Outpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,6.9,10*3/uL,4.5,11.0,N,final,2026-10-06T07:42:00-03:00,2026-10-06T09:00:54-03:00
+GEN00357-1-3,pat-SYNTHMRN-SYN000016,ORD00357,Outpatient,777-3,Platelets [#/volume] in Blood by Automated count,330.4,10*3/uL,150,450,N,final,2026-10-06T07:42:00-03:00,2026-10-06T09:00:54-03:00
+GEN00358-1-1,pat-SYNTHMRN-SYN000071,ORD00358,Outpatient,718-7,Hemoglobin [Mass/volume] in Blood,12.3,g/dL,12.0,15.5,N,final,2026-10-18T17:00:00-03:00,2026-10-18T22:18:39-03:00
+GEN00358-1-2,pat-SYNTHMRN-SYN000071,ORD00358,Outpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,7.9,10*3/uL,4.5,11.0,N,final,2026-10-18T17:00:00-03:00,2026-10-18T22:18:39-03:00
+GEN00358-1-3,pat-SYNTHMRN-SYN000071,ORD00358,Outpatient,777-3,Platelets [#/volume] in Blood by Automated count,283.3,10*3/uL,150,450,N,final,2026-10-18T17:00:00-03:00,2026-10-18T22:18:39-03:00
+GEN00359-1-1,pat-SYNTHMRN-SYN000027,ORD00359,Inpatient,718-7,Hemoglobin [Mass/volume] in Blood,13.4,g/dL,12.0,15.5,N,final,2026-11-24T17:14:00-03:00,2026-11-24T18:04:24-03:00
+GEN00359-1-2,pat-SYNTHMRN-SYN000027,ORD00359,Inpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,7.2,10*3/uL,4.5,11.0,N,final,2026-11-24T17:14:00-03:00,2026-11-24T18:04:24-03:00
+GEN00359-1-3,pat-SYNTHMRN-SYN000027,ORD00359,Inpatient,777-3,Platelets [#/volume] in Blood by Automated count,315.7,10*3/uL,150,450,N,final,2026-11-24T17:14:00-03:00,2026-11-24T18:04:24-03:00
+GEN00360-1-1,pat-SYNTHMRN-SYN000064,ORD00360,Inpatient,718-7,Hemoglobin [Mass/volume] in Blood,15.9,g/dL,12.0,15.5,H,final,2026-11-27T19:32:00-03:00,2026-11-27T21:35:21-03:00
+GEN00360-1-2,pat-SYNTHMRN-SYN000064,ORD00360,Inpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,11.6,10*3/uL,4.5,11.0,H,final,2026-11-27T19:32:00-03:00,2026-11-27T21:35:21-03:00
+GEN00360-1-3,pat-SYNTHMRN-SYN000064,ORD00360,Inpatient,777-3,Platelets [#/volume] in Blood by Automated count,362.3,10*3/uL,150,450,N,final,2026-11-27T19:32:00-03:00,2026-11-27T21:35:21-03:00
+GEN00361-1-1,pat-SYNTHMRN-SYN000017,ORD00361,Inpatient,718-7,Hemoglobin [Mass/volume] in Blood,12.2,g/dL,12.0,15.5,N,final,2026-10-01T12:09:00-03:00,2026-10-01T14:32:16-03:00
+GEN00361-1-2,pat-SYNTHMRN-SYN000017,ORD00361,Inpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,6.1,10*3/uL,4.5,11.0,N,final,2026-10-01T12:09:00-03:00,2026-10-01T14:32:16-03:00
+GEN00361-1-3,pat-SYNTHMRN-SYN000017,ORD00361,Inpatient,777-3,Platelets [#/volume] in Blood by Automated count,275.9,10*3/uL,150,450,N,final,2026-10-01T12:09:00-03:00,2026-10-01T14:32:16-03:00
+GEN00362-1-1,pat-SYNTHMRN-SYN000076,ORD00362,Outpatient,718-7,Hemoglobin [Mass/volume] in Blood,14.1,g/dL,12.0,15.5,N,final,2026-10-31T19:08:00-03:00,2026-11-01T00:41:26-03:00
+GEN00362-1-2,pat-SYNTHMRN-SYN000076,ORD00362,Outpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,11.0,10*3/uL,4.5,11.0,N,final,2026-10-31T19:08:00-03:00,2026-11-01T00:41:26-03:00
+GEN00362-1-3,pat-SYNTHMRN-SYN000076,ORD00362,Outpatient,777-3,Platelets [#/volume] in Blood by Automated count,342.4,10*3/uL,150,450,N,final,2026-10-31T19:08:00-03:00,2026-11-01T00:41:26-03:00
+GEN00363-1-1,pat-SYNTHMRN-SYN000065,ORD00363,Emergency,2345-7,Glucose [Mass/volume] in Serum or Plasma,104.4,mg/dL,70,99,H,final,2026-11-02T10:53:00-03:00,2026-11-02T11:23:49-03:00
+GEN00364-1-1,pat-SYNTHMRN-SYN000020,ORD00364,Emergency,718-7,Hemoglobin [Mass/volume] in Blood,15.4,g/dL,12.0,15.5,N,final,2026-11-10T15:09:00-03:00,2026-11-10T15:47:04-03:00
+GEN00364-1-2,pat-SYNTHMRN-SYN000020,ORD00364,Emergency,6690-2,Leukocytes [#/volume] in Blood by Automated count,8.6,10*3/uL,4.5,11.0,N,final,2026-11-10T15:09:00-03:00,2026-11-10T15:47:04-03:00
+GEN00364-1-3,pat-SYNTHMRN-SYN000020,ORD00364,Emergency,777-3,Platelets [#/volume] in Blood by Automated count,429.1,10*3/uL,150,450,N,final,2026-11-10T15:09:00-03:00,2026-11-10T15:47:04-03:00
+GEN00365-1-1,pat-SYNTHMRN-SYN000009,ORD00365,Outpatient,718-7,Hemoglobin [Mass/volume] in Blood,15.1,g/dL,12.0,15.5,N,final,2026-11-04T11:34:00-03:00,2026-11-04T12:21:48-03:00
+GEN00365-1-2,pat-SYNTHMRN-SYN000009,ORD00365,Outpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,7.5,10*3/uL,4.5,11.0,N,final,2026-11-04T11:34:00-03:00,2026-11-04T12:21:48-03:00
+GEN00365-1-3,pat-SYNTHMRN-SYN000009,ORD00365,Outpatient,777-3,Platelets [#/volume] in Blood by Automated count,349.8,10*3/uL,150,450,N,final,2026-11-04T11:34:00-03:00,2026-11-04T12:21:48-03:00
+GEN00366-1-1,pat-SYNTHMRN-SYN000079,ORD00366,Outpatient,718-7,Hemoglobin [Mass/volume] in Blood,16.1,g/dL,12.0,15.5,H,final,2026-11-29T13:24:00-03:00,2026-11-29T17:49:34-03:00
+GEN00366-1-2,pat-SYNTHMRN-SYN000079,ORD00366,Outpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,7.3,10*3/uL,4.5,11.0,N,final,2026-11-29T13:24:00-03:00,2026-11-29T17:49:34-03:00
+GEN00366-1-3,pat-SYNTHMRN-SYN000079,ORD00366,Outpatient,777-3,Platelets [#/volume] in Blood by Automated count,249.7,10*3/uL,150,450,N,final,2026-11-29T13:24:00-03:00,2026-11-29T17:49:34-03:00
+GEN00367-1-1,pat-SYNTHMRN-SYN000021,ORD00367,Emergency,718-7,Hemoglobin [Mass/volume] in Blood,15.2,g/dL,12.0,15.5,N,final,2026-11-15T08:20:00-03:00,2026-11-15T09:07:48-03:00
+GEN00367-1-2,pat-SYNTHMRN-SYN000021,ORD00367,Emergency,6690-2,Leukocytes [#/volume] in Blood by Automated count,8.1,10*3/uL,4.5,11.0,N,final,2026-11-15T08:20:00-03:00,2026-11-15T09:07:48-03:00
+GEN00367-1-3,pat-SYNTHMRN-SYN000021,ORD00367,Emergency,777-3,Platelets [#/volume] in Blood by Automated count,234.3,10*3/uL,150,450,N,final,2026-11-15T08:20:00-03:00,2026-11-15T09:07:48-03:00
+GEN00368-1-1,pat-SYNTHMRN-SYN000035,ORD00368,Emergency,2345-7,Glucose [Mass/volume] in Serum or Plasma,122.1,mg/dL,70,99,H,final,2026-10-24T08:09:00-03:00,2026-10-24T09:46:52-03:00
+GEN00369-1-1,pat-SYNTHMRN-SYN000068,ORD00369,Outpatient,718-7,Hemoglobin [Mass/volume] in Blood,11.6,g/dL,12.0,15.5,L,final,2026-10-22T19:46:00-03:00,2026-10-22T23:20:10-03:00
+GEN00369-1-2,pat-SYNTHMRN-SYN000068,ORD00369,Outpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,9.5,10*3/uL,4.5,11.0,N,final,2026-10-22T19:46:00-03:00,2026-10-22T23:20:10-03:00
+GEN00369-1-3,pat-SYNTHMRN-SYN000068,ORD00369,Outpatient,777-3,Platelets [#/volume] in Blood by Automated count,331.0,10*3/uL,150,450,N,final,2026-10-22T19:46:00-03:00,2026-10-22T23:20:10-03:00
+GEN00370-1-1,pat-SYNTHMRN-SYN000073,ORD00370,Outpatient,718-7,Hemoglobin [Mass/volume] in Blood,15.9,g/dL,12.0,15.5,H,final,2026-10-24T06:56:00-03:00,2026-10-24T14:23:26-03:00
+GEN00370-1-2,pat-SYNTHMRN-SYN000073,ORD00370,Outpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,10.0,10*3/uL,4.5,11.0,N,final,2026-10-24T06:56:00-03:00,2026-10-24T14:23:26-03:00
+GEN00370-1-3,pat-SYNTHMRN-SYN000073,ORD00370,Outpatient,777-3,Platelets [#/volume] in Blood by Automated count,216.1,10*3/uL,150,450,N,final,2026-10-24T06:56:00-03:00,2026-10-24T14:23:26-03:00
+GEN00371-1-1,pat-SYNTHMRN-SYN000001,ORD00371,Emergency,718-7,Hemoglobin [Mass/volume] in Blood,12.7,g/dL,12.0,15.5,N,final,2026-10-08T09:53:00-03:00,2026-10-08T10:45:41-03:00
+GEN00371-1-2,pat-SYNTHMRN-SYN000001,ORD00371,Emergency,6690-2,Leukocytes [#/volume] in Blood by Automated count,5.3,10*3/uL,4.5,11.0,N,final,2026-10-08T09:53:00-03:00,2026-10-08T10:45:41-03:00
+GEN00371-1-3,pat-SYNTHMRN-SYN000001,ORD00371,Emergency,777-3,Platelets [#/volume] in Blood by Automated count,303.9,10*3/uL,150,450,N,final,2026-10-08T09:53:00-03:00,2026-10-08T10:45:41-03:00
+GEN00372-1-1,pat-SYNTHMRN-SYN000005,ORD00372,Inpatient,718-7,Hemoglobin [Mass/volume] in Blood,12.2,g/dL,12.0,15.5,N,final,2026-10-10T09:03:00-03:00,2026-10-10T13:13:49-03:00
+GEN00372-1-2,pat-SYNTHMRN-SYN000005,ORD00372,Inpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,5.7,10*3/uL,4.5,11.0,N,final,2026-10-10T09:03:00-03:00,2026-10-10T13:13:49-03:00
+GEN00372-1-3,pat-SYNTHMRN-SYN000005,ORD00372,Inpatient,777-3,Platelets [#/volume] in Blood by Automated count,324.2,10*3/uL,150,450,N,final,2026-10-10T09:03:00-03:00,2026-10-10T13:13:49-03:00
+GEN00373-1-1,pat-SYNTHMRN-SYN000010,ORD00373,Outpatient,718-7,Hemoglobin [Mass/volume] in Blood,15.2,g/dL,12.0,15.5,N,final,2026-10-27T18:17:00-03:00,2026-10-27T23:48:55-03:00
+GEN00373-1-2,pat-SYNTHMRN-SYN000010,ORD00373,Outpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,8.9,10*3/uL,4.5,11.0,N,final,2026-10-27T18:17:00-03:00,2026-10-27T23:48:55-03:00
+GEN00373-1-3,pat-SYNTHMRN-SYN000010,ORD00373,Outpatient,777-3,Platelets [#/volume] in Blood by Automated count,308.5,10*3/uL,150,450,N,final,2026-10-27T18:17:00-03:00,2026-10-27T23:48:55-03:00
+GEN00374-1-1,pat-SYNTHMRN-SYN000009,ORD00374,Inpatient,2345-7,Glucose [Mass/volume] in Serum or Plasma,72.9,mg/dL,70,99,N,final,2026-11-03T06:47:00-03:00,2026-11-03T09:35:13-03:00
+GEN00375-1-1,pat-SYNTHMRN-SYN000059,ORD00375,Outpatient,718-7,Hemoglobin [Mass/volume] in Blood,15.6,g/dL,12.0,15.5,H,final,2026-10-20T11:35:00-03:00,2026-10-20T16:08:00-03:00
+GEN00375-1-2,pat-SYNTHMRN-SYN000059,ORD00375,Outpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,6.4,10*3/uL,4.5,11.0,N,final,2026-10-20T11:35:00-03:00,2026-10-20T16:08:00-03:00
+GEN00375-1-3,pat-SYNTHMRN-SYN000059,ORD00375,Outpatient,777-3,Platelets [#/volume] in Blood by Automated count,395.4,10*3/uL,150,450,N,final,2026-10-20T11:35:00-03:00,2026-10-20T16:08:00-03:00
+GEN00376-1-1,pat-SYNTHMRN-SYN000064,ORD00376,Emergency,2345-7,Glucose [Mass/volume] in Serum or Plasma,67.2,mg/dL,70,99,L,final,2026-10-30T12:17:00-03:00,2026-10-30T13:06:08-03:00
+GEN00377-1-1,pat-SYNTHMRN-SYN000020,ORD00377,Emergency,718-7,Hemoglobin [Mass/volume] in Blood,14.2,g/dL,12.0,15.5,N,final,2026-11-04T18:58:00-03:00,2026-11-04T19:33:18-03:00
+GEN00377-1-2,pat-SYNTHMRN-SYN000020,ORD00377,Emergency,6690-2,Leukocytes [#/volume] in Blood by Automated count,5.0,10*3/uL,4.5,11.0,N,final,2026-11-04T18:58:00-03:00,2026-11-04T19:33:18-03:00
+GEN00377-1-3,pat-SYNTHMRN-SYN000020,ORD00377,Emergency,777-3,Platelets [#/volume] in Blood by Automated count,415.8,10*3/uL,150,450,N,final,2026-11-04T18:58:00-03:00,2026-11-04T19:33:18-03:00
+GEN00378-1-1,pat-SYNTHMRN-SYN000001,ORD00378,Inpatient,2345-7,Glucose [Mass/volume] in Serum or Plasma,116.7,mg/dL,70,99,H,final,2026-11-26T06:09:00-03:00,2026-11-26T07:19:59-03:00
+GEN00379-1-1,pat-SYNTHMRN-SYN000031,ORD00379,Outpatient,718-7,Hemoglobin [Mass/volume] in Blood,12.6,g/dL,12.0,15.5,N,final,2026-10-20T07:46:00-03:00,2026-10-20T15:24:35-03:00
+GEN00379-1-2,pat-SYNTHMRN-SYN000031,ORD00379,Outpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,8.5,10*3/uL,4.5,11.0,N,final,2026-10-20T07:46:00-03:00,2026-10-20T15:24:35-03:00
+GEN00379-1-3,pat-SYNTHMRN-SYN000031,ORD00379,Outpatient,777-3,Platelets [#/volume] in Blood by Automated count,340.6,10*3/uL,150,450,N,final,2026-10-20T07:46:00-03:00,2026-10-20T15:24:35-03:00
+GEN00380-1-1,pat-SYNTHMRN-SYN000067,ORD00380,Inpatient,718-7,Hemoglobin [Mass/volume] in Blood,12.5,g/dL,12.0,15.5,N,final,2026-10-03T09:57:00-03:00,2026-10-03T13:36:36-03:00
+GEN00380-1-2,pat-SYNTHMRN-SYN000067,ORD00380,Inpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,7.4,10*3/uL,4.5,11.0,N,final,2026-10-03T09:57:00-03:00,2026-10-03T13:36:36-03:00
+GEN00380-1-3,pat-SYNTHMRN-SYN000067,ORD00380,Inpatient,777-3,Platelets [#/volume] in Blood by Automated count,184.5,10*3/uL,150,450,N,final,2026-10-03T09:57:00-03:00,2026-10-03T13:36:36-03:00
+GEN00381-1-1,pat-SYNTHMRN-SYN000051,ORD00381,Emergency,718-7,Hemoglobin [Mass/volume] in Blood,12.9,g/dL,12.0,15.5,N,final,2026-11-02T08:16:00-03:00,2026-11-02T08:45:40-03:00
+GEN00381-1-2,pat-SYNTHMRN-SYN000051,ORD00381,Emergency,6690-2,Leukocytes [#/volume] in Blood by Automated count,9.0,10*3/uL,4.5,11.0,N,final,2026-11-02T08:16:00-03:00,2026-11-02T08:45:40-03:00
+GEN00381-1-3,pat-SYNTHMRN-SYN000051,ORD00381,Emergency,777-3,Platelets [#/volume] in Blood by Automated count,276.9,10*3/uL,150,450,N,final,2026-11-02T08:16:00-03:00,2026-11-02T08:45:40-03:00
+GEN00382-1-1,pat-SYNTHMRN-SYN000051,ORD00382,Inpatient,2345-7,Glucose [Mass/volume] in Serum or Plasma,80.3,mg/dL,70,99,N,final,2026-10-17T11:22:00-03:00,2026-10-17T14:05:16-03:00
+GEN00383-1-1,pat-SYNTHMRN-SYN000026,ORD00383,Outpatient,718-7,Hemoglobin [Mass/volume] in Blood,12.8,g/dL,12.0,15.5,N,final,2026-10-18T09:59:00-03:00,2026-10-18T15:42:07-03:00
+GEN00383-1-2,pat-SYNTHMRN-SYN000026,ORD00383,Outpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,9.3,10*3/uL,4.5,11.0,N,final,2026-10-18T09:59:00-03:00,2026-10-18T15:42:07-03:00
+GEN00383-1-3,pat-SYNTHMRN-SYN000026,ORD00383,Outpatient,777-3,Platelets [#/volume] in Blood by Automated count,343.9,10*3/uL,150,450,N,final,2026-10-18T09:59:00-03:00,2026-10-18T15:42:07-03:00
+GEN00384-1-1,pat-SYNTHMRN-SYN000046,ORD00384,Outpatient,2345-7,Glucose [Mass/volume] in Serum or Plasma,110.9,mg/dL,70,99,H,final,2026-10-21T12:56:00-03:00,2026-10-21T17:14:58-03:00
+GEN00385-1-1,pat-SYNTHMRN-SYN000039,ORD00385,Outpatient,2345-7,Glucose [Mass/volume] in Serum or Plasma,91.1,mg/dL,70,99,N,final,2026-10-17T08:02:00-03:00,2026-10-17T13:26:56-03:00
+GEN00386-1-1,pat-SYNTHMRN-SYN000032,ORD00386,Outpatient,2345-7,Glucose [Mass/volume] in Serum or Plasma,99.5,mg/dL,70,99,H,final,2026-11-23T11:35:00-03:00,2026-11-23T15:13:50-03:00
+GEN00387-1-1,pat-SYNTHMRN-SYN000023,ORD00387,Inpatient,718-7,Hemoglobin [Mass/volume] in Blood,14.6,g/dL,12.0,15.5,N,final,2026-10-20T10:26:00-03:00,2026-10-20T11:47:59-03:00
+GEN00387-1-2,pat-SYNTHMRN-SYN000023,ORD00387,Inpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,7.4,10*3/uL,4.5,11.0,N,final,2026-10-20T10:26:00-03:00,2026-10-20T11:47:59-03:00
+GEN00387-1-3,pat-SYNTHMRN-SYN000023,ORD00387,Inpatient,777-3,Platelets [#/volume] in Blood by Automated count,229.3,10*3/uL,150,450,N,final,2026-10-20T10:26:00-03:00,2026-10-20T11:47:59-03:00
+GEN00388-1-1,pat-SYNTHMRN-SYN000018,ORD00388,Inpatient,718-7,Hemoglobin [Mass/volume] in Blood,14.7,g/dL,12.0,15.5,N,final,2026-10-30T07:44:00-03:00,2026-10-30T10:51:46-03:00
+GEN00388-1-2,pat-SYNTHMRN-SYN000018,ORD00388,Inpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,7.7,10*3/uL,4.5,11.0,N,final,2026-10-30T07:44:00-03:00,2026-10-30T10:51:46-03:00
+GEN00388-1-3,pat-SYNTHMRN-SYN000018,ORD00388,Inpatient,777-3,Platelets [#/volume] in Blood by Automated count,342.4,10*3/uL,150,450,N,final,2026-10-30T07:44:00-03:00,2026-10-30T10:51:46-03:00
+GEN00389-1-1,pat-SYNTHMRN-SYN000011,ORD00389,Emergency,718-7,Hemoglobin [Mass/volume] in Blood,16.5,g/dL,12.0,15.5,H,final,2026-10-26T12:21:00-03:00,2026-10-26T13:04:24-03:00
+GEN00389-1-2,pat-SYNTHMRN-SYN000011,ORD00389,Emergency,6690-2,Leukocytes [#/volume] in Blood by Automated count,8.2,10*3/uL,4.5,11.0,N,final,2026-10-26T12:21:00-03:00,2026-10-26T13:04:24-03:00
+GEN00389-1-3,pat-SYNTHMRN-SYN000011,ORD00389,Emergency,777-3,Platelets [#/volume] in Blood by Automated count,294.0,10*3/uL,150,450,N,final,2026-10-26T12:21:00-03:00,2026-10-26T13:04:24-03:00
+GEN00390-1-1,pat-SYNTHMRN-SYN000017,ORD00390,Outpatient,718-7,Hemoglobin [Mass/volume] in Blood,11.2,g/dL,12.0,15.5,L,final,2026-11-27T17:01:00-03:00,2026-11-27T22:28:41-03:00
+GEN00390-1-2,pat-SYNTHMRN-SYN000017,ORD00390,Outpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,11.2,10*3/uL,4.5,11.0,H,final,2026-11-27T17:01:00-03:00,2026-11-27T22:28:41-03:00
+GEN00390-1-3,pat-SYNTHMRN-SYN000017,ORD00390,Outpatient,777-3,Platelets [#/volume] in Blood by Automated count,423.0,10*3/uL,150,450,N,final,2026-11-27T17:01:00-03:00,2026-11-27T22:28:41-03:00
+GEN00391-1-1,pat-SYNTHMRN-SYN000056,ORD00391,Inpatient,2345-7,Glucose [Mass/volume] in Serum or Plasma,98.7,mg/dL,70,99,N,final,2026-10-04T08:52:00-03:00,2026-10-04T11:28:38-03:00
+GEN00392-1-1,pat-SYNTHMRN-SYN000028,ORD00392,Outpatient,2345-7,Glucose [Mass/volume] in Serum or Plasma,115.3,mg/dL,70,99,H,final,2026-11-13T13:16:00-03:00,2026-11-13T17:01:43-03:00
+GEN00393-1-1,pat-SYNTHMRN-SYN000079,ORD00393,Emergency,718-7,Hemoglobin [Mass/volume] in Blood,15.2,g/dL,12.0,15.5,N,final,2026-10-10T06:35:00-03:00,2026-10-10T07:31:38-03:00
+GEN00393-1-2,pat-SYNTHMRN-SYN000079,ORD00393,Emergency,6690-2,Leukocytes [#/volume] in Blood by Automated count,6.7,10*3/uL,4.5,11.0,N,final,2026-10-10T06:35:00-03:00,2026-10-10T07:31:38-03:00
+GEN00393-1-3,pat-SYNTHMRN-SYN000079,ORD00393,Emergency,777-3,Platelets [#/volume] in Blood by Automated count,281.1,10*3/uL,150,450,N,final,2026-10-10T06:35:00-03:00,2026-10-10T07:31:38-03:00
+GEN00394-1-1,pat-SYNTHMRN-SYN000026,ORD00394,Outpatient,718-7,Hemoglobin [Mass/volume] in Blood,12.4,g/dL,12.0,15.5,N,final,2026-10-18T12:32:00-03:00,2026-10-18T18:34:00-03:00
+GEN00394-1-2,pat-SYNTHMRN-SYN000026,ORD00394,Outpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,10.2,10*3/uL,4.5,11.0,N,final,2026-10-18T12:32:00-03:00,2026-10-18T18:34:00-03:00
+GEN00394-1-3,pat-SYNTHMRN-SYN000026,ORD00394,Outpatient,777-3,Platelets [#/volume] in Blood by Automated count,286.3,10*3/uL,150,450,N,final,2026-10-18T12:32:00-03:00,2026-10-18T18:34:00-03:00
+GEN00395-1-1,pat-SYNTHMRN-SYN000046,ORD00395,Emergency,718-7,Hemoglobin [Mass/volume] in Blood,12.2,g/dL,12.0,15.5,N,final,2026-10-02T12:31:00-03:00,2026-10-02T13:18:50-03:00
+GEN00395-1-2,pat-SYNTHMRN-SYN000046,ORD00395,Emergency,6690-2,Leukocytes [#/volume] in Blood by Automated count,5.6,10*3/uL,4.5,11.0,N,final,2026-10-02T12:31:00-03:00,2026-10-02T13:18:50-03:00
+GEN00395-1-3,pat-SYNTHMRN-SYN000046,ORD00395,Emergency,777-3,Platelets [#/volume] in Blood by Automated count,261.7,10*3/uL,150,450,N,final,2026-10-02T12:31:00-03:00,2026-10-02T13:18:50-03:00
+GEN00396-1-1,pat-SYNTHMRN-SYN000077,ORD00396,Outpatient,718-7,Hemoglobin [Mass/volume] in Blood,11.9,g/dL,12.0,15.5,L,final,2026-10-18T09:04:00-03:00,2026-10-18T17:21:56-03:00
+GEN00396-1-2,pat-SYNTHMRN-SYN000077,ORD00396,Outpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,13.7,10*3/uL,4.5,11.0,H,final,2026-10-18T09:04:00-03:00,2026-10-18T17:21:56-03:00
+GEN00396-1-3,pat-SYNTHMRN-SYN000077,ORD00396,Outpatient,777-3,Platelets [#/volume] in Blood by Automated count,378.9,10*3/uL,150,450,N,final,2026-10-18T09:04:00-03:00,2026-10-18T17:21:56-03:00
+GEN00397-1-1,pat-SYNTHMRN-SYN000030,ORD00397,Emergency,2345-7,Glucose [Mass/volume] in Serum or Plasma,111.5,mg/dL,70,99,H,final,2026-11-03T12:06:00-03:00,2026-11-03T13:09:37-03:00
+GEN00398-1-1,pat-SYNTHMRN-SYN000008,ORD00398,Inpatient,2345-7,Glucose [Mass/volume] in Serum or Plasma,88.4,mg/dL,70,99,N,final,2026-10-18T15:06:00-03:00,2026-10-18T19:06:53-03:00
+GEN00399-1-1,pat-SYNTHMRN-SYN000023,ORD00399,Outpatient,718-7,Hemoglobin [Mass/volume] in Blood,12.0,g/dL,12.0,15.5,N,final,2026-11-21T12:37:00-03:00,2026-11-21T15:14:56-03:00
+GEN00399-1-2,pat-SYNTHMRN-SYN000023,ORD00399,Outpatient,6690-2,Leukocytes [#/volume] in Blood by Automated count,5.8,10*3/uL,4.5,11.0,N,final,2026-11-21T12:37:00-03:00,2026-11-21T15:14:56-03:00
+GEN00399-1-3,pat-SYNTHMRN-SYN000023,ORD00399,Outpatient,777-3,Platelets [#/volume] in Blood by Automated count,122.3,10*3/uL,150,450,L,final,2026-11-21T12:37:00-03:00,2026-11-21T15:14:56-03:00
+GEN00400-1-1,pat-SYNTHMRN-SYN000073,ORD00400,Emergency,718-7,Hemoglobin [Mass/volume] in Blood,13.2,g/dL,12.0,15.5,N,final,2026-10-02T18:00:00-03:00,2026-10-02T18:35:37-03:00
+GEN00400-1-2,pat-SYNTHMRN-SYN000073,ORD00400,Emergency,6690-2,Leukocytes [#/volume] in Blood by Automated count,11.9,10*3/uL,4.5,11.0,H,final,2026-10-02T18:00:00-03:00,2026-10-02T18:35:37-03:00
+GEN00400-1-3,pat-SYNTHMRN-SYN000073,ORD00400,Emergency,777-3,Platelets [#/volume] in Blood by Automated count,277.6,10*3/uL,150,450,N,final,2026-10-02T18:00:00-03:00,2026-10-02T18:35:37-03:00

@@ -1,0 +1,99 @@
+{
+  "features": [
+    "care_unit",
+    "panel",
+    "hour",
+    "weekend"
+  ],
+  "miss_rate": 0.45,
+  "models": {
+    "logistic_regression": {
+      "brier": 0.196576,
+      "log_loss": 0.576412,
+      "mean_abs_shap": {
+        "care_unit": 0.944282,
+        "hour": 0.09244,
+        "panel": 0.034045,
+        "weekend": 0.627601
+      },
+      "reliability": [
+        {
+          "mean_predicted": 0.155274,
+          "n": 80,
+          "observed_rate": 0.1625
+        },
+        {
+          "mean_predicted": 0.285202,
+          "n": 80,
+          "observed_rate": 0.2875
+        },
+        {
+          "mean_predicted": 0.485325,
+          "n": 80,
+          "observed_rate": 0.525
+        },
+        {
+          "mean_predicted": 0.525696,
+          "n": 80,
+          "observed_rate": 0.55
+        },
+        {
+          "mean_predicted": 0.788563,
+          "n": 80,
+          "observed_rate": 0.725
+        }
+      ],
+      "roc_auc": 0.739495
+    },
+    "xgboost": {
+      "brier": 0.221268,
+      "log_loss": 0.63839,
+      "mean_abs_shap": {
+        "care_unit": 0.965415,
+        "hour": 0.237828,
+        "panel": 0.078853,
+        "weekend": 0.732634
+      },
+      "reliability": [
+        {
+          "mean_predicted": 0.069467,
+          "n": 80,
+          "observed_rate": 0.1625
+        },
+        {
+          "mean_predicted": 0.265542,
+          "n": 80,
+          "observed_rate": 0.3
+        },
+        {
+          "mean_predicted": 0.481524,
+          "n": 80,
+          "observed_rate": 0.6125
+        },
+        {
+          "mean_predicted": 0.608374,
+          "n": 80,
+          "observed_rate": 0.525
+        },
+        {
+          "mean_predicted": 0.803928,
+          "n": 80,
+          "observed_rate": 0.65
+        }
+      ],
+      "roc_auc": 0.704028
+    }
+  },
+  "n_orders": 400,
+  "n_patients": 80,
+  "seed": 42,
+  "served_model": "logistic_regression",
+  "split": "StratifiedGroupKFold(n_splits=5, shuffle=True, random_state=42), groups=patient_id",
+  "versions": {
+    "pandas": "2.3.3",
+    "python": "3.13.7",
+    "scikit-learn": "1.8.0",
+    "shap": "0.52.0",
+    "xgboost": "3.4.1"
+  }
+}

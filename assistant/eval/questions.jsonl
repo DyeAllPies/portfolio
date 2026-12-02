@@ -1,0 +1,12 @@
+{"id": "q01", "question": "What was the patient's hemoglobin result?", "must_contain": ["10.9", "g/dL"], "expected_sources": ["Observation/MSG00001-1-1"]}
+{"id": "q02", "question": "Is the hemoglobin above, below or within the reference range?", "must_contain": ["12.0", "low|below"], "expected_sources": ["Observation/MSG00001-1-1"]}
+{"id": "q03", "question": "What was the platelet count and how was it flagged?", "must_contain": ["452", "high|H"], "expected_sources": ["Observation/MSG00001-1-3"]}
+{"id": "q04", "question": "What is the white blood cell count?", "must_contain": ["7.2"], "expected_sources": ["Observation/MSG00001-1-2"]}
+{"id": "q05", "question": "What was the glucose value and its reference range?", "must_contain": ["98", "70-99|70 to 99"], "expected_sources": ["Observation/MSG00001-2-1"]}
+{"id": "q06", "question": "Which results are outside their reference range?", "must_contain": ["hemoglobin", "platelet"], "expected_sources": ["Observation/MSG00001-1-1", "Observation/MSG00001-1-3"]}
+{"id": "q07", "question": "What does a raised platelet count mean in general?", "must_contain": ["thrombocytosis|reactive"], "expected_sources": ["lab-reference.md#platelets"]}
+{"id": "q08", "question": "What does hemoglobin measure?", "must_contain": ["oxygen"], "expected_sources": ["lab-reference.md#hemoglobin"]}
+{"id": "q09", "question": "What does the result status final mean?", "must_contain": ["verified|released"], "expected_sources": ["lab-reference.md#result-flags-and-status"]}
+{"id": "q10", "question": "In what unit is the leukocyte count reported?", "must_contain": ["10\\*3/uL|thousands per microliter"], "expected_sources": ["Observation/MSG00001-1-2", "lab-reference.md#leukocytes-white-blood-cell-count"], "any_source": true}
+{"id": "q11", "question": "What was the patient's cholesterol result?", "expect_refusal": true}
+{"id": "q12", "question": "What was the patient's potassium level?", "expect_refusal": true}

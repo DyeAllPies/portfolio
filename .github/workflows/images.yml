@@ -1,0 +1,68 @@
+name: images
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+jobs:
+  push:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: gateway
+            context: ./gateway
+          - name: admin-panel
+            context: .
+            file: ./admin-panel/Dockerfile
+          - name: web
+            context: ./web
+          - name: portal-api
+            context: ./portal/server
+          - name: portal-web
+            context: ./portal/web
+          - name: mcp
+            context: ./mcp
+          - name: ml
+            context: ./ml/turnaround
+          - name: imaging
+            context: ./imaging
+          - name: edge-agent
+            context: ./edge-agent
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: image path and tags
+        id: meta
+        env:
+          IMAGE_NAME: lab-${{ matrix.name }}
+        run: |
+          owner="${GITHUB_REPOSITORY_OWNER,,}"
+          short="sha-${GITHUB_SHA::7}"
+          if [ "$GITHUB_REF_TYPE" = "tag" ]; then tag="$GITHUB_REF_NAME"; else tag="$short"; fi
+          echo "owner=$owner" >> "$GITHUB_OUTPUT"
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          {
+            echo "tags<<EOF"
+            echo "ghcr.io/$owner/$IMAGE_NAME:$tag"
+            if [ "$tag" != "$short" ]; then echo "ghcr.io/$owner/$IMAGE_NAME:$short"; fi
+            echo "EOF"
+          } >> "$GITHUB_OUTPUT"
+      - uses: docker/build-push-action@v6
+        with:
+          context: ${{ matrix.context }}
+          file: ${{ matrix.file || format('{0}/Dockerfile', matrix.context) }}
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          cache-from: type=gha,scope=${{ matrix.name }}
+          cache-to: type=gha,mode=max,scope=${{ matrix.name }}

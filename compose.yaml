@@ -1,0 +1,137 @@
+# Local demo: the gateway, the clinic panel and an HL7 engine in front of the gateway.
+# Synthetic data only; the engine uses its default demo credentials.
+#   docker compose up --build    then open http://localhost:8000
+#   node engine/mllp-client.mjs engine/samples/oru_nonucum_units.hl7    (MLLP on port 6661)
+#   (the MCP server is at http://localhost:8090/mcp)
+#   (pgvector for the assistant: postgresql+psycopg://labassist:labassist@localhost:5433/labassist; local demo credentials)
+#   (the turnaround model is at http://localhost:8100/docs)
+#   (the Vue results view is at http://localhost:8081, its pages query the gateway's /graphql)
+#   (the patient portal is at http://localhost:8083; synthetic users alpha, beta, drsilva, admin, enrolment code synthetic-demo-code)
+#   (Orthanc PACS: http://localhost:8042; imaging-seed stores 3 synthetic studies and posts their orders, then exits)
+#   (the edge agent starts with: docker compose up --build edge-agent; files dropped in its /drop volume are forwarded to the gateway)
+#   (the dev CA lives in volume edge-certs: a throwaway CA, local demo only)
+services:
+  gateway:
+    build: ./gateway
+    ports: ["${GATEWAY_PORT:-8080}:8080"]
+    environment:
+      Imaging__DicomWebUrl: http://orthanc:8042/dicom-web
+      Imaging__PublicDicomWebUrl: http://localhost:8042/dicom-web
+      Ingest__Grpc__Port: "5001"
+      Ingest__Grpc__ServerCert: /certs/gateway.crt
+      Ingest__Grpc__ServerKey: /certs/gateway.key
+      Ingest__Grpc__ClientCa: /certs/ca.crt
+    volumes: ["edge-certs:/certs:ro"]
+    depends_on:
+      edge-pki:
+        condition: service_completed_successfully
+  admin-panel:
+    build:
+      context: .
+      dockerfile: admin-panel/Dockerfile
+    environment:
+      GATEWAY_URL: http://gateway:8080
+      TURNAROUND_URL: http://ml:8100
+    ports: ["8000:8000"]
+    depends_on: [gateway, ml]
+  web:
+    build: ./web
+    ports: ["8081:8080"]
+    depends_on: [gateway]
+  portal-api:
+    build: ./portal/server
+    environment:
+      GATEWAY_URL: http://gateway:8080
+      RP_ID: localhost
+      RP_ORIGIN: http://localhost:8083
+      # Demo and e2e only: enables the reset endpoint.
+      PORTAL_TEST_RESET: "1"
+    depends_on: [gateway]
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:3000/api/health >/dev/null || exit 1"]
+      interval: 5s
+      retries: 12
+  portal-web:
+    build: ./portal/web
+    ports: ["8083:8080"]
+    depends_on:
+      portal-api:
+        condition: service_healthy
+  # Open Integration Engine (MPL 2.0 fork of Mirth Connect 4.5.2), default Derby database.
+  engine:
+    image: openintegrationengine/engine:4.5.2-tp.1-alpine
+    ports: ["6661:6661", "8443:8443"]
+    depends_on: [gateway]
+  # Imports and deploys the "Lab ORU feed" channel through the engine's REST API, then exits.
+  engine-init:
+    image: curlimages/curl
+    entrypoint: ["sh", "/engine/deploy-channel.sh"]
+    volumes: ["./engine:/engine:ro"]
+    depends_on: [engine]
+    restart: "no"
+  mcp:
+    build: ./mcp
+    environment:
+      GATEWAY_URL: http://gateway:8080
+    ports: ["8090:8090"]
+    depends_on: [gateway]
+  # Writes a throwaway dev CA and the gateway and agent certificates once, then exits.
+  edge-pki:
+    build: ./edge-agent
+    image: lab-edge-agent
+    entrypoint: ["sh", "-c"]
+    command: ["test -f /certs/agent.key || edge-agent devcerts -out /certs"]
+    volumes: ["edge-certs:/certs"]
+    restart: "no"
+  # Forwards HL7 files dropped in /drop to the gateway over gRPC with mutual TLS.
+  edge-agent:
+    build: ./edge-agent
+    image: lab-edge-agent
+    command: ["run"]
+    restart: unless-stopped
+    environment:
+      EDGE_AGENT_ID: compose-agent
+      EDGE_AGENT_SPOOL: /spool
+      EDGE_AGENT_WATCH: /drop
+      EDGE_AGENT_GATEWAY: gateway:5001
+      EDGE_AGENT_CA: /certs/ca.crt
+      EDGE_AGENT_CERT: /certs/agent.crt
+      EDGE_AGENT_KEY: /certs/agent.key
+    volumes:
+      - edge-certs:/certs:ro
+      - edge-drop:/drop
+      - edge-spool:/spool
+    depends_on:
+      edge-pki:
+        condition: service_completed_successfully
+      gateway:
+        condition: service_started
+  pgvector:
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_USER: labassist
+      POSTGRES_PASSWORD: labassist
+      POSTGRES_DB: labassist
+    ports: ["5433:5432"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U labassist -d labassist"]
+      interval: 5s
+      retries: 12
+  ml:
+    build: ./ml/turnaround
+    ports: ["8100:8100"]
+  # Orthanc PACS, synthetic data only.
+  orthanc:
+    image: jodogne/orthanc-plugins:1.12.4
+    ports: ["8042:8042"]
+    volumes: ["./imaging/orthanc.json:/etc/orthanc/orthanc.json:ro"]
+  # Stores 3 synthetic studies in Orthanc and posts their orders to the gateway, then exits.
+  imaging-seed:
+    build: ./imaging
+    command: ["seed", "--orthanc", "http://orthanc:8042", "--gateway", "http://gateway:8080", "--wait", "120"]
+    depends_on: [orthanc, gateway]
+    restart: "no"
+volumes:
+  edge-certs:
+  edge-drop:
+  edge-spool:

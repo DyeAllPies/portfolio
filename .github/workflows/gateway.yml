@@ -1,0 +1,21 @@
+name: gateway
+
+on:
+  push:
+    paths: ["gateway/**", ".github/workflows/gateway.yml"]
+  pull_request:
+    paths: ["gateway/**"]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: gateway
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "8.0.x"
+      - run: dotnet test -c Release --nologo --logger "trx;LogFileName=results.trx"
+      - run: docker build -t lab-gateway .

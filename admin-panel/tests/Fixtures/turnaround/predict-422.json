@@ -1,0 +1,16 @@
+{
+  "detail": [
+    {
+      "type": "literal_error",
+      "loc": [
+        "body",
+        "care_unit"
+      ],
+      "msg": "Input should be 'Emergency', 'Inpatient' or 'Outpatient'",
+      "input": "Bad",
+      "ctx": {
+        "expected": "'Emergency', 'Inpatient' or 'Outpatient'"
+      }
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+syntax = "proto3";
+package labgateway.ingest.v1;
+option csharp_namespace = "LabGateway.Ingest";
+option go_package = "github.com/DyeAllPies/portfolio/edge-agent/internal/ingestpb;ingestpb";
+
+// Lab-instrument edge agents submit one HL7 v2 message per call.
+service Ingest {
+  rpc Submit (SubmitRequest) returns (SubmitReply);
+}
+message SubmitRequest {
+  string agent_id = 1;  // who sends it (the agent's configured name)
+  string source = 2;    // the agent's spool file name, for the logs
+  bytes hl7 = 3;        // the message exactly as the instrument wrote it (ER7, UTF-8)
+}
+message SubmitReply {
+  string code = 1;        // HL7 acknowledgement code: AA accepted, AE invalid, AR unparseable
+  string control_id = 2;  // MSH-10 of the message, "" when unparseable
+  string ack = 3;         // the full HL7 ACK text AckBuilder builds
+}

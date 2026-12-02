@@ -1,0 +1,159 @@
+table results
+	lineageTag: 37c6b3bb-c197-43e8-a03d-d2177046e8bd
+
+	measure Results = COUNTROWS ( results )
+		formatString: 0
+		lineageTag: 766bdd85-8372-47df-b82e-f2fbae30f80a
+
+	measure Orders = DISTINCTCOUNT ( results[order_id] )
+		formatString: 0
+		lineageTag: b70e0a3b-1896-40e6-9f88-2738f1abc1a3
+
+	measure Patients = DISTINCTCOUNT ( results[patient_id] )
+		formatString: 0
+		lineageTag: 37589f8b-ec25-4ba1-8af9-90eff18b3d55
+
+	measure 'Abnormal Results' = CALCULATE ( [Results], results[Is Abnormal] = TRUE () )
+		formatString: 0
+		lineageTag: 1b77f316-0278-431a-b508-46793cbaa292
+
+	measure 'Abnormal Rate' = DIVIDE ( [Abnormal Results], [Results] )
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 0c95f452-1d79-443c-9f14-8deff2c70f98
+
+	measure 'Median TAT (min)' = MEDIANX ( VALUES ( results[order_id] ), CALCULATE ( MAX ( results[TAT Minutes] ) ) )
+		formatString: 0.0
+		lineageTag: 5cff0154-030a-498c-8f10-6f3d6f6c1fc2
+
+	measure 'P90 TAT (min)' = PERCENTILEX.INC ( VALUES ( results[order_id] ), CALCULATE ( MAX ( results[TAT Minutes] ) ), 0.9 )
+		formatString: 0.0
+		lineageTag: 1c916ec2-60f5-4298-83e6-ce28e88aa623
+
+	measure 'Orders Within Target' = COUNTROWS ( FILTER ( VALUES ( results[order_id] ), CALCULATE ( MAX ( results[TAT Minutes] ) ) <= CALCULATE ( MAX ( results[TAT Target Minutes] ) ) ) )
+		formatString: 0
+		lineageTag: 0528ddac-3e71-4a15-baaf-8523d9d47357
+
+	measure 'Within Target %' = DIVIDE ( [Orders Within Target], [Orders] )
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 6728ed3b-32a8-420d-be3c-07ab5e60dfec
+
+	column observation_id
+		dataType: string
+		lineageTag: 7ce70fd4-b4d3-4591-b411-57f0a1e3b45d
+		summarizeBy: none
+		sourceColumn: observation_id
+
+	column patient_id
+		dataType: string
+		lineageTag: a9a1403a-2c21-44eb-a7c7-fde34cafc674
+		summarizeBy: none
+		sourceColumn: patient_id
+
+	column order_id
+		dataType: string
+		lineageTag: 2226182c-a6bd-44d6-9b11-bdf291406f46
+		summarizeBy: none
+		sourceColumn: order_id
+
+	column care_unit
+		dataType: string
+		lineageTag: ae56898a-7dbc-44a4-83cf-dbbd15bc1e5b
+		summarizeBy: none
+		sourceColumn: care_unit
+
+	column loinc
+		dataType: string
+		lineageTag: f25f1ad2-5625-4686-b38e-a76c1ecbf788
+		summarizeBy: none
+		sourceColumn: loinc
+
+	column test
+		dataType: string
+		lineageTag: 8415d6f3-150c-467b-9edd-85108914ca7e
+		summarizeBy: none
+		sourceColumn: test
+
+	column unit
+		dataType: string
+		lineageTag: 89751494-ea89-46e1-8fe3-507791dd07b2
+		summarizeBy: none
+		sourceColumn: unit
+
+	column flag
+		dataType: string
+		lineageTag: 1c56658e-e9f5-4af3-9d90-528a550052dd
+		summarizeBy: none
+		sourceColumn: flag
+
+	column status
+		dataType: string
+		lineageTag: e9183cb8-c9cc-412f-ba6a-ffd5bce0913c
+		summarizeBy: none
+		sourceColumn: status
+
+	column value
+		dataType: double
+		lineageTag: 69e3e70b-d87f-41ce-9985-fbeca230a633
+		summarizeBy: none
+		sourceColumn: value
+
+	column ref_low
+		dataType: double
+		lineageTag: a58c34a0-e345-4794-ad37-4a44a62c676a
+		summarizeBy: none
+		sourceColumn: ref_low
+
+	column ref_high
+		dataType: double
+		lineageTag: 72c02c18-3f05-41ad-937e-d3d0bb50905b
+		summarizeBy: none
+		sourceColumn: ref_high
+
+	column collected_at
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 0e9ea12a-3db4-43be-939d-6825aea2089f
+		summarizeBy: none
+		sourceColumn: collected_at
+
+	column resulted_at
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 68e653cb-36b3-4cd1-9d3b-c79e26583859
+		summarizeBy: none
+		sourceColumn: resulted_at
+
+	column 'TAT Minutes' = DATEDIFF ( results[collected_at], results[resulted_at], MINUTE )
+		dataType: int64
+		formatString: 0
+		lineageTag: 7fc73979-21d3-4cb2-96f1-f3f60bd8bc83
+		summarizeBy: none
+
+	column 'Is Abnormal' = results[flag] <> "N"
+		dataType: boolean
+		lineageTag: b8fb30e0-95bf-413f-99d0-6a23b2620f19
+		summarizeBy: none
+
+	column 'TAT Target Minutes' = SWITCH ( results[care_unit], "Emergency", 60, "Inpatient", 180, 240 )
+		dataType: int64
+		formatString: 0
+		lineageTag: f6891af9-702d-4d9e-8479-734ac0194540
+		summarizeBy: none
+
+	column 'Collected Date' = DATE ( YEAR ( results[collected_at] ), MONTH ( results[collected_at] ), DAY ( results[collected_at] ) )
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: f3b6182f-9576-4ae5-87cc-924851d2ef76
+		summarizeBy: none
+
+	partition results = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document(File.Contents(DataFolder & "\results.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+					Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+					Typed = Table.TransformColumnTypes(Promoted, {{"value", type number}, {"ref_low", type number}, {"ref_high", type number}, {"collected_at", type datetimezone}, {"resulted_at", type datetimezone}}, "en-US"),
+					Utc = Table.TransformColumns(Typed, {{"collected_at", each DateTimeZone.RemoveZone(DateTimeZone.ToUtc(_)), type datetime}, {"resulted_at", each DateTimeZone.RemoveZone(DateTimeZone.ToUtc(_)), type datetime}})
+				in
+					Utc
+

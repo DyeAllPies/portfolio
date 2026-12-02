@@ -1,0 +1,33 @@
+{
+  "resourceType": "Bundle",
+  "type": "searchset",
+  "total": 1,
+  "entry": [
+    {
+      "fullUrl": "https://lab-gateway.example.org/fhir/Patient/pat-SYNTHMRN-SYN000123",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "pat-SYNTHMRN-SYN000123",
+        "identifier": [
+          {
+            "system": "urn:id:SYNTHMRN",
+            "value": "SYN000123"
+          }
+        ],
+        "name": [
+          {
+            "family": "TESTPATIENT",
+            "given": [
+              "ALPHA"
+            ]
+          }
+        ],
+        "gender": "female",
+        "birthDate": "1985-04-12"
+      },
+      "search": {
+        "mode": "match"
+      }
+    }
+  ]
+}

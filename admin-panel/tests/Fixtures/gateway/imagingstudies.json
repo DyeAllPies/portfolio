@@ -1,0 +1,82 @@
+{
+  "resourceType": "Bundle",
+  "type": "searchset",
+  "total": 1,
+  "entry": [
+    {
+      "fullUrl": "https://lab-gateway.example.org/fhir/ImagingStudy/img-2.25.1",
+      "resource": {
+        "resourceType": "ImagingStudy",
+        "id": "img-2.25.1",
+        "identifier": [
+          {
+            "use": "official",
+            "system": "urn:dicom:uid",
+            "value": "urn:oid:2.25.1"
+          },
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+                  "code": "ACSN"
+                }
+              ]
+            },
+            "system": "urn:hl7v2:obr-3",
+            "value": "ACC7001"
+          }
+        ],
+        "status": "available",
+        "modality": [
+          {
+            "system": "http://dicom.nema.org/resources/ontology/DCM",
+            "code": "CR"
+          }
+        ],
+        "subject": {
+          "reference": "Patient/pat-SYNTHMRN-SYN000123"
+        },
+        "started": "2026-11-30T09:00:00Z",
+        "basedOn": [
+          {
+            "reference": "ServiceRequest/sr-ACC7001"
+          }
+        ],
+        "endpoint": [
+          {
+            "reference": "Endpoint/orthanc-dicomweb"
+          }
+        ],
+        "numberOfSeries": 2,
+        "numberOfInstances": 2,
+        "description": "XR Chest 2 Views",
+        "series": [
+          {
+            "uid": "2.25.1.1",
+            "number": 1,
+            "modality": {
+              "system": "http://dicom.nema.org/resources/ontology/DCM",
+              "code": "CR"
+            },
+            "description": "PA",
+            "numberOfInstances": 1
+          },
+          {
+            "uid": "2.25.1.2",
+            "number": 2,
+            "modality": {
+              "system": "http://dicom.nema.org/resources/ontology/DCM",
+              "code": "CR"
+            },
+            "description": "LAT",
+            "numberOfInstances": 1
+          }
+        ]
+      },
+      "search": {
+        "mode": "match"
+      }
+    }
+  ]
+}

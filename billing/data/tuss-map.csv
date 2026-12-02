@@ -1,0 +1,7 @@
+# tuss-table-version: 202611
+# source: https://www.ans.gov.br/arquivos/extras/tiss/Padrao_TISS_Representacao_de_Conceitos_em_Saude_202611.zip
+loinc,tuss_code,tuss_description
+718-7,40304361,"Hemograma com contagem de plaquetas ou frações (eritrograma, leucograma, plaquetas)"
+6690-2,40304361,"Hemograma com contagem de plaquetas ou frações (eritrograma, leucograma, plaquetas)"
+777-3,40304361,"Hemograma com contagem de plaquetas ou frações (eritrograma, leucograma, plaquetas)"
+2345-7,40302040,Glicose - pesquisa e/ou dosagem

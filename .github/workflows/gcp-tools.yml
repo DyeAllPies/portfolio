@@ -1,0 +1,28 @@
+name: gcp-tools
+
+on:
+  push:
+    paths:
+      - "tools/gcp-resources.sh"
+      - "tools/gcp-resources.test.sh"
+      - "tools/gcp-e2e-vm.sh"
+      - ".github/workflows/gcp-tools.yml"
+  pull_request:
+    paths:
+      - "tools/gcp-resources.sh"
+      - "tools/gcp-resources.test.sh"
+      - "tools/gcp-e2e-vm.sh"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Stubbed-gcloud test
+        run: bash tools/gcp-resources.test.sh
+      - name: Syntax check
+        run: bash -n tools/gcp-resources.sh && bash -n tools/gcp-e2e-vm.sh && bash -n tools/gcp-resources.test.sh

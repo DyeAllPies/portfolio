@@ -1,0 +1,16 @@
+*
+!admin-panel
+!rust-hl7
+admin-panel/vendor/
+admin-panel/node_modules/
+admin-panel/.env
+admin-panel/storage/logs/*
+admin-panel/storage/framework/cache/*
+admin-panel/storage/framework/sessions/*
+admin-panel/storage/framework/views/*
+admin-panel/database/database.sqlite
+admin-panel/tests/
+admin-panel/e2e/
+admin-panel/public/wasm/
+rust-hl7/target/
+rust-hl7/pkg/

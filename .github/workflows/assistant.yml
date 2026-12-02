@@ -1,0 +1,36 @@
+name: assistant
+
+on:
+  push:
+    paths: ["assistant/**", "mcp/**", ".github/workflows/assistant.yml"]
+  pull_request:
+    paths: ["assistant/**", "mcp/**"]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      pgvector:
+        image: pgvector/pgvector:pg17
+        env:
+          POSTGRES_USER: labassist
+          POSTGRES_PASSWORD: labassist
+          POSTGRES_DB: labassist
+        ports: ["5433:5432"]
+        options: >-
+          --health-cmd "pg_isready -U labassist -d labassist"
+          --health-interval 5s
+          --health-retries 12
+    defaults:
+      run:
+        working-directory: assistant
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install -r requirements.txt
+      # Model-free tests (fake chat model and embeddings); the scored eval needs Ollama and runs locally.
+      - run: python -m pytest -q
+        env:
+          LABASSIST_PG_DSN: postgresql+psycopg://labassist:labassist@localhost:5433/labassist

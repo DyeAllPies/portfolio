@@ -1,0 +1,28 @@
+{
+  "risk": 0.5624907892057701,
+  "target_min": 240,
+  "model": "logistic_regression",
+  "explanation": [
+    {
+      "feature": "care_unit",
+      "value": "Outpatient",
+      "contribution": 0.7796082801229474
+    },
+    {
+      "feature": "weekend",
+      "value": 0,
+      "contribution": -0.4648898479438936
+    },
+    {
+      "feature": "hour",
+      "value": 7,
+      "contribution": 0.15706477247522496
+    },
+    {
+      "feature": "panel",
+      "value": "CBC",
+      "contribution": 0.024492486470469612
+    }
+  ],
+  "note": "Estimate from synthetic data; not a clinical or operational decision."
+}

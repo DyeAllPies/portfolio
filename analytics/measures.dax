@@ -1,0 +1,54 @@
+// DAX for the lab results report (Power BI Desktop). Table: results, loaded from
+// analytics/results.csv. In Power Query, collected_at and resulted_at are typed
+// as datetimezone and converted to UTC with DateTimeZone.ToUtc, so the
+// turnaround is right across offsets.
+
+// ---- Calculated columns (table: results) ----
+
+TAT Minutes =
+    DATEDIFF ( results[collected_at], results[resulted_at], MINUTE )
+
+Is Abnormal =
+    results[flag] <> "N"
+
+TAT Target Minutes =
+    SWITCH ( results[care_unit], "Emergency", 60, "Inpatient", 180, 240 )
+
+Collected Date =
+    DATEVALUE ( results[collected_at] )
+
+// ---- Measures ----
+
+Results =
+    COUNTROWS ( results )
+
+Orders =
+    DISTINCTCOUNT ( results[order_id] )
+
+Patients =
+    DISTINCTCOUNT ( results[patient_id] )
+
+Abnormal Results =
+    CALCULATE ( [Results], results[Is Abnormal] = TRUE () )
+
+Abnormal Rate =
+    DIVIDE ( [Abnormal Results], [Results] )
+
+// Turnaround is a property of the order, not of each result row: reduce to one
+// value per order first, then aggregate.
+Median TAT (min) =
+    MEDIANX ( VALUES ( results[order_id] ), CALCULATE ( MAX ( results[TAT Minutes] ) ) )
+
+P90 TAT (min) =
+    PERCENTILEX.INC ( VALUES ( results[order_id] ), CALCULATE ( MAX ( results[TAT Minutes] ) ), 0.9 )
+
+Orders Within Target =
+    COUNTROWS (
+        FILTER (
+            VALUES ( results[order_id] ),
+            CALCULATE ( MAX ( results[TAT Minutes] ) ) <= CALCULATE ( MAX ( results[TAT Target Minutes] ) )
+        )
+    )
+
+Within Target % =
+    DIVIDE ( [Orders Within Target], [Orders] )
