@@ -1,0 +1,24 @@
+jenkins:
+  numExecutors: 2
+  securityRealm:
+    local:
+      allowsSignup: false
+      users:
+        - id: admin
+          password: ${JENKINS_ADMIN_PASSWORD}
+  authorizationStrategy: loggedInUsersCanDoAnything
+jobs:
+  - script: >
+      ['billing', 'java-api'].each { name ->
+        pipelineJob(name) {
+          parameters {
+            choiceParam('PROJECT', [name, *['billing', 'java-api'].findAll { it != name }], 'Project to build and test')
+          }
+          definition {
+            cps {
+              script(new File('/repo/jenkins/Jenkinsfile').text)
+              sandbox()
+            }
+          }
+        }
+      }

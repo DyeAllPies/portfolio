@@ -51,7 +51,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-dotnet@v4
         with:
-          dotnet-version: 8.0.x
+          dotnet-version: 10.0.x
       - name: publish and zip the gateway
         run: |
           dotnet publish gateway/src/LabGateway -c Release -r linux-arm64 --self-contained false -o gateway/out/publish

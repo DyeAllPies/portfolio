@@ -1,0 +1,9 @@
+# -pq required: offers and accepts only the hybrid group, so a completed handshake cannot have used another.
+openssl_conf = default_conf
+[default_conf]
+ssl_conf = ssl_sect
+[ssl_sect]
+system_default = system_default_sect
+[system_default_sect]
+Groups = X25519MLKEM768
+MinProtocol = TLSv1.3

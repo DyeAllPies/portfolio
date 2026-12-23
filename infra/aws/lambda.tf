@@ -52,7 +52,7 @@ resource "aws_cloudwatch_log_group" "lambda" {
 resource "aws_lambda_function" "gateway" {
   function_name    = local.function_name
   role             = aws_iam_role.lambda.arn
-  runtime          = "dotnet8"
+  runtime          = "dotnet10"
   architectures    = [var.lambda_architecture]
   handler          = "LabGateway"
   filename         = var.lambda_zip

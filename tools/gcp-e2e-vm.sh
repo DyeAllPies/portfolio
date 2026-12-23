@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Runs ON the e2e VM: unpacks the source tarball, starts the compose stack from the
-# published images, runs both Playwright suites, and leaves /tmp/e2e-out.tgz.
+# published images, runs the Playwright suites, and leaves /tmp/e2e-out.tgz.
 # Usage: gcp-e2e-vm.sh /tmp/src.tgz   (reads /tmp/e2e.env and /tmp/ghcr-token)
 set -uo pipefail
 
@@ -22,6 +22,7 @@ dc() { docker compose -f compose.yaml -f compose.ghcr.yaml "$@"; }
 wait_rc=0
 web_rc=0
 portal_rc=0
+angular_rc=0
 setup_rc=0
 
 setup() {
@@ -35,23 +36,27 @@ setup || setup_rc=$?
 rm -f /tmp/ghcr-token
 
 if [ "$setup_rc" -eq 0 ]; then
-  for url in http://localhost:8080/health http://localhost:8081/ http://localhost:8083/api/health; do
+  for url in http://localhost:8080/health http://localhost:8081/ http://localhost:8082/ http://localhost:8083/api/health; do
     curl -fsS --retry 60 --retry-all-errors --retry-delay 3 "$url" || wait_rc=1
   done
 
   if [ "$wait_rc" -eq 0 ]; then
-    for suite in web portal/e2e; do
+    for suite in web portal/e2e angular; do
       docker run --rm --network host -e CI=1 -v /tmp/src:/work -w "/work/$suite" \
         mcr.microsoft.com/playwright:v1.65.1-noble sh -c "npm ci && npx playwright test"
       rc=$?
-      if [ "$suite" = web ]; then web_rc=$rc; else portal_rc=$rc; fi
+      case "$suite" in
+        web) web_rc=$rc ;;
+        portal/e2e) portal_rc=$rc ;;
+        angular) angular_rc=$rc ;;
+      esac
     done
   fi
 fi
 
 # Collect everything, also after a failed step.
 dc logs --no-color > "$out/compose.log" 2>&1
-for d in web/playwright-report web/test-results portal/e2e/playwright-report portal/e2e/test-results; do
+for d in web/playwright-report web/test-results portal/e2e/playwright-report portal/e2e/test-results angular/playwright-report angular/test-results; do
   if [ -d "$d" ]; then
     mkdir -p "$out/$(dirname "$d")"
     cp -r "$d" "$out/$d"
@@ -62,8 +67,8 @@ chmod a+r /tmp/e2e-out.tgz
 
 dc down -v
 
-echo "setup=$setup_rc wait=$wait_rc web=$web_rc portal=$portal_rc"
-if [ "$setup_rc" -ne 0 ] || [ "$wait_rc" -ne 0 ] || [ "$web_rc" -ne 0 ] || [ "$portal_rc" -ne 0 ]; then
+echo "setup=$setup_rc wait=$wait_rc web=$web_rc portal=$portal_rc angular=$angular_rc"
+if [ "$setup_rc" -ne 0 ] || [ "$wait_rc" -ne 0 ] || [ "$web_rc" -ne 0 ] || [ "$portal_rc" -ne 0 ] || [ "$angular_rc" -ne 0 ]; then
   exit 1
 fi
 exit 0

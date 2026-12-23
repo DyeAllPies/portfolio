@@ -34,6 +34,12 @@ jobs:
             context: ./imaging
           - name: edge-agent
             context: ./edge-agent
+          - name: angular
+            context: ./angular
+          - name: graph
+            context: ./graph
+          - name: sim
+            context: ./lab-sim
     steps:
       - uses: actions/checkout@v4
       - uses: docker/setup-buildx-action@v3

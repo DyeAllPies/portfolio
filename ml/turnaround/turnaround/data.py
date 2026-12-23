@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from datetime import datetime
-from pathlib import Path
+from pathlib import Path, PurePath
 
 import numpy as np
 import pandas as pd
@@ -14,7 +14,16 @@ CBC_LOINCS = {"718-7", "6690-2", "777-3"}
 CARE_UNITS = ["Emergency", "Inpatient", "Outpatient"]
 PANELS = ["CBC", "Glucose"]
 COLUMNS = [f"care_unit_{u}" for u in CARE_UNITS] + [f"panel_{p}" for p in PANELS] + ["hour", "weekend"]
-DEFAULT_CSV = Path(__file__).resolve().parents[3] / "analytics" / "results.csv"
+
+
+def _default_csv(source: PurePath) -> Path:
+    """analytics/results.csv at the repo root; a layout too shallow to have one (the image: /app/turnaround) falls back to the relative path, which only training reads."""
+    parents = source.parents
+    root = parents[3] if len(parents) > 3 else Path()
+    return root / "analytics" / "results.csv"
+
+
+DEFAULT_CSV = _default_csv(Path(__file__).resolve())
 
 
 def time_features(collected_at: datetime) -> tuple[int, int]:

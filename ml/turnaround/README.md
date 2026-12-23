@@ -43,6 +43,7 @@ curl -s -X POST localhost:8100/predict -H "Content-Type: application/json" \
 with 422). It returns `risk` (probability of a miss), `target_min`, `model`,
 `explanation` (SHAP contributions in log-odds per feature, largest first) and a
 `note`. `docker compose up --build ml` serves the same on port 8100.
+The image carries no CSV: only training reads `analytics/results.csv`, and `--data` points it elsewhere.
 
 Training is seeded (42) and the committed `metrics.json` and `folds.csv` are
 reproduced byte for byte on the same machine; the tests compare a fresh run

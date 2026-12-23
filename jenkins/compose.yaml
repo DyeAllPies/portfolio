@@ -1,0 +1,14 @@
+name: lab-jenkins
+
+services:
+  jenkins:
+    build: .
+    ports: ["127.0.0.1:8088:8080"]
+    environment:
+      JENKINS_ADMIN_PASSWORD: ${JENKINS_ADMIN_PASSWORD:?set JENKINS_ADMIN_PASSWORD}
+    volumes:
+      - ..:/repo:ro
+      - jenkins_home:/var/jenkins_home
+
+volumes:
+  jenkins_home:

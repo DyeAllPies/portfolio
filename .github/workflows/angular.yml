@@ -1,0 +1,55 @@
+name: angular
+
+on:
+  push:
+    paths: ["angular/**", "gateway/**", "compose.yaml", ".github/workflows/angular.yml"]
+  pull_request:
+    paths: ["angular/**", "gateway/**", "compose.yaml"]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: angular
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: angular/package-lock.json
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+
+  e2e:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: angular/package-lock.json
+      - run: npm ci
+        working-directory: angular
+      - run: npx playwright install --with-deps chromium
+        working-directory: angular
+      - run: docker compose up -d --build gateway angular
+      - run: curl -fsS --retry 30 --retry-all-errors --retry-delay 2 http://localhost:8080/health
+      - run: curl -fsS --retry 30 --retry-all-errors --retry-delay 2 http://localhost:8082/
+      - run: npm run e2e
+        working-directory: angular
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright
+          path: |
+            angular/playwright-report
+            angular/test-results
+      - run: docker compose logs
+        if: failure()
+      - run: docker compose down -v
+        if: always()

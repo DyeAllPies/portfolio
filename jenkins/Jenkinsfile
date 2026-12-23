@@ -1,0 +1,59 @@
+// The PROJECT parameter picks the project (billing by default). Every command below reads PROJECTS[PROJECT].
+def PROJECTS = [
+  billing: [
+    inputs : 'billing analytics/results.csv',
+    build  : 'dotnet build -c Release --nologo',
+    test   : 'dotnet test -c Release --no-build --nologo --logger trx --collect:"XPlat Code Coverage" --results-directory TestResults',
+    trx    : '**/*.trx',
+    cobertura: '**/coverage.cobertura.xml',
+  ],
+  'java-api': [
+    inputs : 'java-api',
+    build  : 'mvn -B -q -DskipTests package',
+    // surefire only (*Test): the *IT tests need PostgreSQL and run in the GitHub Actions java-api workflow.
+    test   : 'mvn -B test',
+    junit  : '**/target/surefire-reports/*.xml',
+    jacoco : '**/target/site/jacoco/jacoco.xml',
+  ],
+]
+
+def publishReports(p) {
+  if (p.trx) {
+    xunit(tools: [MSTest(pattern: p.trx)], skipPublishingChecks: true)
+    recordCoverage(tools: [[parser: 'COBERTURA', pattern: p.cobertura]])
+    archiveArtifacts artifacts: "${p.trx}, ${p.cobertura}", allowEmptyArchive: true
+  } else {
+    xunit(tools: [JUnit(pattern: p.junit)], skipPublishingChecks: true)
+    recordCoverage(tools: [[parser: 'JACOCO', pattern: p.jacoco]])
+    archiveArtifacts artifacts: "${p.junit}, ${p.jacoco}", allowEmptyArchive: true
+  }
+}
+
+pipeline {
+  agent any
+  options { skipDefaultCheckout(); timestamps() }
+  stages {
+    stage('Sources') {
+      steps {
+        sh "tar --exclude=bin --exclude=obj --exclude=TestResults --exclude=target -C /repo -cf - ${PROJECTS[env.PROJECT].inputs} | tar -xf -"
+      }
+    }
+    stage('Build') {
+      steps {
+        dir(env.PROJECT) { sh "${PROJECTS[env.PROJECT].build}" }
+      }
+    }
+    stage('Test') {
+      steps {
+        dir(env.PROJECT) { sh "${PROJECTS[env.PROJECT].test}" }
+      }
+      post {
+        // A red Test skips Report, so publish here too.
+        failure { script { publishReports(PROJECTS[env.PROJECT]) } }
+      }
+    }
+    stage('Report') {
+      steps { script { publishReports(PROJECTS[env.PROJECT]) } }
+    }
+  }
+}

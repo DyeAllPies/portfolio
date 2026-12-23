@@ -1,4 +1,6 @@
 test/
-**/*_test.go
+**/bin/
+**/obj/
+**/TestResults/
 *.md
 .git

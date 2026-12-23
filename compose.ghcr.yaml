@@ -23,3 +23,9 @@ services:
     image: ghcr.io/${IMAGE_OWNER:?set IMAGE_OWNER}/lab-ml:${IMAGE_TAG:?set IMAGE_TAG}
   imaging-seed:
     image: ghcr.io/${IMAGE_OWNER:?set IMAGE_OWNER}/lab-imaging:${IMAGE_TAG:?set IMAGE_TAG}
+  angular:
+    image: ghcr.io/${IMAGE_OWNER:?set IMAGE_OWNER}/lab-angular:${IMAGE_TAG:?set IMAGE_TAG}
+  graph:
+    image: ghcr.io/${IMAGE_OWNER:?set IMAGE_OWNER}/lab-graph:${IMAGE_TAG:?set IMAGE_TAG}
+  lab-sim:
+    image: ghcr.io/${IMAGE_OWNER:?set IMAGE_OWNER}/lab-sim:${IMAGE_TAG:?set IMAGE_TAG}

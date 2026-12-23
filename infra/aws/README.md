@@ -2,7 +2,7 @@
 
 The gateway on AWS Lambda behind an API Gateway HTTP API, with DynamoDB for results, S3 for raw messages, and a budget alert. Two Terraform stacks and two workflows.
 
-**Status: written and validated offline (`terraform fmt`, `validate`, `terraform test`, actionlint), and applied, smoke-tested and destroyed on LocalStack locally (three fresh runs locally; the `localstack` job of `aws-validate` passed on GitHub on 2026-12-02, run 46950327008, commit `7ed2d36`); never applied to a real AWS account: the account is not upgraded; no live URL, no measured cost, no latency figure.** No `plan`, no `apply` and no call to AWS has been made; the LocalStack run talks only to an emulator on the runner (see "Run it on LocalStack"). All data is synthetic. Nothing here is a free-tier guarantee.
+**Status: written and validated offline (`terraform fmt`, `validate`, `terraform test`, actionlint), and applied, smoke-tested and destroyed on LocalStack locally (three fresh runs locally on the .NET 8 build; the `localstack` job of `aws-validate` passed on GitHub on 2026-12-02 on the .NET 8 build, run 46950327008, commit `7ed2d36`, and on 2026-12-16 on the .NET 10 build with the `dotnet10` runtime, run 49888941258, commit `f2b923a`); never applied to a real AWS account: the account is not upgraded; no live URL, no measured cost, no latency figure.** No `plan`, no `apply` and no call to AWS has been made; the LocalStack run talks only to an emulator on the runner (see "Run it on LocalStack"). All data is synthetic. Nothing here is a free-tier guarantee.
 
 ## What is built
 
@@ -17,7 +17,7 @@ Every name starts with `name_prefix` (default `labgw`). Every resource of `infra
 
 ## How the gateway runs on Lambda
 
-- Runtime `dotnet8` on `arm64`, handler `LabGateway` (the assembly name). The Minimal API is hosted by the AWS Lambda hosting adapter (`AddAWSLambdaHosting`) and receives HTTP API payload format 2.0.
+- Runtime `dotnet10` on `arm64`, handler `LabGateway` (the assembly name). The Minimal API is hosted by the AWS Lambda hosting adapter (`AddAWSLambdaHosting`) and receives HTTP API payload format 2.0.
 - The package is `dotnet publish gateway/src/LabGateway -c Release -r linux-arm64 --self-contained false`, zipped from the publish folder's contents into `gateway/out/lambda.zip`.
 - Configuration is by environment variables: `Storage__Backend=dynamodb`, `Storage__DynamoTable`, `Storage__RawBucket`. The table has the hash key `pk` and the range key `sk`, both strings. Raw messages go under the key prefix `raw/` and expire after 30 days.
 - The function's role may `PutItem`, `GetItem` and `Query` on that one table, and `PutObject` on `raw/*` of that one bucket, plus the basic logging role. It has no other permission.
@@ -76,7 +76,7 @@ docker rm -f localstack
 
 What was measured on `localstack/localstack:4.14.0` (the newest tag that starts without an auth token: `2026.3.0`, `2026.4.0`, `2026.10.8`, `2026.11.1` and `2026.11.2` stop at start-up asking for `LOCALSTACK_AUTH_TOKEN`):
 
-- Ran: the `dotnet8` Lambda function in a container on `x86_64` (the runner is x86_64, hence `lambda_architecture`), DynamoDB, S3 with its public access block, lifecycle and encryption configuration, IAM, CloudWatch Logs and STS. All 10 resources of the stack applied and destroyed. The function reaches DynamoDB and S3 inside LocalStack through `AWS_ENDPOINT_URL` and `AWS_ENDPOINT_URL_S3`: one `POST /hl7/oru` left items in the table and one object under `raw/`, and `GET /fhir/Observation?patient=<id>` found the Observation. The script prints one `ok:` line per check, and the run was repeated on fresh containers.
+- Ran: the Lambda function (`dotnet8` in the runs of 2026-12-02, `dotnet10` since the .NET 10 move) in a container on `x86_64` (the runner is x86_64, hence `lambda_architecture`), DynamoDB, S3 with its public access block, lifecycle and encryption configuration, IAM, CloudWatch Logs and STS. All 10 resources of the stack applied and destroyed. The function reaches DynamoDB and S3 inside LocalStack through `AWS_ENDPOINT_URL` and `AWS_ENDPOINT_URL_S3`: one `POST /hl7/oru` left items in the table and one object under `raw/`, and `GET /fhir/Observation?patient=<id>` found the Observation. The script prints one `ok:` line per check, and the run was repeated on fresh containers.
 - Not exercised: API Gateway. `CreateApi` of `apigatewayv2` returns 501 in the community image, so the HTTP API, route, stage and invoke permission are left out (`create_api=false`) and the script invokes the function directly with hand-written payload format 2.0 events for `/health`, `/hl7/oru` and `/fhir/Observation`. The API Terraform is validated and has plan tests only.
 - Not exercised: the budget. `CreateBudget` of `budgets` returns 501, so the job passes `create_budget=false`.
 

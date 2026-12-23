@@ -2,7 +2,7 @@
 // composed gateway. Needs Docker; runs only with EDGE_COMPOSE_TEST=1.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { execFileSync } from "node:child_process";
+import { execFileSync, spawnSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
@@ -71,6 +71,34 @@ test("agent forwards a dropped HL7 message to the gateway over mTLS",
         (r) => r.status === 200 && JSON.parse(r.body).total === 4, 45000);
       const bundle = JSON.parse(obs.body);
       assert.equal(bundle.total, 4);
+
+      // Read both streams of the agent's logs.
+      const logs = spawnSync("docker", [...compose, "logs", "--no-color", "edge-agent"], {
+        cwd: root, env: { ...process.env, GATEWAY_PORT: "18080" }, encoding: "utf8", maxBuffer: 64 * 1024 * 1024,
+      });
+      const agentLog = `${logs.stdout}\n${logs.stderr}`;
+      const handshake = agentLog.split("\n").find((l) => l.includes("tls handshake"));
+      console.log(`agent log: ${handshake}`);
+      assert.ok(handshake, `no tls handshake line in the agent log: ${agentLog}`);
+      assert.match(handshake, /server_cert_sig=ML-DSA-65/);
+      assert.match(handshake, /pq=required/);
+      assert.match(handshake, /groups_offered=X25519MLKEM768/);
+
+      // Independent readings taken in the agent container against the live gateway.
+      const sclient = docker(["exec", "-T", "edge-agent", "sh", "-c",
+        "echo | openssl s_client -connect gateway:5001 -tls1_3 -alpn h2 -groups X25519MLKEM768 " +
+        "-CAfile /certs/ca.crt -cert /certs/agent.crt -key /certs/agent.key 2>&1"]);
+      assert.match(sclient, /Negotiated TLS1\.3 group: X25519MLKEM768/);
+      assert.match(sclient, /Peer signature type: mldsa65/);
+      assert.match(sclient, /Verification: OK/);
+      for (const name of ["ca", "gateway", "agent"]) {
+        const text = docker(["exec", "-T", "edge-agent", "openssl", "x509", "-in", `/certs/${name}.crt`, "-noout", "-text"]);
+        const first = text.split("\n").find((l) => l.includes("Signature Algorithm:"));
+        assert.match(first ?? "", /Signature Algorithm: ML-DSA-65/, `${name}.crt: ${first}`);
+      }
+      const verify = docker(["exec", "-T", "edge-agent", "openssl", "verify", "-CAfile", "/certs/ca.crt",
+        "/certs/gateway.crt", "/certs/agent.crt"]);
+      assert.equal(verify.split("\n").filter((l) => /: OK$/.test(l.trim())).length, 2, verify);
 
       const pat = await get(`/fhir/Patient/${patient}`);
       assert.equal(pat.status, 200, pat.body);

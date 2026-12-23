@@ -25,14 +25,26 @@ AGENT_PROMPT = (
     "The patient's id is {patient_id}.\n"
     "Your sources are the reference sections below and what the tools return. Call get_results "
     "for the patient's results and explain_flag for the meaning of a flag code; do not guess a value.\n"
+    "A result's status (final, preliminary, corrected) is not a flag code: its meaning is in the reference sections, so do not call explain_flag for it.\n"
     "After every sentence that states a fact, cite its source id exactly as given, in square "
-    "brackets, e.g. [Observation/<id from a tool result>] or [lab-reference.md#<section>], the id of the very source the sentence rests on. Quote values and "
+    "brackets, e.g. [Observation/<id from a tool result>] or [lab-reference.md#<section>], the id of the very source the sentence rests on. "
+    "Cite a result's id only for that patient's own values; cite a reference section [lab-reference.md#<section>] for what a test, flag or status means. "
+    "Quote values and "
     "units exactly as the sources give them. If the sources do not contain the answer, reply exactly: "
     f"\"{REFUSAL}\" Do not give medical advice or a diagnosis.\n\nReference sections:\n{{sections}}"
 )
 
 CITE_AGAIN_IDS = ("Your answer cited no source. Answer again, with the source id in square brackets "
                   "after every sentence that states a fact, e.g. [Observation/<id from a tool result>].")
+
+CITE_USED_IDS = ("Your answer states a value from {ids} without citing it. Answer again and add that "
+                 "source id in square brackets after the sentence that states the value.")
+
+CITE_USED_ROWS = ("\nThe results:\n{rows}\nCite the result's source id and quote its value and "
+                  "reference range as the result gives them.")
+
+FLAG_WORDS = {"L": ("low", "below"), "LL": ("low", "below"), "H": ("high", "above"),
+              "HH": ("high", "above"), "N": ("normal", "within")}
 
 # A citation is a bracketed source id: Observation/<id> or <file>#<section>. [S1] or [note] is not one.
 LABEL = re.compile(r"\[([A-Za-z][\w.\-]*[/#][\w.\-]+)\]")
@@ -70,6 +82,43 @@ def check_ids(text: str, sources: list[str]) -> tuple[list[str], list[str]]:
     return cited, invalid
 
 
+def unused_results(text: str, rows: dict, cited: list[str]) -> list[str]:
+    """The ids of tool rows whose value the text states (in a sentence naming the test) while the row is not cited."""
+    text = LABEL.sub("", text)
+    sentences = re.split(r"(?<=[.!?])\s+|\n", text)
+    found = []
+    for i, row in rows.items():
+        value = row.get("value")
+        if i in cited or value is None:
+            continue
+        # a row with a test name counts only in a sentence that names the test: "take 1 tablet" is not a result
+        name = str(row.get("test") or "").split(" [")[0].lower()
+        token = re.compile(rf"(?<![\w.]){re.escape(str(value))}(?!\w|\.\d)")
+        unit = row.get("unit")
+        with_unit = re.compile(rf"(?<![\w.]){re.escape(str(value))}(?!\w|\.\d)\s*{re.escape(unit)}") \
+            if isinstance(unit, str) and unit else None
+        if any((token.search(s) and name in s.lower()) or (with_unit and with_unit.search(s)) for s in sentences):
+            found.append(i)
+    return found
+
+
+def unused_findings(text: str, rows: dict, cited: list[str]) -> list[str]:
+    """The ids of tool rows not cited whose finding (low, high, normal) the text states about the patient."""
+    text = LABEL.sub("", text)
+    sentences = [s.lower() for s in re.split(r"(?<=[.!?])\s+|\n", text)]
+    found = []
+    for i, row in rows.items():
+        words = str(row.get("test") or "").split()
+        flag = FLAG_WORDS.get(row.get("flag"))
+        if i in cited or not words or not flag:
+            continue
+        stem = words[0].lower()[:5]
+        if any(stem in s and "patient" in s and any(re.search(rf"\b{w}\b", s) for w in flag)
+               for s in sentences):
+            found.append(i)
+    return found
+
+
 class ToolAssistant:
     def __init__(self, tools: list, reference_store: VectorStore, llm: BaseChatModel, patient_id: str,
                  k: int = 3, max_steps: int = 5):
@@ -82,7 +131,7 @@ class ToolAssistant:
     def ask(self, question: str) -> Answer:
         return asyncio.run(self.aask(question))
 
-    async def _run(self, call: dict, by_name: dict, ids: list[str]) -> str:
+    async def _run(self, call: dict, by_name: dict, ids: list[str], rows_by_id: dict) -> str:
         tool = by_name.get(call["name"])
         if tool is None:
             return f"Unknown tool {call['name']}"
@@ -93,6 +142,8 @@ class ToolAssistant:
         for row in rows:
             if isinstance(row, dict) and "source" in row and row["source"] not in ids:
                 ids.append(row["source"])
+            if isinstance(row, dict) and "source" in row:
+                rows_by_id[row["source"]] = row
         return "\n".join(show_row(r) for r in rows)
 
     async def aask(self, question: str) -> Answer:
@@ -105,6 +156,7 @@ class ToolAssistant:
         by_name = {t.name: t for t in self.tools}
         bound = self.llm.bind_tools(self.tools)
         tool_ids: list[str] = []
+        rows_by_id: dict = {}
         text = None
         for _ in range(self.max_steps):
             ai = await bound.ainvoke(messages)
@@ -113,16 +165,25 @@ class ToolAssistant:
                 text = str(ai.text).strip()
                 break
             for call in ai.tool_calls:
-                messages.append(ToolMessage(await self._run(call, by_name, tool_ids),
+                messages.append(ToolMessage(await self._run(call, by_name, tool_ids, rows_by_id),
                                             tool_call_id=call["id"], name=call["name"]))
         if text is None:  # still calling tools: fail closed
             text = REFUSAL
         sources = tool_ids + [i for i in ref_ids if i not in tool_ids]
         cited, invalid = check_ids(text, sources)
         answer = Answer(question, text, sources, cited, invalid)
-        if not cited and not answer.refused:
+        missing = []
+        if not answer.refused:
+            missing = unused_results(text, rows_by_id, cited)
+            missing += [i for i in unused_findings(text, rows_by_id, cited) if i not in missing]
+        if not answer.refused and (not cited or missing):
             # no tools on the repair turn: a tool call there would end the answer empty
-            ai = await self.llm.ainvoke(messages + [HumanMessage(CITE_AGAIN_IDS)])
+            if not cited:
+                again = CITE_AGAIN_IDS
+            else:
+                again = CITE_USED_IDS.format(ids=", ".join(f"[{i}]" for i in missing)) + CITE_USED_ROWS.format(
+                    rows="\n".join(show_row(rows_by_id[i]) for i in missing))
+            ai = await self.llm.ainvoke(messages + [HumanMessage(again)])
             text = str(ai.text).strip()
             cited, invalid = check_ids(text, sources)
             answer = Answer(question, text, sources, cited, invalid, retried=True)

@@ -7,6 +7,7 @@
 #   (pgvector for the assistant: postgresql+psycopg://labassist:labassist@localhost:5433/labassist; local demo credentials)
 #   (the turnaround model is at http://localhost:8100/docs)
 #   (the Vue results view is at http://localhost:8081, its pages query the gateway's /graphql)
+#   (the Angular results view is at http://localhost:8082, its pages read the gateway's /fhir REST API)
 #   (the patient portal is at http://localhost:8083; synthetic users alpha, beta, drsilva, admin, enrolment code synthetic-demo-code)
 #   (Orthanc PACS: http://localhost:8042; imaging-seed stores 3 synthetic studies and posts their orders, then exits)
 #   (the edge agent starts with: docker compose up --build edge-agent; files dropped in its /drop volume are forwarded to the gateway)
@@ -83,6 +84,10 @@ services:
     build: ./web
     ports: ["8081:8080"]
     depends_on: [gateway]
+  angular:
+    build: ./angular
+    ports: ["8082:8080"]
+    depends_on: [gateway]
   portal-api:
     build: ./portal/server
     environment:
@@ -142,6 +147,8 @@ services:
       EDGE_AGENT_CA: /certs/ca.crt
       EDGE_AGENT_CERT: /certs/agent.crt
       EDGE_AGENT_KEY: /certs/agent.key
+      EDGE_AGENT_PQ: required
+      EDGE_AGENT_MLLP: ":2575"
     volumes:
       - edge-certs:/certs:ro
       - edge-drop:/drop
@@ -151,6 +158,15 @@ services:
         condition: service_completed_successfully
       gateway:
         condition: service_started
+  # LAN-side synthetic lab instrument (Go): sends ORU^R01 over MLLP and drops HL7 files at the edge agent.
+  # Not started by default: docker compose --profile lab-sim run --rm lab-sim
+  lab-sim:
+    build: ./lab-sim
+    image: lab-simulator
+    profiles: ["lab-sim"]
+    command: ["-mllp", "edge-agent:2575", "-drop", "/drop", "-rate", "20", "-count", "100"]
+    volumes: ["edge-drop:/drop"]
+    depends_on: [edge-agent]
   pgvector:
     image: pgvector/pgvector:pg17
     environment:

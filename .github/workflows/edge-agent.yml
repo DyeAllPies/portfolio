@@ -1,0 +1,27 @@
+name: edge-agent
+
+on:
+  push:
+    paths:
+      - "edge-agent/**"
+      - "gateway/src/LabGateway/Protos/ingest.proto"
+      - ".github/workflows/edge-agent.yml"
+  pull_request:
+    paths:
+      - "edge-agent/**"
+      - "gateway/src/LabGateway/Protos/ingest.proto"
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: edge-agent
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+      # The ML-DSA tests skip here (the runner's OpenSSL is 3.0); the image build runs them on Alpine.
+      - run: dotnet test -c Release --nologo
+      - run: docker build -t lab-edge-agent .

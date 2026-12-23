@@ -1,6 +1,7 @@
 """Model-free tests of the tool-calling assistant: the MCP server (slice 1's, over a mocked gateway)
 through the SDK's in-memory client, a scripted fake chat model, and fake embeddings."""
 
+import json
 from contextlib import asynccontextmanager
 from pathlib import Path
 
@@ -17,7 +18,7 @@ from pydantic import Field
 from labmcp.server import build_server
 from mcp.shared.memory import create_connected_server_and_client_session
 
-from labassist.agent import CITE_AGAIN_IDS, ToolAssistant, tool_rows
+from labassist.agent import AGENT_PROMPT, CITE_AGAIN_IDS, ToolAssistant, tool_rows, unused_findings, unused_results
 from labassist.rag import REFUSAL
 from labassist.sources import reference_sections
 
@@ -181,3 +182,102 @@ async def test_repair_turn_has_no_tools_so_it_cannot_end_empty():
         a.llm = UncitedThenPlain(messages=iter([AIMessage(f"Hemoglobin was 10.9 g/dL [{HGB}].")]))
         ans = await a.aask("What was the hemoglobin?")
     assert ans.retried and ans.text and ans.cited == [HGB]
+
+
+async def test_value_without_its_result_cited_gets_a_repair_turn():
+    async with agent(call("get_results", patient_id=PID),
+                     AIMessage("Hemoglobin was 10.9 g/dL [lab-reference.md#hemoglobin]."),
+                     AIMessage(f"Hemoglobin was 10.9 g/dL [{HGB}]."), k=5) as (a, llm):
+        ans = await a.aask("hgb?")
+    assert ans.retried and HGB in ans.cited
+    assert HGB in llm.seen[-1][-1].content
+
+
+async def test_value_with_its_result_cited_is_not_repaired():
+    async with agent(call("get_results", patient_id=PID),
+                     AIMessage(f"Hemoglobin was 10.9 g/dL [{HGB}]."), k=5) as (a, llm):
+        ans = await a.aask("hgb?")
+    assert not ans.retried and len(llm.seen) == 2
+
+
+async def test_reference_only_answer_with_no_value_is_not_repaired():
+    async with agent(call("get_results", patient_id=PID),
+                     AIMessage("Hemoglobin carries oxygen [lab-reference.md#hemoglobin]."), k=5) as (a, _):
+        ans = await a.aask("what is hemoglobin?")
+    assert not ans.retried
+
+
+def test_unused_results_matches_whole_value_tokens():
+    rows = {HGB: {"source": HGB, "value": 10.9}, "Observation/x": {"source": "Observation/x", "value": 98}}
+    assert unused_results("10.9 g/dL and pat-SYN000198", rows, []) == [HGB]
+    assert unused_results("10.9 g/dL and pat-SYN000198", rows, [HGB]) == []
+    assert unused_results("was 10.9.", rows, []) == [HGB]
+    assert unused_results("10.9", {"Observation/n": {"source": "Observation/n", "value": None}}, []) == []
+
+
+def test_unused_results_ignores_a_value_in_a_sentence_that_does_not_name_the_test():
+    row = {"source": "Observation/a", "test": "Platelets [#/volume] in Blood", "value": 3}
+    rows = {"Observation/a": row}
+    assert unused_results("Take 3 tablets. Platelets are cells.", rows, []) == []
+    assert unused_results("Platelets were 3 10*3/uL.", rows, []) == ["Observation/a"]
+    assert unused_results("Platelets are cells. See 3 results.", rows, []) == []
+
+
+Q03 = ("The platelet count for patient pat-SYNTHMRN-SYN000123 was 452 10*3/uL, which is above the reference range "
+       "of 150-450. According to [lab-reference.md#platelets], a count above the reference range is flagged as "
+       "high (H), indicating thrombocytosis.")
+Q02 = ("The patient's hemoglobin is below the reference range. According to [lab-reference.md#hemoglobin], "
+       "a low hemoglobin is flagged as \"L\" (Low).")
+
+
+def real_rows() -> dict:
+    from labmcp.server import observation_row
+    bundle = json.loads((ROOT / "data" / "observations.json").read_text(encoding="utf-8"))
+    rows = [observation_row(e["resource"]) for e in bundle["entry"]]
+    return {r["source"]: r for r in rows}
+
+
+def test_q03_platelet_count_wording_still_needs_its_result_cited():
+    assert unused_results(Q03, real_rows(), ["lab-reference.md#platelets"]) == ["Observation/MSG00001-1-3"]
+
+
+def test_unit_reading_ignores_a_bare_number_without_the_unit():
+    rows = real_rows()
+    assert unused_results("Take 452 tablets. The platelet count is high.", rows, []) == []
+    assert unused_results("The leukocyte count is 7.2 10*3/uL.", rows, []) == ["Observation/MSG00001-1-2"]
+
+
+async def test_q03_agent_run_repairs_with_the_result_in_the_prompt():
+    async with agent(call("get_results", patient_id=PID), AIMessage(Q03),
+                     AIMessage("The platelet count was 452 10*3/uL [Observation/MSG00001-1-3]."), k=5) as (a, llm):
+        ans = await a.aask("platelets?")
+    assert ans.retried
+    assert "Observation/MSG00001-1-3" in ans.cited
+    assert "Value: 452" in llm.seen[-1][-1].content
+
+
+def test_q02_states_the_finding_without_its_result_cited():
+    rows = real_rows()
+    assert unused_findings(Q02, rows, ["lab-reference.md#hemoglobin"]) == [HGB]
+    assert unused_findings(Q02, rows, ["lab-reference.md#hemoglobin", HGB]) == []
+
+
+def test_reference_only_sentences_are_not_findings():
+    rows = real_rows()
+    assert unused_findings("A low hemoglobin is the defining finding of anemia [lab-reference.md#hemoglobin].",
+                           rows, []) == []
+    assert unused_findings("Hemoglobin measures the oxygen-carrying protein in red blood cells, reported in g/dL "
+                           "[lab-reference.md#hemoglobin].", rows, []) == []
+
+
+async def test_q02_agent_run_gets_a_repair_turn():
+    async with agent(call("get_results", patient_id=PID), AIMessage(Q02),
+                     AIMessage(f"The hemoglobin is 10.9 g/dL, below 12.0-15.5 [{HGB}]."), k=5) as (a, llm):
+        ans = await a.aask("is hemoglobin low?")
+    assert ans.retried
+    assert HGB in ans.cited
+    assert "12.0-15.5" in llm.seen[-1][-1].content
+
+
+def test_prompt_separates_status_from_flag_code():
+    assert "is not a flag code" in AGENT_PROMPT

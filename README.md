@@ -12,16 +12,20 @@ as **FHIR R4** resources to the apps and analytics downstream.
 
 | Module | Stack | Status |
 |---|---|---|
-| [`gateway/`](gateway/): HL7 v2 ORU^R01 → FHIR R4 gateway | C# / .NET 8, ASP.NET Core minimal API, Firely SDK, xUnit, Docker | ✅ |
+| [`gateway/`](gateway/): HL7 v2 ORU^R01 → FHIR R4 gateway | C# / .NET 10, ASP.NET Core minimal API, Firely SDK, xUnit, Docker | ✅ |
 | [`admin-panel/`](admin-panel/): clinic results panel over the FHIR API | PHP 8.4 / Laravel 13, Blade, PHPUnit, Docker | ✅ |
 | [`engine/`](engine/): HL7 v2 over MLLP through an open-source Mirth-style engine into the gateway | Open Integration Engine (MPL 2.0), JavaScript channel, Node MLLP client, Docker Compose | ✅ |
-| Cloud deploy of the gateway | AWS Lambda, API Gateway, DynamoDB, S3, Terraform, GitHub Actions (OIDC) | planned |
+| [`edge-agent/`](edge-agent/): on-site agent that forwards HL7 files and MLLP messages to the gateway over gRPC with mutual TLS, an all-ML-DSA-65 certificate chain and post-quantum key exchange | C# / .NET 10, gRPC, mutual TLS, ML-DSA-65 (FIPS 204) chain, ML-KEM-768 hybrid key exchange (X25519MLKEM768), xUnit, Docker | ✅ |
+| [`lab-sim/`](lab-sim/): synthetic lab instrument on the LAN side that sends ORU^R01 over MLLP and drops HL7 files at the agent, reporting throughput and p50/p95 latency | Go, MLLP, concurrent I/O load generator, Docker | ✅ |
+| Cloud deploy of the gateway | AWS Lambda, API Gateway, DynamoDB, S3, Terraform, GitHub Actions (OIDC) | workflows written, LocalStack run passed, live run pending |
 | Cloud deploy on Google Cloud | Cloud Run, GHCR, Artifact Registry remote repository, workload identity federation, spot Compute Engine VM, GitHub Actions | workflows written, live run pending |
 | [`analytics/`](analytics/): results report on turnaround and abnormal rates | Power BI (DAX, TMDL/PBIR project), Python check of every measure; GA4 wiring built, live reports pending | ✅ Power BI |
 | [`billing/`](billing/): TISS SP/SADT guides with TUSS codes for the lab orders, validated against the ANS XSD | C# / .NET 8, System.Xml.Schema, xUnit | ✅ |
 | [`assistant/`](assistant/): results assistant with checked citations | Python, LangChain, MCP tools, pgvector, Ollama (llama3.2 3B, nomic-embed-text), pytest + evaluation set | ✅ |
 | [`mcp/`](mcp/): MCP server over the FHIR API (patients, results, flag meanings) | Python, MCP SDK (FastMCP), stdio and streamable HTTP, pytest with the in-memory client | ✅ |
-| [`web/`](web/): Vue 3 results view over the gateway's GraphQL endpoint | Vue 3, TypeScript, Vite, Vitest, Playwright, nginx, Docker | ✅ |
+| [`web/`](web/): Vue 3 results view over the gateway's GraphQL endpoint | Vue 3, TypeScript, Vite, Vitest, Playwright (11 specs), nginx, Docker | ✅ |
+| [`angular/`](angular/): Angular results view over the gateway's FHIR REST API | Angular 22, standalone components, signals, TypeScript, Vitest, Playwright, nginx, Docker | ✅ |
+| [`portal/`](portal/): patient portal with passkey sign-in, consent, access log and data export over the gateway's FHIR API (API in `portal/server`, React client in `portal/web`) | TypeScript, Express 5, SimpleWebAuthn (passkeys), React, Vitest, Playwright with a virtual authenticator, nginx, Docker | ✅ |
 | [`imaging/`](imaging/): synthetic DICOM into an Orthanc PACS, mapped to FHIR ImagingStudy | Python, pydicom, Orthanc, DICOMweb STOW-RS/QIDO-RS, FHIR ImagingStudy, HL7 ORM^O01, Docker | ✅ |
 | [`ml/turnaround/`](ml/turnaround/): turnaround-risk model, logistic regression vs XGBoost under grouped CV, SHAP, served by FastAPI | Python, scikit-learn, XGBoost, SHAP, FastAPI, pytest, Docker | ✅ |
 | [`ml/imaging/`](ml/imaging/): chest X-ray classifier on the public Kermany set, reports as FHIR DiagnosticReport | Python, TensorFlow, pytest | ✅ |
@@ -29,6 +33,8 @@ as **FHIR R4** resources to the apps and analytics downstream.
 | [`c-parser/`](c-parser/): allocation-free HL7 v2 parser, benchmarked against the C# one | C99, Make, ASan/UBSan | ✅ |
 | [`rust-hl7/`](rust-hl7/): HL7 v2 ORU^R01 validator in Rust, held to the gateway's by a shared fixture table, compiled to WebAssembly for the panel's upload check | Rust, wasm-bindgen, wasm-pack, cargo test, clippy, Node test runner | ✅ |
 | [`graph/`](graph/): Neo4j graph of patients, orders, results and analytes, projected from the gateway and queried with Cypher | Python, Neo4j 5, Cypher, neo4j driver, pytest against a real Neo4j, Docker Compose | ✅ |
+| [`java-api/`](java-api/): lab results REST API with JPA and PostgreSQL | Java 21, Spring Boot 3.5, Spring Data JPA, Hibernate, PostgreSQL 16, Flyway, JUnit 5, Testcontainers, Maven, Docker | ✅ |
+| [`jenkins/`](jenkins/): Jenkins pipeline (build, test, coverage report) over `billing/` and `java-api/`, on a local Jenkins in Docker | Jenkins LTS, declarative Jenkinsfile, JCasC, Docker Compose, .NET 8, Maven, JaCoCo | ✅ |
 
 ## The gateway
 
@@ -65,7 +71,7 @@ curl -X POST --data-binary @samples/oru_r01_cbc_glucose.hl7 \
 curl "http://localhost:8080/fhir/Observation?patient=pat-SYNTHMRN-SYN000123"
 ```
 
-Or with the .NET 8 SDK: `dotnet test` and `dotnet run --project src/LabGateway`.
+Or with the .NET 10 SDK: `dotnet test` and `dotnet run --project src/LabGateway`.
 
 ### Tests
 
@@ -90,6 +96,34 @@ shows the stored message. The Mongo tests need Docker (Testcontainers) or
 `MONGO_TEST_URL`, and are skipped without either unless `REQUIRE_MONGO_TESTS=1`.
 All data is synthetic; the compose credentials are local demo values.
 
+## Post-quantum TLS on the edge hop
+
+Lab results stay sensitive for decades, so traffic recorded today could be decrypted once a large quantum computer exists ("harvest now, decrypt later"). The hop that crosses an untrusted network is the edge agent's gRPC stream to the gateway's mutual-TLS ingest port (`Ingest:Grpc:*`, port 5001 in `compose.yaml`). The key exchange on that hop is post-quantum. The agent's `-pq` flag (env `EDGE_AGENT_PQ`, default `preferred`) sets the mode:
+
+- `preferred`: TLS 1.3; offers the hybrid group `X25519MLKEM768` (ML-KEM-768, FIPS 203, combined with X25519) and falls back to `X25519`.
+- `required`: TLS 1.3; offers only `X25519MLKEM768`, so a gateway without it refuses the handshake.
+- `off`: TLS 1.2 or later, groups `X25519:secp256r1:secp384r1`, no hybrid group.
+
+The groups are pinned through OpenSSL config files shipped with the agent (`edge-agent/EdgeAgent/openssl/pq-*.cnf`); every flag also reads `EDGE_AGENT_<NAME>`. .NET reports no negotiated group, so each handshake logs the group the config pinned, for example `tls handshake ... pq=required groups_offered=X25519MLKEM768 server_cert_sig=ML-DSA-65`. The proof of the negotiated group is the refusal of every other group, plus `openssl s_client` in the compose test.
+
+Kestrel takes its groups from the system OpenSSL. The gateway's runtime image is `mcr.microsoft.com/dotnet/aspnet:10.0-alpine3.22` (OpenSSL 3.5.5), because Debian 12's OpenSSL 3.0 has no ML-KEM group. The build stage stays on the Debian SDK, because the `protoc` from Grpc.Tools does not run on musl.
+
+The agent image is `dotnet/runtime:10.0-alpine3.22`, built on the Alpine SDK image with the distribution's `protoc` and `grpc-plugins`, because the `protoc` from Grpc.Tools does not run on musl.
+
+Measured on the compose stack (2026-12-16): the agent with `required` against the new image negotiated `X25519MLKEM768` and the message was acknowledged `AA`; `required` against the old Debian image failed the handshake; `preferred` against the old image fell back to `X25519` and delivered.
+
+The compose PKI (`edge-pki`, `edge-agent devcerts -out /certs`) issues an all-ML-DSA-65 chain: the CA, gateway and agent certificates are ML-DSA-65 (FIPS 204). It is a throwaway dev PKI built with .NET `CertificateRequest` over `MLDsa`. The agent is .NET because Go 1.27's `crypto/tls` leaves ML-DSA out of `signature_algorithms_cert` (go.dev/issue/82536), so OpenSSL refused an all-ML-DSA chain from a Go client (`no suitable signature algorithm`); .NET 10 on OpenSSL 3.5 completes it. A compose volume `edge-certs` that already holds ECDSA files keeps them, so run `docker compose down -v` once.
+
+Measured (2026-12-16, a throwaway .NET 10 proof against the gateway on `aspnet:10.0-alpine3.22`, since removed; OpenSSL pinned to `Groups = X25519MLKEM768` on both sides): the .NET gRPC client completed mutual TLS (`alpn=h2`) and got reply `AA`; `openssl s_client` read `Peer signature type: mldsa65` and `Negotiated TLS1.3 group: X25519MLKEM768`; the CA and both leaves showed `Signature Algorithm: ML-DSA-65` and `openssl verify` passed for both leaves; an X25519-only client got alert 40 (handshake failure).
+
+Measured on the compose stack (2026-12-16): the agent logged `pq=required groups_offered=X25519MLKEM768 server_cert_sig=ML-DSA-65`; `EDGE_COMPOSE_TEST=1 node --test edge-agent/test/compose.test.mjs` passed, asserting that line, `Negotiated TLS1.3 group: X25519MLKEM768`, `Peer signature type: mldsa65`, `Verification: OK` and `Signature Algorithm: ML-DSA-65` on the CA and both leaves; `docker compose --profile lab-sim run --rm lab-sim` sent 100 MLLP messages and dropped 100 files with 0 failed, the agent logged 200 `AA`, and the gateway's Observation search returned a total of 400. Not measured: Schannel on Windows, the gateway's own tests with ML-DSA certificates.
+
+## The lab simulator
+
+`lab-sim/` is a Go program that plays the lab instrument on the LAN side of the agent. It sends synthetic ORU^R01 messages over MLLP (open-loop pacing; `-rate`, `-count`, `-conns`) and drops `.hl7` files into the agent's watch folder (written as `.tmp`, then renamed). It prints throughput and p50/p95/max latency, and `-json` prints one JSON object per mode. There is no TLS, because this hop never crosses the trust boundary, so the post-quantum requirement does not apply. Go stays here for concurrent I/O tooling.
+
+Run `docker compose up --build edge-agent`, then `docker compose --profile lab-sim run --rm lab-sim` (compose runs `-mllp edge-agent:2575 -drop /drop -rate 20 -count 100`). Tests: `cd lab-sim && go test ./...` (CI `lab-sim.yml`: gofmt, vet, test). The agent moves a dropped file 1-3 s after it lands, so drop-mode latency is that long.
+
 ## The engine
 
 `engine/` puts an integration engine in front of the gateway. It is the Open Integration Engine, a community fork of Mirth Connect 4.5.2 under the Mozilla Public License 2.0 (Mirth Connect 4.6 and later is not used). One channel listens for HL7 v2 over MLLP, keeps ORU messages, normalizes OBX units to UCUM and posts to `/hl7/oru`. The gateway's ACK returns to the sender over MLLP, and a rejected message shows as Errored in the engine's Administrator.
@@ -105,10 +139,24 @@ The login is the engine's demo default: it is for local use only. See [`engine/R
 
 `web/` is a Vue 3 + TypeScript client for the gateway's GraphQL endpoint (`POST /graphql`): the queries `patients`, `patient(id)` and `observations(patientId, abnormalOnly)` feed a patient list and a results page.
 
+The Playwright suite has 11 specs against the compose stack (list, open results, abnormal flag, family filter, error states), in `web/e2e/smoke.spec.ts` and `web/e2e/flows.spec.ts`, run in CI by `web.yml`. The error-state specs simulate the gateway being down by routing `/graphql` to a 502, an abort and a GraphQL error. The data is synthetic.
+
 ```sh
 docker compose up --build gateway web    # then open http://localhost:8081
 cd web && npm test                       # Vitest
 cd web && npm run e2e                    # Playwright, against the running stack
+```
+
+The data is synthetic.
+
+## The Angular client
+
+`angular/` shows the same views as `web/` (a patient list and a patient's results with abnormal ones highlighted), read through the gateway's FHIR REST API instead of GraphQL: `GET /fhir/Patient`, `GET /fhir/Patient/{id}` and `GET /fhir/Observation?patient=`. It is a second client pattern beside the Vue one. The family filter and "abnormal only" are client-side, because the gateway's FHIR search returns the whole searchset with no paging. Angular CLI 22 needs Node 22.22.3 or newer.
+
+```sh
+docker compose up --build gateway angular    # then open http://localhost:8082
+cd angular && npm test                       # Vitest
+cd angular && npm run e2e                    # Playwright, against the running stack
 ```
 
 The data is synthetic.
@@ -166,13 +214,13 @@ The compose demo runs the panel on MySQL 8 (service `mysql`, database `clinic`, 
 
 ## Google Cloud deploy
 
-Workflows that publish the stack's images to GHCR, deploy the gateway and the clinic panel to Cloud Run, and run both Playwright suites against the published images on a short-lived spot VM.
+Workflows that publish the stack's images to GHCR, deploy the gateway and the clinic panel to Cloud Run, and run all three Playwright suites against the published images on a short-lived spot VM.
 
 **Status: the workflows and the script are written and the stubbed-gcloud test passes, but none of it has run against a Google Cloud project yet.** There is no live URL, no measured cost and no e2e result, and nothing here is a free-tier guarantee. All data is synthetic and the two Cloud Run URLs are public (`--allow-unauthenticated`), so they hold nothing real.
 
-- **`images`** (`.github/workflows/images.yml`): on a `v*` tag push or a manual run, builds nine images (`lab-gateway`, `lab-admin-panel`, `lab-web`, `lab-portal-api`, `lab-portal-web`, `lab-mcp`, `lab-ml`, `lab-imaging`, `lab-edge-agent`) and pushes them to `ghcr.io/<owner>/<image>`. A tag build is tagged with the git tag and `sha-<7 chars>`; a manual run gets `sha-<7 chars>` only.
+- **`images`** (`.github/workflows/images.yml`): on a `v*` tag push or a manual run, builds twelve images (`lab-gateway`, `lab-admin-panel`, `lab-web`, `lab-portal-api`, `lab-portal-web`, `lab-mcp`, `lab-ml`, `lab-imaging`, `lab-edge-agent`, `lab-angular`, `lab-graph`, `lab-sim`) and pushes them to `ghcr.io/<owner>/<image>`. A tag build is tagged with the git tag and `sha-<7 chars>`; a manual run gets `sha-<7 chars>` only.
 - **`cloud-run`** (`.github/workflows/cloud-run.yml`): runs after `images` succeeds on a `v*` tag push, or by hand with an optional `tag` input (a manual run without a tag fails) and a `teardown` box. It signs in through workload identity federation, so no key is stored. It deploys `lab-gateway` (port 8080) and `lab-panel` (the admin panel image, port 8000, `GATEWAY_URL` set to the gateway's URL), both with `--min-instances 0 --max-instances 1` and the label `owner=lab-cloud`. Cloud Run cannot pull from ghcr.io, so the images are read through an Artifact Registry remote repository. It then posts `gateway/samples/oru_r01_cbc_glucose.hl7` to the gateway's `/hl7/oru`, fetches the panel's `/`, and prints both URLs in the job summary. Every job is skipped while `GCP_PROJECT_ID` is empty.
-- **`gcp-e2e`** (`.github/workflows/gcp-e2e.yml`): manual only, with a required `tag` (a `v*` or `sha-<hex>` tag that `images` pushed). It refuses to start if anything labelled `owner=lab-e2e` exists, creates a spot `e2-standard-4` VM with no service account and project ssh keys blocked, and copies up the source archive and the run's own `GITHUB_TOKEN`. `tools/gcp-e2e-vm.sh` on the VM installs Docker, pulls the images, starts the stack with `compose.ghcr.yaml`, waits for the gateway, the web client and the portal API, runs the `web` and `portal/e2e` suites, and leaves a reports archive that the workflow uploads as the `gcp-e2e-reports` artifact. Always, it then deletes what is labelled `owner=lab-e2e` and lists again, which must be empty; the job fails when the e2e run failed.
+- **`gcp-e2e`** (`.github/workflows/gcp-e2e.yml`): manual only, with a required `tag` (a `v*` or `sha-<hex>` tag that `images` pushed). It refuses to start if anything labelled `owner=lab-e2e` exists, creates a spot `e2-standard-4` VM with no service account and project ssh keys blocked, and copies up the source archive and the run's own `GITHUB_TOKEN`. `tools/gcp-e2e-vm.sh` on the VM installs Docker, pulls the images, starts the stack with `compose.ghcr.yaml`, waits for the gateway, the web client, the Angular client and the portal API, runs the three suites `web`, `portal/e2e` and `angular`, and leaves a reports archive that the workflow uploads as the `gcp-e2e-reports` artifact. Always, it then deletes what is labelled `owner=lab-e2e` and lists again, which must be empty; the job fails when the e2e run failed.
 - **`tools/gcp-resources.sh`**: `<list|delete> --project <id> --owner <label value> [--region <r>] [--yes] [--expect-none]` lists Compute Engine instances and Cloud Run services by the label `owner=<value>`, never by name. `delete` without `--yes` only prints what it would run. Exit 3 means resources were found (`--expect-none`) or left after a delete; exit 4 means a gcloud listing failed, so an error is never read as "nothing left". `bash tools/gcp-resources.test.sh` runs it against a stub gcloud. The `gcp-tools` workflow runs that test and a `bash -n` syntax check of the three scripts on every push or pull request that touches them.
 
 To run the published images locally, set the owner (lower case) and a tag that `images` pushed:
@@ -258,7 +306,9 @@ citations, and correct refusal. Local run on an RTX 2060, temperature 0:
 | v1: top-4 over results and notes together | 9/10 | 8/10 | 8/10 | 11/12 | **9/12** |
 | v2: all results + top-3 notes, citation repair | 10/10 | 9/10 | 10/10 | 12/12 | **11/12** |
 | v3: v2's design, reference sections on pgvector | 10/10 | 9/10 | 10/10 | 12/12 | **11/12** |
-| v3 agent: tool calls to the MCP server, pgvector | 10/10 | 9/10 | 8/10 | 12/12 | **9/12** |
+| v3 agent: tool calls to the MCP server, pgvector (before the repair fix) | 10/10 | 9/10 | 8/10 | 12/12 | **9/12** |
+| v3 again, same host as the next row (MX350, `llama3.2:3b`) | 10/10 | 9/10 | 10/10 | 12/12 | **11/12** |
+| v3 agent with the repair fix (MX350, `llama3.2:3b`) | 10/10 | 10/10 | 9/10 | 12/12 | **11/12** |
 
 v1 failed the aggregate question ("which results are outside their range?")
 because top-k retrieval cannot see every result at once. It also left one
@@ -270,11 +320,21 @@ and [`eval/results-v1-topk4.md`](assistant/eval/results-v1-topk4.md).
 
 Moving the notes to pgvector changed nothing: the v3 run matches v2 question for
 question ([`eval/results-v3-pgvector.md`](assistant/eval/results-v3-pgvector.md)).
-The agent, run live against the compose stack, scores 9/12
-([`eval/results-v3-agent.md`](assistant/eval/results-v3-agent.md)): every
-unanswerable question is refused and 9 of 10 facts hold, but the 3B model cites the
+The agent, run live against the compose stack, first scored 9/12: every
+unanswerable question was refused and 9 of 10 facts held, but the 3B model cited the
 wrong source on q03 (the platelet section, not the platelet result) and q09
-(a result, not the status note), and q02 fails as in v2.
+(it took the status "final" for a flag code), and q02 failed as in v2. The repair
+check missed q03 because it looked for the test name ("platelets") in the sentence
+that states the value, and the answer said "platelet count"; it now also accepts the
+value followed by its unit, and a second check catches a sentence that states the
+patient's finding ("below the reference range") without citing the result. The repair
+turn now carries the result rows, with their ids and ranges, and the prompt says a
+result's status is not a flag code. The two later rows ran on this host (an MX350,
+not the RTX 2060 above), the plain v3 pipeline and the fixed agent on the same
+12 questions: both score 11/12. The v3 pipeline fails q02, as in v2; the agent now
+passes q02, q03 and q09 and fails q04, where it cited a section id the reference
+document does not have (`lab-reference.md#6690-2`). The two runs differ by one
+question each way, so they are level, not ordered.
 
 ## The MCP server
 
@@ -516,6 +576,17 @@ and `trend` printed:
 ```
 
 The tests in `graph/tests/` wipe the database they point at, so aim them only at a throwaway Neo4j with the demo credentials. CI is `.github/workflows/graph.yml`.
+
+## The Java API
+
+`java-api/` is a Spring Boot 3.5 (Java 21) REST API over PostgreSQL for the same lab-results scenario: patients, analytes with reference ranges, and results whose L/N/H flag the server computes on insert. Spring Data JPA and Hibernate map the tables, Flyway owns the schema and a synthetic seed, and two native SQL queries answer the abnormal rate per analyte (JOIN, GROUP BY, HAVING) and the latest result per patient and analyte (`DISTINCT ON`). The README of the module quotes the queries and the two indexes with the query each one serves.
+
+```sh
+docker compose -f java-api/compose.yaml up --build
+curl -s localhost:8084/api/patients/1/latest
+```
+
+Errors are RFC 7807 problem responses. JUnit 5 unit tests (`@WebMvcTest` slices, the flag rule) and integration tests over a real PostgreSQL (Testcontainers, or `TEST_DATABASE_URL`) run with `mvn verify`; CI is `.github/workflows/java-api.yml`. There is no authentication in this module. All data is synthetic. See [`java-api/README.md`](java-api/README.md).
 
 ## License
 

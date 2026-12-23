@@ -3,11 +3,11 @@ import json
 import math
 from collections import defaultdict
 from datetime import datetime
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 
 import joblib
 
-from turnaround.data import FEATURES, load_orders, time_features
+from turnaround.data import FEATURES, _default_csv, load_orders, time_features
 from turnaround.train import explainer_for
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -17,6 +17,11 @@ SATURDAY = "2026-11-07T10:00:00-03:00"
 
 def body(unit="Emergency", panel="CBC", at=WEEKDAY):
     return {"care_unit": unit, "panel": panel, "collected_at": at}
+
+
+def test_default_csv_in_the_image_layout():
+    assert _default_csv(PurePosixPath("/app/turnaround/data.py")).as_posix() == "analytics/results.csv"
+    assert _default_csv(PurePosixPath("/r/ml/turnaround/turnaround/data.py")).as_posix() == "/r/analytics/results.csv"
 
 
 def test_load_orders_counts_and_label():

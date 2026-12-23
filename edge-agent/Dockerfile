@@ -1,12 +1,17 @@
-FROM golang:1.26-alpine AS build
+FROM mcr.microsoft.com/dotnet/sdk:10.0-alpine3.22 AS build
+# Grpc.Tools ships a glibc protoc that does not run on Alpine: use the distribution's.
+RUN apk add --no-cache protoc grpc-plugins
+ENV PROTOBUF_PROTOC=/usr/bin/protoc GRPC_PROTOC_PLUGIN=/usr/bin/grpc_csharp_plugin
 WORKDIR /src
-COPY go.mod go.sum ./
-RUN go mod download
 COPY . .
-RUN CGO_ENABLED=0 go vet ./... && CGO_ENABLED=0 go build -o /out/edge-agent ./cmd/edge-agent
+RUN EDGE_REQUIRE_MLDSA=1 dotnet test -c Release --nologo \
+ && dotnet publish EdgeAgent -c Release -o /app --no-restore
 
-FROM alpine:3.21
-RUN adduser -D -u 10001 agent && mkdir /certs /drop /spool && chown agent /certs /drop /spool
-COPY --from=build /out/edge-agent /usr/local/bin/edge-agent
+FROM mcr.microsoft.com/dotnet/runtime:10.0-alpine3.22
+RUN apk add --no-cache openssl \
+ && adduser -D -u 10001 agent && mkdir /certs /drop /spool && chown agent /certs /drop /spool \
+ && printf '#!/bin/sh\nexec dotnet /app/EdgeAgent.dll "$@"\n' > /usr/local/bin/edge-agent \
+ && chmod 755 /usr/local/bin/edge-agent
+COPY --from=build /app /app
 USER agent
 ENTRYPOINT ["edge-agent"]

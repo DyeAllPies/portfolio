@@ -1,4 +1,5 @@
 *.hl7 -text
 *.sh text eol=lf
 portal/server/test/fixtures/web/** text eol=lf
+ml/turnaround/folds.csv text eol=lf
 billing/schema/** -text

@@ -1,0 +1,22 @@
+name: lab-sim
+
+on:
+  push:
+    paths: ["lab-sim/**", ".github/workflows/lab-sim.yml"]
+  pull_request:
+    paths: ["lab-sim/**"]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: lab-sim
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: lab-sim/go.mod
+      - run: test -z "$(gofmt -l .)"
+      - run: go vet ./...
+      - run: go test ./...
