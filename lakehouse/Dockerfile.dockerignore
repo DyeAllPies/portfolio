@@ -1,0 +1,5 @@
+*
+!lakehouse
+!analytics/results.csv
+!analytics/check_measures.py
+**/__pycache__

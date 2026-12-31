@@ -3,7 +3,7 @@
 import { readFileSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { request, test, expect, type APIRequestContext } from '@playwright/test'
+import { request, test, expect, type APIRequestContext, type Page } from '@playwright/test'
 
 const GATEWAY_URL = process.env.GATEWAY_URL ?? 'http://localhost:8080'
 const SAMPLE = resolve(
@@ -14,14 +14,25 @@ const PATIENT_HASH = '#/patients/pat-SYNTHMRN-SYN000123'
 
 let ctx: APIRequestContext
 
+// By MRN: the full compose stack holds other TESTPATIENT rows.
+const postedRow = (page: Page) => page.getByTestId('patient-row').filter({ hasText: 'SYN000123' })
+
 test.beforeAll(async () => {
   ctx = await request.newContext()
+  const sample = readFileSync(SAMPLE, 'utf8')
+  // A second TESTPATIENT, so a row picked by family name alone would be ambiguous.
+  const other = sample
+    .replaceAll('SYN000123', 'SYN000007')
+    .replaceAll('ALPHA', 'HOTEL')
+    .replaceAll('MSG00001', 'MSG00002')
   // Ids are deterministic, so posting again is idempotent.
-  const res = await ctx.post(`${GATEWAY_URL}/hl7/oru`, {
-    data: readFileSync(SAMPLE),
-    headers: { 'Content-Type': 'x-application/hl7-v2+er7' },
-  })
-  expect(res.ok()).toBe(true)
+  for (const data of [sample, other]) {
+    const res = await ctx.post(`${GATEWAY_URL}/hl7/oru`, {
+      data,
+      headers: { 'Content-Type': 'x-application/hl7-v2+er7' },
+    })
+    expect(res.ok()).toBe(true)
+  }
 })
 
 test.afterAll(async () => {
@@ -31,12 +42,12 @@ test.afterAll(async () => {
 test.describe('smoke', () => {
   test('lists the posted patient', async ({ page }) => {
     await page.goto('/')
-    await expect(page.getByTestId('patient-row').filter({ hasText: 'TESTPATIENT' })).toBeVisible()
+    await expect(postedRow(page)).toBeVisible()
   })
 
   test('flags abnormal results', async ({ page }) => {
     await page.goto('/')
-    const row = page.getByTestId('patient-row').filter({ hasText: 'TESTPATIENT' })
+    const row = postedRow(page)
     await row.getByRole('link', { name: 'Results' }).click()
     await expect(page).toHaveURL(new RegExp(`${PATIENT_HASH}$`))
     await expect(page.getByTestId('result-row')).toHaveCount(4)
@@ -56,7 +67,7 @@ test.describe('smoke', () => {
       if (['fetch', 'xhr'].includes(req.resourceType())) paths.push(new URL(req.url()).pathname)
     })
     await page.goto('/')
-    await page.getByTestId('patient-row').filter({ hasText: 'TESTPATIENT' })
+    await postedRow(page)
       .getByRole('link', { name: 'Results' }).click()
     await expect(page.getByTestId('result-row').first()).toBeVisible()
     expect(paths.length).toBeGreaterThan(0)

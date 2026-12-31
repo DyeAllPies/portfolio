@@ -36,6 +36,8 @@ jobs:
             context: ./edge-agent
           - name: angular
             context: ./angular
+          - name: nextjs
+            context: ./nextjs
           - name: graph
             context: ./graph
           - name: sim

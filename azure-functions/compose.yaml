@@ -1,0 +1,14 @@
+# The Functions host in front of the gateway (in-memory store). Synthetic data only.
+services:
+  gateway:
+    build: ../gateway
+    ports:
+      - "127.0.0.1:18080:8080"
+  functions:
+    build: .
+    environment:
+      GATEWAY_URL: http://gateway:8080
+    ports:
+      - "127.0.0.1:17071:80"
+    depends_on:
+      - gateway

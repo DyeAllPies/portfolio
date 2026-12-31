@@ -1,0 +1,23 @@
+{
+  "name": "lab-results-functions",
+  "version": "0.1.0",
+  "private": true,
+  "engines": { "node": ">=22" },
+  "main": "dist/functions/*.js",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc --noEmit",
+    "test": "jest --coverage",
+    "test:host": "jest -c jest.host.config.js"
+  },
+  "dependencies": {
+    "@azure/functions": "4.17.1"
+  },
+  "devDependencies": {
+    "@types/jest": "30.0.0",
+    "@types/node": "22.20.7",
+    "jest": "30.5.2",
+    "ts-jest": "29.4.16",
+    "typescript": "5.9.3"
+  }
+}

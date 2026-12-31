@@ -3,7 +3,7 @@
 import { readFileSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { request, test, expect, type APIRequestContext } from '@playwright/test'
+import { request, test, expect, type APIRequestContext, type Page } from '@playwright/test'
 
 const GATEWAY_URL = process.env.GATEWAY_URL ?? 'http://localhost:8080'
 const SAMPLE = resolve(
@@ -14,14 +14,25 @@ const PATIENT_HASH = '#/patients/pat-SYNTHMRN-SYN000123'
 
 let ctx: APIRequestContext
 
+// By MRN: the full compose stack holds other TESTPATIENT rows.
+const postedRow = (page: Page) => page.getByTestId('patient-row').filter({ hasText: 'SYN000123' })
+
 test.beforeAll(async () => {
   ctx = await request.newContext()
+  const sample = readFileSync(SAMPLE, 'utf8')
+  // A second TESTPATIENT, so a row picked by family name alone would be ambiguous.
+  const other = sample
+    .replaceAll('SYN000123', 'SYN000007')
+    .replaceAll('ALPHA', 'HOTEL')
+    .replaceAll('MSG00001', 'MSG00002')
   // Ids are deterministic, so posting again is idempotent.
-  const res = await ctx.post(`${GATEWAY_URL}/hl7/oru`, {
-    data: readFileSync(SAMPLE),
-    headers: { 'Content-Type': 'x-application/hl7-v2+er7' },
-  })
-  expect(res.ok()).toBe(true)
+  for (const data of [sample, other]) {
+    const res = await ctx.post(`${GATEWAY_URL}/hl7/oru`, {
+      data,
+      headers: { 'Content-Type': 'x-application/hl7-v2+er7' },
+    })
+    expect(res.ok()).toBe(true)
+  }
 })
 
 test.afterAll(async () => {
@@ -32,7 +43,7 @@ test.describe('flows', () => {
   test('filters the list by family name', async ({ page }) => {
     await page.goto('/')
     await page.getByTestId('family-filter').fill('TESTPATIENT')
-    await expect(page.getByTestId('patient-row').filter({ hasText: 'TESTPATIENT' })).toBeVisible()
+    await expect(postedRow(page)).toBeVisible()
     await page.getByTestId('family-filter').fill('NOSUCHFAMILY')
     await expect(page.getByText('No patients found.')).toBeVisible()
     await expect(page.getByTestId('patient-row')).toHaveCount(0)
@@ -42,7 +53,7 @@ test.describe('flows', () => {
     await page.goto(`/${PATIENT_HASH}`)
     await page.getByRole('link', { name: 'Back to patients' }).click()
     await expect(page).toHaveURL(/\/#\/$/)
-    await expect(page.getByTestId('patient-row').filter({ hasText: 'TESTPATIENT' })).toBeVisible()
+    await expect(postedRow(page)).toBeVisible()
   })
 
   test('unchecking abnormal only restores every result', async ({ page }) => {

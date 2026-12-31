@@ -18,7 +18,7 @@ from langchain_core.language_models import BaseChatModel
 from langchain_core.messages import HumanMessage, SystemMessage, ToolMessage
 from langchain_core.vectorstores import VectorStore
 
-from .rag import REFUSAL, Answer
+from .rag import REFUSAL, Answer, check_stop
 
 AGENT_PROMPT = (
     "You answer questions about one patient's synthetic lab results for clinic staff. "
@@ -121,7 +121,9 @@ def unused_findings(text: str, rows: dict, cited: list[str]) -> list[str]:
 
 class ToolAssistant:
     def __init__(self, tools: list, reference_store: VectorStore, llm: BaseChatModel, patient_id: str,
-                 k: int = 3, max_steps: int = 5):
+                 k: int = 3, max_steps: int = 5, repair_binding: dict | None = None):
+        # repair_binding: binds the tools on the repair turn so that none can be called; without it they are left out
+        self.repair_binding = repair_binding
         self.tools = tools
         self.retriever = reference_store.as_retriever(search_kwargs={"k": k})
         self.llm = llm
@@ -159,7 +161,7 @@ class ToolAssistant:
         rows_by_id: dict = {}
         text = None
         for _ in range(self.max_steps):
-            ai = await bound.ainvoke(messages)
+            ai = check_stop(await bound.ainvoke(messages))
             messages.append(ai)
             if not ai.tool_calls:
                 text = str(ai.text).strip()
@@ -177,13 +179,15 @@ class ToolAssistant:
             missing = unused_results(text, rows_by_id, cited)
             missing += [i for i in unused_findings(text, rows_by_id, cited) if i not in missing]
         if not answer.refused and (not cited or missing):
-            # no tools on the repair turn: a tool call there would end the answer empty
+            # no tool can be called on the repair turn: a tool call there would end the answer empty
             if not cited:
                 again = CITE_AGAIN_IDS
             else:
                 again = CITE_USED_IDS.format(ids=", ".join(f"[{i}]" for i in missing)) + CITE_USED_ROWS.format(
                     rows="\n".join(show_row(rows_by_id[i]) for i in missing))
-            ai = await self.llm.ainvoke(messages + [HumanMessage(again)])
+            repair = (self.llm.bind_tools(self.tools, **self.repair_binding)
+                      if self.repair_binding else self.llm)
+            ai = check_stop(await repair.ainvoke(messages + [HumanMessage(again)]))
             text = str(ai.text).strip()
             cited, invalid = check_ids(text, sources)
             answer = Answer(question, text, sources, cited, invalid, retried=True)

@@ -2,7 +2,14 @@
 
 Releases of the public repository. Each section is a release's notes; work not yet released goes under `## Unreleased`.
 
-## Unreleased
+## v0.3.0
+
+- `assistant/`: an optional Claude API backend (`--backend claude`, default model `claude-opus-5-6`; Ollama stays the default and embeddings stay local) for `ask` and `eval`, with `--timeout` and `--max-retries`, credentials from `ANTHROPIC_API_KEY` or `ant auth login`, a refusal or a cut-off answer reported as an error, an API error or a failed sign-in refresh stopping the run with the answers so far kept, and tokens and cost per run; its tests are model-free and the hosted evaluation run is pending.
+- `assistant/`: an LLM judge (`python -m labassist.judge`) with its own model grades a saved eval run for faithfulness to the cited sources and for answering the question, and reports where it agrees and disagrees with the rule checks; eval runs now also write a `.run.json`, and the agent run from before the citation repair fix is committed in that form; one live run is committed, and no person has reviewed its disagreements with the rule checks yet.
+- `azure-functions/`: TypeScript Azure Functions (v4 model) HTTP API over the gateway's FHIR results (health, patient summary with deltas, analyte trend), Jest unit tests, a host test on the Functions host image in Docker, a `Dockerfile` and a module-local `compose.yaml`. CI is `azure-functions.yml`; `azure-deploy.yml` deploys through OIDC, is manual and has not been run against Azure.
+- `lakehouse/`: PySpark 4.1 and Delta Lake 4.3 pipeline over the synthetic lab results: bronze, silver and gold tables, incremental `MERGE` that is safe to run twice, quarantine of bad rows, one added column (`specimen_type`), gold checked against a plain Python calculation, tests in Docker, CI `lakehouse.yml`. The Databricks job definition in `lakehouse/databricks.yml` has not been run on Databricks.
+- `nextjs/`: a Next.js 16 results view over the gateway's FHIR REST API, rendered by server components so the browser never calls the gateway, with loading, error and not-found states, Vitest and Playwright tests and a standalone Docker image (compose port 8085, CI `nextjs.yml`); `images`, `compose.ghcr.yaml` and the e2e VM script carry it.
+- `geo/`: a tested GeoPandas package and an executed notebook over the real municipality boundaries of São Paulo state (IBGE via HDX, CC BY-IGO) with synthetic collection points and orders: spatial join, straight-line distances in a projected CRS, the municipalities far from a collection point, one map readable without colour, tests in Docker with no network, CI `geo.yml`.
 
 ## v0.2.0
 

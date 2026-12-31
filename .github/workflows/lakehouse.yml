@@ -1,0 +1,15 @@
+name: lakehouse
+
+on:
+  push:
+    paths: ["lakehouse/**", "analytics/results.csv", "analytics/check_measures.py", ".github/workflows/lakehouse.yml"]
+  pull_request:
+    paths: ["lakehouse/**", "analytics/results.csv", "analytics/check_measures.py", ".github/workflows/lakehouse.yml"]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -f lakehouse/Dockerfile -t lakehouse .
+      - run: docker run --rm --network none lakehouse

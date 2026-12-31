@@ -1,0 +1,54 @@
+name: azure-functions
+
+on:
+  push:
+    paths: ["azure-functions/**", "gateway/**", ".github/workflows/azure-functions.yml"]
+  pull_request:
+    paths: ["azure-functions/**", "gateway/**", ".github/workflows/azure-functions.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  unit:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: azure-functions
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: azure-functions/package-lock.json
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+
+  host:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: azure-functions
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: azure-functions/package-lock.json
+      - run: npm ci
+      - run: docker compose up -d --build
+      - run: npm run test:host
+      - run: docker compose stop gateway
+      - name: a stopped gateway answers 503
+        run: |
+          code=$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:17071/api/patients/pat-SYNTHMRN-SYN000123/summary)
+          echo "status $code"
+          [ "$code" = "503" ]
+      - run: docker compose logs
+        if: failure()
+      - run: docker compose down -v
+        if: always()

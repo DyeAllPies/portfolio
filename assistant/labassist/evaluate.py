@@ -46,14 +46,18 @@ def score(q: dict, a: Answer) -> Score:
     return Score(q["id"], hit, facts, cited, not a.refused)
 
 
-def summarize(scores: list[Score]) -> dict[str, str]:
+def summarize(scores: list[Score], errors: int = 0) -> dict[str, str]:
+    """errors counts the questions that got no answer: none is checked, and none passed."""
     def rate(vals):
         vals = [v for v in vals if v is not None]
         return f"{sum(vals)}/{len(vals)}" if vals else "n/a"
-    return {
+    summary = {
         "retrieval": rate(s.retrieval for s in scores),
         "facts": rate(s.facts for s in scores),
         "citations": rate(s.cited for s in scores),
         "refusal": rate(s.refusal for s in scores),
-        "passed": f"{sum(s.passed for s in scores)}/{len(scores)}",
+        "passed": f"{sum(s.passed for s in scores)}/{len(scores)+errors}",
     }
+    if errors:
+        summary["errors"] = str(errors)
+    return summary

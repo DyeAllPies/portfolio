@@ -1,0 +1,15 @@
+name: geo
+
+on:
+  push:
+    paths: ["geo/**", ".github/workflows/geo.yml"]
+  pull_request:
+    paths: ["geo/**", ".github/workflows/geo.yml"]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t lab-geo geo
+      - run: docker run --rm --network none lab-geo

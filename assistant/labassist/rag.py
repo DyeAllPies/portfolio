@@ -17,7 +17,6 @@ from langchain_core.documents import Document
 from langchain_core.embeddings import Embeddings
 from langchain_core.language_models import BaseChatModel
 from langchain_core.messages import AIMessage, HumanMessage
-from langchain_core.output_parsers import StrOutputParser
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.vectorstores import InMemoryVectorStore, VectorStore
 
@@ -34,6 +33,24 @@ PROMPT = ChatPromptTemplate.from_messages([
 ])
 
 LABEL = re.compile(r"\[S(\d+)\]")
+
+# The ways a turn may end and still be an answer. Ollama reports no stop_reason.
+ANSWERED = (None, "end_turn", "tool_use", "stop_sequence")
+
+
+class ModelStop(RuntimeError):
+    """The model stopped for a reason that leaves no answer to use (a refusal, the token limit)."""
+
+    def __init__(self, reason: str):
+        super().__init__(f"the model stopped with stop_reason {reason}")
+        self.reason = reason
+
+
+def check_stop(message: AIMessage) -> AIMessage:
+    reason = message.response_metadata.get("stop_reason")
+    if reason not in ANSWERED:
+        raise ModelStop(reason)
+    return message
 
 
 @dataclass
@@ -91,7 +108,7 @@ class LabAssistant:
                               .as_retriever(search_kwargs={"k": MAX_RESULTS_IN_CONTEXT})
                               if len(results) > MAX_RESULTS_IN_CONTEXT else None)
         self.llm = llm
-        self.chain = PROMPT | llm | StrOutputParser()
+        self.chain = PROMPT | llm
 
     def retrieve(self, question: str) -> list[Document]:
         results = self.res_retriever.invoke(question) if self.res_retriever else self.results
@@ -100,13 +117,15 @@ class LabAssistant:
     def ask(self, question: str) -> Answer:
         docs = self.retrieve(question)
         inputs = {"sources": format_sources(docs), "question": question}
-        text = self.chain.invoke(inputs).strip()
+        ai = check_stop(self.chain.invoke(inputs))
+        text = str(ai.text).strip()     # .text joins the text blocks and skips thinking
         cited, invalid = check_citations(text, docs)
         retried = False
         if not cited and REFUSAL.lower().rstrip(".") not in text.lower():
             # One repair turn: same sources, the model's own answer, and the rule restated.
-            messages = PROMPT.format_messages(**inputs) + [AIMessage(text), HumanMessage(CITE_AGAIN)]
-            text = StrOutputParser().invoke(self.llm.invoke(messages)).strip()
+            # The model's own message goes back as it came, thinking blocks included.
+            messages = PROMPT.format_messages(**inputs) + [ai, HumanMessage(CITE_AGAIN)]
+            text = str(check_stop(self.llm.invoke(messages)).text).strip()
             cited, invalid = check_citations(text, docs)
             retried = True
         return Answer(question, text, [d.metadata["source"] for d in docs], cited, invalid, retried)

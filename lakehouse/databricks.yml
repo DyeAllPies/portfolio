@@ -1,0 +1,29 @@
+# Databricks asset bundle for the pipeline. NOT validated and NOT run on Databricks.
+# Before a run: `python batches.py <out_dir>` and upload batch1.csv and batch2.csv
+# to the volume /Volumes/workspace/default/lakehouse/.
+bundle:
+  name: lakehouse
+
+resources:
+  jobs:
+    lakehouse:
+      name: lakehouse
+      tasks:
+        - task_key: batch1
+          environment_key: serverless
+          spark_python_task:
+            python_file: ./run_job.py
+            parameters:
+              ["--input", "/Volumes/workspace/default/lakehouse/batch1.csv", "--batch", "1", "--schema", "workspace.default"]
+        - task_key: batch2
+          depends_on:
+            - task_key: batch1
+          environment_key: serverless
+          spark_python_task:
+            python_file: ./run_job.py
+            parameters:
+              ["--input", "/Volumes/workspace/default/lakehouse/batch2.csv", "--batch", "2", "--schema", "workspace.default"]
+      environments:
+        - environment_key: serverless
+          spec:
+            environment_version: "2"

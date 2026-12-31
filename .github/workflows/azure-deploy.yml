@@ -1,0 +1,67 @@
+name: azure-deploy
+
+# Deploys azure-functions/ to an existing Linux Function App on Node 22 through
+# GitHub OIDC (no stored secret). Manual only. Inert until the repository
+# variable AZURE_CLIENT_ID is set; AZURE_TENANT_ID, AZURE_SUBSCRIPTION_ID and
+# AZURE_FUNCTIONAPP_NAME are required too. GATEWAY_URL is an app setting on the
+# Function App. Written and not run against Azure.
+
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: azure-deploy
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    if: vars.AZURE_CLIENT_ID != ''
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - name: check the repository variables
+        env:
+          TENANT: ${{ vars.AZURE_TENANT_ID }}
+          SUBSCRIPTION: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+          APP: ${{ vars.AZURE_FUNCTIONAPP_NAME }}
+        run: |
+          for name in TENANT SUBSCRIPTION APP; do
+            if [ -z "${!name}" ]; then
+              echo "a required repository variable is empty (AZURE_TENANT_ID, AZURE_SUBSCRIPTION_ID, AZURE_FUNCTIONAPP_NAME): $name" >&2
+              exit 1
+            fi
+          done
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: azure-functions/package-lock.json
+      - name: build, test and assemble the package
+        working-directory: azure-functions
+        run: |
+          npm ci
+          npm test
+          npm run build
+          npm prune --omit=dev
+          mkdir -p "$RUNNER_TEMP/app"
+          cp -r host.json package.json dist node_modules "$RUNNER_TEMP/app/"
+      - uses: azure/login@v2
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+      - uses: Azure/functions-action@v1
+        id: publish
+        with:
+          app-name: ${{ vars.AZURE_FUNCTIONAPP_NAME }}
+          package: ${{ runner.temp }}/app
+      - name: smoke test the deployed API
+        env:
+          APP_URL: ${{ steps.publish.outputs.app-url }}
+        run: curl -fsS --retry 10 --retry-all-errors --retry-delay 5 "$APP_URL/api/health"

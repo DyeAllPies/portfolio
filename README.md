@@ -19,12 +19,16 @@ as **FHIR R4** resources to the apps and analytics downstream.
 | [`lab-sim/`](lab-sim/): synthetic lab instrument on the LAN side that sends ORU^R01 over MLLP and drops HL7 files at the agent, reporting throughput and p50/p95 latency | Go, MLLP, concurrent I/O load generator, Docker | ✅ |
 | Cloud deploy of the gateway | AWS Lambda, API Gateway, DynamoDB, S3, Terraform, GitHub Actions (OIDC) | workflows written, LocalStack run passed, live run pending |
 | Cloud deploy on Google Cloud | Cloud Run, GHCR, Artifact Registry remote repository, workload identity federation, spot Compute Engine VM, GitHub Actions | workflows written, live run pending |
+| [`azure-functions/`](azure-functions/): patient result summary and analyte trend API over the gateway's FHIR results, as an HTTP-triggered function app | Azure Functions v4, Node 22, TypeScript, Jest, Docker | unit tests and the Functions host in Docker passed locally; no live Azure deploy |
 | [`analytics/`](analytics/): results report on turnaround and abnormal rates | Power BI (DAX, TMDL/PBIR project), Python check of every measure; GA4 wiring built, live reports pending | ✅ Power BI |
+| [`lakehouse/`](lakehouse/): bronze, silver and gold tables over the synthetic lab results, with incremental loads and a quarantine | PySpark 4.1, Delta Lake 4.3, pytest, Docker | ✅ |
+| [`geo/`](geo/): which municipalities of São Paulo state lie far from a synthetic lab collection point, with a spatial join, projected distances and a map | GeoPandas, Shapely, pyproj, Matplotlib, Jupyter, pytest, Docker | ✅ |
 | [`billing/`](billing/): TISS SP/SADT guides with TUSS codes for the lab orders, validated against the ANS XSD | C# / .NET 8, System.Xml.Schema, xUnit | ✅ |
-| [`assistant/`](assistant/): results assistant with checked citations | Python, LangChain, MCP tools, pgvector, Ollama (llama3.2 3B, nomic-embed-text), pytest + evaluation set | ✅ |
+| [`assistant/`](assistant/): results assistant with checked citations | Python, LangChain, MCP tools, pgvector, Ollama (llama3.2 3B, nomic-embed-text), Claude API (optional), pytest + evaluation set | ✅ |
 | [`mcp/`](mcp/): MCP server over the FHIR API (patients, results, flag meanings) | Python, MCP SDK (FastMCP), stdio and streamable HTTP, pytest with the in-memory client | ✅ |
 | [`web/`](web/): Vue 3 results view over the gateway's GraphQL endpoint | Vue 3, TypeScript, Vite, Vitest, Playwright (11 specs), nginx, Docker | ✅ |
 | [`angular/`](angular/): Angular results view over the gateway's FHIR REST API | Angular 22, standalone components, signals, TypeScript, Vitest, Playwright, nginx, Docker | ✅ |
+| [`nextjs/`](nextjs/): Next.js results view over the gateway's FHIR REST API, rendered on the server | Next.js 16, App Router, server components, TypeScript, Vitest, Playwright, standalone Docker image | ✅ |
 | [`portal/`](portal/): patient portal with passkey sign-in, consent, access log and data export over the gateway's FHIR API (API in `portal/server`, React client in `portal/web`) | TypeScript, Express 5, SimpleWebAuthn (passkeys), React, Vitest, Playwright with a virtual authenticator, nginx, Docker | ✅ |
 | [`imaging/`](imaging/): synthetic DICOM into an Orthanc PACS, mapped to FHIR ImagingStudy | Python, pydicom, Orthanc, DICOMweb STOW-RS/QIDO-RS, FHIR ImagingStudy, HL7 ORM^O01, Docker | ✅ |
 | [`ml/turnaround/`](ml/turnaround/): turnaround-risk model, logistic regression vs XGBoost under grouped CV, SHAP, served by FastAPI | Python, scikit-learn, XGBoost, SHAP, FastAPI, pytest, Docker | ✅ |
@@ -161,6 +165,18 @@ cd angular && npm run e2e                    # Playwright, against the running s
 
 The data is synthetic.
 
+## The Next.js client
+
+`nextjs/` shows the same patient list and results as `web/` and `angular/` (abnormal results marked in colour and in text), without their family filter and "Abnormal only" box. The main difference: React server components fetch from the gateway's FHIR REST API and send the browser a rendered page, so the browser never calls the gateway. Loading, error and not-found states are separate App Router files. The server reads `GATEWAY_URL` at run time (default `http://localhost:8080`), so one image works against any gateway.
+
+```sh
+docker compose up --build gateway nextjs    # then open http://localhost:8085
+cd nextjs && npm test                       # Vitest
+cd nextjs && npm run e2e                    # Playwright, against the running stack
+```
+
+The data is synthetic.
+
 ## The clinic panel
 
 A Laravel app that a clinic would use on top of the gateway:
@@ -214,13 +230,13 @@ The compose demo runs the panel on MySQL 8 (service `mysql`, database `clinic`, 
 
 ## Google Cloud deploy
 
-Workflows that publish the stack's images to GHCR, deploy the gateway and the clinic panel to Cloud Run, and run all three Playwright suites against the published images on a short-lived spot VM.
+Workflows that publish the stack's images to GHCR, deploy the gateway and the clinic panel to Cloud Run, and run all four Playwright suites against the published images on a short-lived spot VM.
 
 **Status: the workflows and the script are written and the stubbed-gcloud test passes, but none of it has run against a Google Cloud project yet.** There is no live URL, no measured cost and no e2e result, and nothing here is a free-tier guarantee. All data is synthetic and the two Cloud Run URLs are public (`--allow-unauthenticated`), so they hold nothing real.
 
-- **`images`** (`.github/workflows/images.yml`): on a `v*` tag push or a manual run, builds twelve images (`lab-gateway`, `lab-admin-panel`, `lab-web`, `lab-portal-api`, `lab-portal-web`, `lab-mcp`, `lab-ml`, `lab-imaging`, `lab-edge-agent`, `lab-angular`, `lab-graph`, `lab-sim`) and pushes them to `ghcr.io/<owner>/<image>`. A tag build is tagged with the git tag and `sha-<7 chars>`; a manual run gets `sha-<7 chars>` only.
+- **`images`** (`.github/workflows/images.yml`): on a `v*` tag push or a manual run, builds thirteen images (`lab-gateway`, `lab-admin-panel`, `lab-web`, `lab-portal-api`, `lab-portal-web`, `lab-mcp`, `lab-ml`, `lab-imaging`, `lab-edge-agent`, `lab-angular`, `lab-nextjs`, `lab-graph`, `lab-sim`) and pushes them to `ghcr.io/<owner>/<image>`. A tag build is tagged with the git tag and `sha-<7 chars>`; a manual run gets `sha-<7 chars>` only.
 - **`cloud-run`** (`.github/workflows/cloud-run.yml`): runs after `images` succeeds on a `v*` tag push, or by hand with an optional `tag` input (a manual run without a tag fails) and a `teardown` box. It signs in through workload identity federation, so no key is stored. It deploys `lab-gateway` (port 8080) and `lab-panel` (the admin panel image, port 8000, `GATEWAY_URL` set to the gateway's URL), both with `--min-instances 0 --max-instances 1` and the label `owner=lab-cloud`. Cloud Run cannot pull from ghcr.io, so the images are read through an Artifact Registry remote repository. It then posts `gateway/samples/oru_r01_cbc_glucose.hl7` to the gateway's `/hl7/oru`, fetches the panel's `/`, and prints both URLs in the job summary. Every job is skipped while `GCP_PROJECT_ID` is empty.
-- **`gcp-e2e`** (`.github/workflows/gcp-e2e.yml`): manual only, with a required `tag` (a `v*` or `sha-<hex>` tag that `images` pushed). It refuses to start if anything labelled `owner=lab-e2e` exists, creates a spot `e2-standard-4` VM with no service account and project ssh keys blocked, and copies up the source archive and the run's own `GITHUB_TOKEN`. `tools/gcp-e2e-vm.sh` on the VM installs Docker, pulls the images, starts the stack with `compose.ghcr.yaml`, waits for the gateway, the web client, the Angular client and the portal API, runs the three suites `web`, `portal/e2e` and `angular`, and leaves a reports archive that the workflow uploads as the `gcp-e2e-reports` artifact. Always, it then deletes what is labelled `owner=lab-e2e` and lists again, which must be empty; the job fails when the e2e run failed.
+- **`gcp-e2e`** (`.github/workflows/gcp-e2e.yml`): manual only, with a required `tag` (a `v*` or `sha-<hex>` tag that `images` pushed). It refuses to start if anything labelled `owner=lab-e2e` exists, creates a spot `e2-standard-4` VM with no service account and project ssh keys blocked, and copies up the source archive and the run's own `GITHUB_TOKEN`. `tools/gcp-e2e-vm.sh` on the VM installs Docker, pulls the images, starts the stack with `compose.ghcr.yaml`, waits for the gateway, the web client, the Angular client, the Next.js client and the portal API, runs the four suites `web`, `portal/e2e`, `angular` and `nextjs`, and leaves a reports archive that the workflow uploads as the `gcp-e2e-reports` artifact. Always, it then deletes what is labelled `owner=lab-e2e` and lists again, which must be empty; the job fails when the e2e run failed.
 - **`tools/gcp-resources.sh`**: `<list|delete> --project <id> --owner <label value> [--region <r>] [--yes] [--expect-none]` lists Compute Engine instances and Cloud Run services by the label `owner=<value>`, never by name. `delete` without `--yes` only prints what it would run. Exit 3 means resources were found (`--expect-none`) or left after a delete; exit 4 means a gcloud listing failed, so an error is never read as "nothing left". `bash tools/gcp-resources.test.sh` runs it against a stub gcloud. The `gcp-tools` workflow runs that test and a `bash -n` syntax check of the three scripts on every push or pull request that touches them.
 
 To run the published images locally, set the owner (lower case) and a tag that `images` pushed:
@@ -261,11 +277,40 @@ These roles are what the workflows' gcloud calls need, read from the workflows a
 
 The budget alert in step 2 is the cost guard. The VM's `--max-run-duration 2h` with `--instance-termination-action DELETE` is a second guard.
 
+## Azure Functions
+
+`azure-functions/` is a TypeScript function app (v4 programming model) that reads the gateway's FHIR Observations and adds what the raw searchset does not carry: a summary, a change since the previous result and a trend.
+
+- `GET /api/health`: 200 when the gateway's `/health` answers, else 503.
+- `GET /api/patients/{patientId}/summary`: the latest and previous result per analyte with the delta and its direction, and counts of results, analytes, abnormal and critical analytes.
+- `GET /api/patients/{patientId}/trends/{loinc}`: the analyte's points, oldest first, with the last change.
+
+Cancelled and entered-in-error observations are not counted; an entered-in-error one also retracts the other results of its LOINC code and effective time, except a corrected or amended one, and a corrected or amended result replaces the others of its LOINC code and effective time. Among several corrections of one code at one time, the last by id is kept, because the FHIR resources carry no issue time. Errors are `{error:{code,message}}`: 400 for a bad patient id or LOINC code, 404 for no results, 502 for a gateway answer that is not a FHIR bundle, 503 for a gateway that cannot be reached.
+
+```sh
+cd azure-functions
+npm ci
+npm test
+docker compose up -d --build   # API on http://127.0.0.1:17071, gateway on http://127.0.0.1:18080
+npm run test:host
+docker compose down -v
+```
+
+**The endpoints are anonymous and the data is synthetic: nothing real belongs there.**
+
+### Azure deploy
+
+The `azure-deploy` workflow is manual and signs in through GitHub OIDC, so no secret is stored. Its job is skipped while `AZURE_CLIENT_ID` is empty. Repository variables: `AZURE_CLIENT_ID`, `AZURE_TENANT_ID`, `AZURE_SUBSCRIPTION_ID`, `AZURE_FUNCTIONAPP_NAME`.
+
+Owner steps: create a Linux Function App on Node 22; set its app setting `GATEWAY_URL` to the gateway's URL; add a federated credential for this repository to an identity that holds a role on the app; set the variables.
+
+**Status:** typecheck, the Jest unit tests, the build, and the host test against the Functions host and the gateway in Docker ran locally. The `azure-functions` workflow runs on push and no CI result is claimed here. No live Azure deploy has been made.
+
 ## The results assistant
 
 `assistant/` answers clinic staff's questions about one patient's results,
-citing every fact. It uses LangChain with a local model through Ollama, so no
-data leaves the machine.
+citing every fact. It uses LangChain, and by default a local model through
+Ollama, so with the default no data leaves the machine.
 
 - **Sources:** the patient's FHIR `Observation`s, from the gateway's
   search or a saved Bundle, and the sections of
@@ -284,15 +329,36 @@ data leaves the machine.
   `explain_flag`) over stdio, or over HTTP with `--mcp-url`. It is a small
   tool-calling agent; citations are the same checked source ids. It needs the
   compose stack and the sample message loaded (all sample messages are synthetic).
+- **Claude API backend (`--backend claude`, optional):** the question, the
+  synthetic results and the reference sections go to the Claude API. Embeddings
+  stay local, so Ollama is still needed.
+  - *Credentials:* set `ANTHROPIC_API_KEY`, or sign in with `ant auth login`.
+  - *Model:* `claude-opus-5-6` by default, `--model` picks another. `claude-opus-5-6`
+    needs 30-day data retention on the account.
+  - *Limits:* `--timeout` (seconds per request, default 120) and `--max-retries`
+    (default 2; the SDK retries rate limits and server errors). A turn that ends
+    in a refusal or at the token limit is reported as an error, not scored. An
+    API error left after the retries, or a failed refresh of the sign-in, stops
+    the run: `eval` writes the answers it has and marks the other questions as
+    errors, or writes no file if it has none.
+  - *Cost:* each run reports its tokens and model calls, and works out the cost
+    call by call from the price table in
+    [`labassist/backend.py`](assistant/labassist/backend.py) (source:
+    [Claude API pricing](https://platform.claude.com/docs/en/about-claude/pricing),
+    as of 2026-12-29). A model with no price there is reported as not priced.
+  - *Status:* the hosted evaluation run is pending.
 
 ```sh
 cd assistant && python -m venv .venv && .venv/Scripts/pip install -r requirements.txt
 ollama pull llama3.2:3b && ollama pull nomic-embed-text
 python -m labassist ask "Which results are outside their reference range?"
 python -m labassist eval        # writes eval/results.md
+python -m labassist eval --backend claude   # writes eval/results-claude.md
 docker compose up -d pgvector
 python -m labassist eval --store pgvector --out eval/results-v3-pgvector.md
 python -m labassist eval --agent --store pgvector --mcp-url http://localhost:8090/mcp --out eval/results-v3-agent.md
+ollama pull qwen2.5:7b
+python -m labassist.judge eval/results-v3-agent-before-repair.run.json --judge qwen2.5:7b
 python -m pytest -q             # model-free tests (fake LLM and embeddings)
 ```
 
@@ -336,6 +402,30 @@ passes q02, q03 and q09 and fails q04, where it cited a section id the reference
 document does not have (`lab-reference.md#6690-2`). The two runs differ by one
 question each way, so they are level, not ordered.
 
+**LLM judge (`python -m labassist.judge`):** a second grader that reads a saved
+eval run and reports where it agrees and disagrees with the rule checks. It asks
+a model two things about each answer, one call each, and never shows it the rule
+results:
+
+- **faithful:** every factual statement in the answer is supported by the cited
+  sources. A statement resting on a source that is not cited fails, an answer
+  that states facts and cites nothing fails, and a plain refusal states no fact
+  and passes.
+- **answers:** the answer answers the question asked. A refusal passes only when
+  the sources really do not contain the answer.
+
+The judge model must differ from the answering model by name, and by weights
+too where Ollama has both names installed locally.
+Each eval run also writes a `.run.json` beside its markdown, which is the
+judge's input. A malformed verdict is reported as an error, never as a pass.
+The judge resolves cited ids from the bundled `data/` and `docs/`.
+
+One live run is committed: the judge `qwen2.5:7b` graded `llama3.2:3b`'s answers
+to the 12 questions, from an agent run before the repair fix
+([report](assistant/eval/results-v3-agent-before-repair.judge.md)). No person has
+reviewed its disagreements with the rule checks yet, so its figures are not
+quoted here as a result. The rule checks stay the pass mark.
+
 ## The MCP server
 
 `mcp/` exposes the gateway's FHIR API to MCP clients as three tools. All return
@@ -372,6 +462,47 @@ Claude Desktop config for stdio:
 `analytics/` sends 400 synthetic orders (956 results) through the gateway and reports on them in Power BI. The report shows abnormal-result rates by care unit and test, and order turnaround as a median, a P90 and the share within each unit's target. It is kept as a Power BI Project, with the model in TMDL and the report in PBIR, so the DAX and the visuals are reviewable text. `check_measures.py` recomputes every measure in Python, and DAX queries against the model matched all 40 values.
 
 ![Power BI report](analytics/powerbi/report.png)
+
+## The lakehouse pipeline
+
+`lakehouse/` loads the 956 synthetic results of `analytics/results.csv` into Delta tables with PySpark. All the data is synthetic.
+
+- **Bronze** keeps each distinct input row as raw strings, with its batch number and a hash of the row. From a line with surplus fields it keeps only those that fit the header.
+- **Silver** holds one typed row per `observation_id`, with the turnaround time in minutes.
+- **Gold** holds two tables recomputed from silver: order turnaround (median, P90, share within target) by care unit, and the abnormal-result rate overall, by care unit and by test.
+
+Loads are incremental `MERGE`s, so running a batch again changes no row. A row in silver is updated only by a batch with a higher number, one that re-sends it unchanged included, so replaying an old batch does not undo a correction.
+
+A row that fails a check goes to a quarantine table with one reason: `wrong_field_count` (the line does not hold one field per header column, or holds an odd number of quote characters; checked first), `missing_key`, `unknown_care_unit`, `bad_status`, `bad_number`, `bad_timestamp`, `resulted_before_collected`, `flag_mismatch` or `conflicting_duplicate`. The rest of its batch still loads.
+
+The second batch adds a column, `specimen_type`. The job adds it to the tables with `ALTER TABLE`, without automatic schema merging, and a column it does not know rejects the whole batch before anything is written.
+
+The tests compare every gold row with `analytics/check_measures.py`, which computes the same measures in plain Python without Spark.
+
+```bash
+docker build -f lakehouse/Dockerfile -t lakehouse .
+docker run --rm --network none lakehouse                              # tests
+docker run --rm --network none lakehouse python run_job.py --demo     # batch 1, batch 2, batch 2 again
+```
+
+With no network the JVM logs `Could not determine local host name` at start-up; the run is unaffected.
+
+**What ran where.** The build, the tests and the demo ran in local Docker. The `lakehouse` workflow runs the same build and test commands. `lakehouse/databricks.yml` defines the same job as a Databricks asset bundle; it has not been validated or run on Databricks, and no Databricks runtime has been tried.
+
+## Geospatial coverage
+
+`geo/` asks which municipalities of São Paulo state lie more than 30 km, in a straight line, from a lab collection point. The municipality boundaries are real and the population figures are projections for 2022; every collection point and order is **synthetic**, so the answer says nothing about real laboratories or patients. The work is a small tested package (`geo/geocoverage/`) and one executed notebook, [`geo/coverage.ipynb`](geo/coverage.ipynb), with the spatial join, the distances and a map that reads without colour.
+
+```sh
+docker build -t lab-geo geo
+docker run --rm --network none lab-geo   # tests, including a fresh run of the notebook
+```
+
+Or, in a Python 3.13 virtual environment, from `geo/`: `pip install -r requirements.txt`, `python -m pytest`, and `python execute.py` to rewrite the notebook.
+
+**Why this CRS.** Distances are measured in a Lambert conformal conic projection centred on the state, because one UTM zone does not cover it. The notebook compares it with UTM 22S, UTM 23S and EPSG:5880 against geodesic distances.
+
+**Data.** Boundaries and projected population: IBGE via HDX, under CC BY-IGO. Sources, checksums and changes are in [`geo/DATA.md`](geo/DATA.md).
 
 ## Brazilian billing
 

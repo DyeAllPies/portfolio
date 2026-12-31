@@ -8,6 +8,7 @@
 #   (the turnaround model is at http://localhost:8100/docs)
 #   (the Vue results view is at http://localhost:8081, its pages query the gateway's /graphql)
 #   (the Angular results view is at http://localhost:8082, its pages read the gateway's /fhir REST API)
+#   (the Next.js results view is at http://localhost:8085, its server reads the gateway's /fhir REST API)
 #   (the patient portal is at http://localhost:8083; synthetic users alpha, beta, drsilva, admin, enrolment code synthetic-demo-code)
 #   (Orthanc PACS: http://localhost:8042; imaging-seed stores 3 synthetic studies and posts their orders, then exits)
 #   (the edge agent starts with: docker compose up --build edge-agent; files dropped in its /drop volume are forwarded to the gateway)
@@ -87,6 +88,12 @@ services:
   angular:
     build: ./angular
     ports: ["8082:8080"]
+    depends_on: [gateway]
+  nextjs:
+    build: ./nextjs
+    ports: ["8085:8080"]
+    environment:
+      GATEWAY_URL: http://gateway:8080
     depends_on: [gateway]
   portal-api:
     build: ./portal/server
